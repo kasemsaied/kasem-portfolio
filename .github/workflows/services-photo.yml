@@ -1,0 +1,24 @@
+name: Services photo
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          for path in ['services.html','ar/services.html']:
+              s = open(path,encoding='utf-8',errors='ignore').read()
+              s2 = s.replace('kasem-saied.jpg','kasem-navy-tie-blue-shirt.jpg')
+              open(path,'w',encoding='utf-8').write(s2)
+              print(path, s2 != s)
+          PY
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Use navy tie photo on Services EN AR" || exit 0
+          git pull --rebase origin main || true
+          git push
