@@ -9,18 +9,25 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           python3 - <<'PY'
-          import glob
+          import glob, re
           for path in sorted(glob.glob('ar/*.html')):
               s = open(path,encoding='utf-8',errors='ignore').read()
               s2 = s.replace('الهاتف','جوال').replace('هاتف','جوال')
               if s2 != s:
                   open(path,'w',encoding='utf-8').write(s2)
                   print(path)
+          css = '<style id="eyebrow-large">.eyebrow,.kicker,[class*="eyebrow"],[class*="kicker"]{font-size:19px!important;letter-spacing:.18em!important;font-weight:900!important;color:#a87f14!important;line-height:1.5!important}</style>'
+          for path in ['index.html','ar/index.html']:
+              s = open(path,encoding='utf-8',errors='ignore').read()
+              s = re.sub(r'<style id="eyebrow-large">.*?</style>','',s,flags=re.S)
+              s = s.replace('</head>', css + '</head>',1)
+              open(path,'w',encoding='utf-8').write(s)
+              print('eyebrow',path)
           PY
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Replace phone wording with Jawwal Arabic pages" || exit 0
+          git commit -m "Jawwal wording and larger golden eyebrow titles" || exit 0
           git pull --rebase origin main || true
           git push
