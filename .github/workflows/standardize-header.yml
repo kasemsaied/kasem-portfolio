@@ -9,22 +9,30 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           python3 - <<'PY'
-          import glob, re
+          import glob, re, os
           css = '''<style id="ks-header-standard">
-          html{scrollbar-gutter:stable!important}
+          html{scrollbar-gutter:stable!important;overflow-y:scroll!important}
           body{margin:0!important;padding-top:72px!important}
-          header,header.topbar,header.top-nav{position:fixed!important;top:0!important;left:0!important;right:0!important;width:100%!important;height:72px!important;min-height:72px!important;max-height:72px!important;margin:0!important;padding:0 max(20px,calc((100% - 1240px)/2))!important;box-sizing:border-box!important;background:linear-gradient(90deg,#11100d 0%,#332913 55%,#8a6a1f 100%)!important;border:0!important;border-radius:0!important;box-shadow:0 4px 18px rgba(0,0,0,.25)!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:24px!important;z-index:9999!important}
-          html[dir="rtl"] header{background:linear-gradient(270deg,#11100d 0%,#332913 55%,#8a6a1f 100%)!important}
-          header>.topbar-inner,header>.top-nav-inner,header>.nav-bar,header>.container,header>.wrap{width:100%!important;max-width:none!important;height:72px!important;margin:0!important;padding:0!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:24px!important;box-sizing:border-box!important;background:transparent!important;border:0!important}
-          header .brand,header .topbar-left{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;gap:12px!important;flex:0 0 auto!important;color:#f7ead0!important;font-weight:800!important;font-size:18px!important;line-height:1.15!important;white-space:nowrap!important;text-decoration:none!important}
-          header .brand img,header img{width:44px!important;height:44px!important;border-radius:50%!important;object-fit:cover!important;flex:0 0 44px!important;margin:0!important}
-          header .brand-badge,header .logo-badge,header .ks-badge,header .badge{width:44px!important;height:44px!important;min-width:44px!important;flex:0 0 44px!important;box-sizing:border-box!important;padding:0!important;transform:none!important;border-radius:50%!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;background:radial-gradient(circle at 30% 30%,#f3d98b,#b88a2c)!important;color:#201806!important;font-weight:900!important;font-size:16px!important;box-shadow:0 0 0 2px rgba(243,217,139,.65)!important}
-          header nav{display:flex!important;align-items:center!important;gap:22px!important;flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none!important;margin:0!important;padding:0!important;background:transparent!important}
-          header nav::-webkit-scrollbar{display:none!important}
-          header nav a,header .lang-switch a{color:#f7ead0!important;text-decoration:none!important;font-size:15px!important;font-weight:600!important;white-space:nowrap!important;padding:6px 2px!important;background:transparent!important;border-radius:0!important}
-          header nav a:hover,header nav a.active{color:#ffffff!important;border-bottom:2px solid #e8c877!important}
-          .profile-role,.hero-role,.profile-title{font-size:18px!important;font-weight:700!important;color:#7a5a12!important;line-height:1.35!important}@media(max-width:900px){header{padding:0 16px!important}header .brand{font-size:15px!important}header nav{gap:14px!important}header nav a{font-size:13.5px!important}header .brand img,header .brand-badge,header .logo-badge,header .ks-badge,header .badge{width:38px!important;height:38px!important;min-width:38px!important;flex-basis:38px!important}}
+          header.ks-header{position:fixed!important;top:0!important;left:0!important;right:0!important;width:100%!important;height:72px!important;min-height:72px!important;max-height:72px!important;margin:0!important;padding:0!important;box-sizing:border-box!important;background:linear-gradient(90deg,#11100d 0%,#332913 55%,#8a6a1f 100%)!important;border:0!important;border-radius:0!important;box-shadow:0 4px 18px rgba(0,0,0,.25)!important;display:block!important;z-index:9999!important;font-family:Arial,Helvetica,sans-serif!important}
+          html[dir="rtl"] header.ks-header{background:linear-gradient(270deg,#11100d 0%,#332913 55%,#8a6a1f 100%)!important}
+          .ks-header-inner{width:min(1240px,100%)!important;height:72px!important;margin:0 auto!important;padding:0 20px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:24px!important;box-sizing:border-box!important}
+          header.ks-header .brand{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;gap:12px!important;flex:0 0 auto!important;color:#f7ead0!important;font-weight:800!important;font-size:18px!important;line-height:1.15!important;white-space:nowrap!important;text-decoration:none!important}
+          header.ks-header .brand img{width:44px!important;height:44px!important;min-width:44px!important;flex:0 0 44px!important;border-radius:50%!important;object-fit:cover!important;margin:0!important;padding:0!important;box-sizing:border-box!important}
+          header.ks-header nav{display:flex!important;align-items:center!important;gap:22px!important;flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none!important;margin:0!important;padding:0!important;background:transparent!important}
+          header.ks-header nav::-webkit-scrollbar{display:none!important}
+          header.ks-header nav a{color:#f7ead0!important;text-decoration:none!important;font-size:15px!important;font-weight:600!important;white-space:nowrap!important;padding:6px 2px!important;background:transparent!important;border-bottom:2px solid transparent!important;box-sizing:border-box!important}
+          header.ks-header nav a:hover,header.ks-header nav a.active{color:#ffffff!important;border-bottom:2px solid #e8c877!important}
+          .profile-role,.hero-role,.profile-title{font-size:18px!important;font-weight:700!important;color:#7a5a12!important;line-height:1.35!important}
+          @media(max-width:900px){.ks-header-inner{padding:0 16px!important}header.ks-header .brand{font-size:15px!important}header.ks-header nav{gap:14px!important}header.ks-header nav a{font-size:13.5px!important}header.ks-header .brand img{width:38px!important;height:38px!important;min-width:38px!important;flex-basis:38px!important}}
           </style>'''
+          en_nav = [('index.html','Home'),('about.html','About'),('services.html','Services'),('advisory.html','Advisory'),('portfolio.html','Portfolio'),('certificates.html','Certificates'),('contact.html','Contact'),('ar/index.html','العربية')]
+          ar_nav = [('index.html','الرئيسية'),('about.html','نبذة عني'),('services.html','الخدمات'),('advisory.html','الاستشارات'),('portfolio.html','الملف المهني'),('certificates.html','الشهادات'),('contact.html','تواصل'),('../index.html','English')]
+          def header(ar):
+              nav = ar_nav if ar else en_nav
+              links = ''.join('<a href="%s">%s</a>' % (h, t) for h, t in nav)
+              logo = '../favicon.png' if ar else 'favicon.png'
+              name = 'قاسم سعيد' if ar else 'Kasem Saied'
+              return '<header class="ks-header"><div class="ks-header-inner"><a class="brand" href="index.html"><img src="%s" alt="KS golden logo"><span>%s</span></a><nav>%s</nav></div></header>' % (logo, name, links)
           files = sorted(glob.glob('*.html') + glob.glob('ar/*.html'))
           for path in files:
               s = open(path, encoding='utf-8', errors='ignore').read()
@@ -32,24 +40,32 @@ jobs:
               m = re.search(r'<!DOCTYPE html', s, re.I)
               if m and m.start() > 0:
                   s = s[m.start():]
-              s = s.replace('KASEM SAIED SAIED', 'KASEM SAIED').replace('Kasem Saied Saied', 'Kasem Saied').replace('قاسم سعيد سعيد', 'قاسم سعيد'); title = 'مساعد تنفيذي أول' if path.startswith('ar/') else 'Senior Executive Assistant'; s = re.sub(r'(<[^>]*class="[^"]*(?:profile-role|hero-role|profile-title)[^"]*"[^>]*>).*?(</[^>]+>)', lambda m: m.group(1) + title + m.group(2), s, flags=re.S); s = s.replace('Senior Executive Assistant to the Co-Founder · Shutter Gate', 'Senior Executive Assistant').replace('مساعد تنفيذي أول للشريك المؤسس · Shutter Gate', 'مساعد تنفيذي أول')
+              s = s.replace('KASEM SAIED SAIED', 'KASEM SAIED').replace('Kasem Saied Saied', 'Kasem Saied').replace('قاسم سعيد سعيد', 'قاسم سعيد')
+              title = 'مساعد تنفيذي أول' if path.startswith('ar/') else 'Senior Executive Assistant'
+              s = re.sub(r'(<[^>]*class="[^"]*(?:profile-role|hero-role|profile-title)[^"]*"[^>]*>).*?(</[^>]+>)', lambda m: m.group(1) + title + m.group(2), s, flags=re.S)
+              s = s.replace('Senior Executive Assistant to the Co-Founder · Shutter Gate', 'Senior Executive Assistant').replace('مساعد تنفيذي أول للشريك المؤسس · Shutter Gate', 'مساعد تنفيذي أول')
               s = re.sub(r'<style id="ks-header-standard">.*?</style>', '', s, flags=re.S)
               if '</head>' in s:
                   s = s.replace('</head>', css + '</head>', 1)
               else:
                   s = s.replace('</html>', css + '</html>', 1)
-              hm = re.search(r'<header[^>]*>(.*?)</header>', s, re.S | re.I)
-              if hm and 'brand' not in hm.group(1):
-                  ar = path.startswith('ar/')
-                  brand = '<div class="brand"><img src="' + ('../favicon.png' if ar else 'favicon.png') + '" alt="KS golden logo"><span>' + ('قاسم سعيد' if ar else 'Kasem Saied') + '</span></div>'
-                  s = s[:hm.start()] + re.sub(r'(<header[^>]*>)', r'\1' + brand, s[hm.start():], count=1)
+              hdr = header(path.startswith('ar/'))
+              if re.search(r'<header[\s>]', s, re.I):
+                  s = re.sub(r'<header[^>]*>.*?</header>', lambda m: hdr, s, count=1, flags=re.S | re.I)
+              elif 'id="site-header"' in s:
+                  s = re.sub(r'<div[^>]*id="site-header"[^>]*>.*?</div>', lambda m: hdr, s, count=1, flags=re.S | re.I)
+              else:
+                  s = re.sub(r'(<body[^>]*>)', r'\1' + hdr, s, count=1, flags=re.I)
               if s != orig:
                   open(path, 'w', encoding='utf-8').write(s)
                   print('updated', path)
+          if os.path.isdir('partials'):
+              open('partials/header.html', 'w', encoding='utf-8').write(header(False) + '\n')
+              print('updated partials/header.html')
           PY
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Standardize golden header across all English and Arabic pages" || exit 0
+          git commit -m "Unify header markup and golden ribbon on all pages" || exit 0
           git push
