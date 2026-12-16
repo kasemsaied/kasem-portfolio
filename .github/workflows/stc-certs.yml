@@ -1,0 +1,51 @@
+name: STC training certificates
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import re
+          items = [
+          ('1-STC_Certificate-Authorities_management.pdf','Authorities Management','إدارة الصلاحيات','🔐'),
+          ('2-STC_Certificate-Cyber_Security.pdf','Cyber Security','الأمن السيبراني','🛡️'),
+          ('3-STC_Certificate-Business_Continuity_Awareness.pdf','Business Continuity Awareness','الوعي باستمرارية الأعمال','🔄'),
+          ('4-STC_Certificate-Code_of_Ethics_Advanced_Anti-Corruption.pdf','Code of Ethics & Advanced Anti-Corruption','مدونة الأخلاقيات ومكافحة الفساد المتقدمة','⚖️'),
+          ('5-STC_Certificate-Introduction_to_Data_Governance.pdf','Introduction to Data Governance','مقدمة في حوكمة البيانات','🗄️'),
+          ('6-STC_Certificate-Safety_Basics.pdf','Safety Basics','أساسيات السلامة','🦺'),
+          ('7-STC_Certificate-stc_Group_Values.pdf','stc Group Values','قيم مجموعة stc','💎'),
+          ('8-STC_Certificate-Communication_and_Public_Appearance_Guidelines.pdf','Communication and Public Appearance Guidelines','إرشادات التواصل والمظهر العام','🎤'),
+          ('9-STC_Certificate-dare_2.0.pdf','dare 2.0','dare 2.0','🚀'),
+          ('10-STC_Certificate-code_of_Ethics.pdf','Code of Ethics','مدونة الأخلاقيات','📜'),
+          ]
+          def section(ar):
+              prefix = '../certificates/' if ar else 'certificates/'
+              title = 'شهادات تدريب STC' if ar else 'STC Training Certificates'
+              sub = 'اضغط على أيقونة أو بطاقة لفتح الشهادة PDF' if ar else 'Click an icon or card to open the certificate PDF'
+              cards = ''
+              for f,en,ar_t,icon in items:
+                  t = ar_t if ar else en
+                  cards += f'<a href="{prefix}{f}" target="_blank" rel="noopener" style="display:block;background:#fffdf6;border:1px solid #e5d5a8;border-radius:18px;padding:22px 18px;text-align:center;text-decoration:none;color:#2b2110;box-shadow:0 10px 24px rgba(122,90,18,.16)"><span style="display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#11100d,#8a6a1f);border:2px solid #d9b45c;font-size:30px;margin-bottom:12px">{icon}</span><span style="display:block;font-weight:700;font-size:16px;line-height:1.45">{t}</span><span style="display:block;margin-top:8px;color:#7a5a12;font-size:13px;font-weight:700">STC • PDF</span></a>'
+              return f'<section id="stc-training-certificates" style="max-width:1180px;margin:48px auto;padding:0 20px"><h2 style="font-family:Georgia,serif;font-size:34px;color:#2b2110;margin:0 0 8px;text-align:center">{title}</h2><p style="text-align:center;color:#6b5a33;margin:0 0 26px">{sub}</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px">{cards}</div></section>'
+          for path,ar in [('certificates.html',False),('ar/certificates.html',True)]:
+              s = open(path,encoding='utf-8',errors='ignore').read()
+              s = re.sub(r'<section id="stc-training-certificates".*?</section>','',s,flags=re.S)
+              sec = section(ar)
+              if '<footer class="ks-footer-ribbon">' in s:
+                  s = s.replace('<footer class="ks-footer-ribbon">', sec + '<footer class="ks-footer-ribbon">',1)
+              else:
+                  s = s.replace('</body>', sec + '</body>',1)
+              open(path,'w',encoding='utf-8').write(s)
+              print(path)
+          PY
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add STC Training Certificates section EN AR" || exit 0
+          git pull --rebase origin main || true
+          git push
