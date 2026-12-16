@@ -1,0 +1,32 @@
+name: WhatsApp and PDF buttons
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import glob, re
+          for path in sorted(glob.glob('*.html') + glob.glob('ar/*.html')):
+              ar = path.startswith('ar/')
+              prefix = '../' if ar else ''
+              wa = 'واتساب' if ar else 'WhatsApp'
+              pdf = 'تنزيل الملف التنفيذي PDF' if ar else 'Download Executive Profile PDF'
+              block = f'<div id="ks-float-actions" style="position:fixed;right:22px;bottom:22px;z-index:9999;display:flex;flex-direction:column;gap:12px;align-items:flex-end;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif"><a href="{prefix}assets/Kasem-Saied-CV-2026.pdf" download style="background:linear-gradient(135deg,#11100d,#8a6a1f);color:#fff;border:2px solid #d9b45c;border-radius:999px;padding:13px 20px;font-weight:800;text-decoration:none;box-shadow:0 14px 32px rgba(0,0,0,.32);font-size:15px">⬇ {pdf}</a><a href="https://wa.me/966553075340" target="_blank" rel="noopener" aria-label="WhatsApp" style="background:#25D366;color:#fff;border-radius:999px;padding:14px 22px;font-weight:900;text-decoration:none;box-shadow:0 14px 32px rgba(0,0,0,.32);font-size:16px">💬 {wa}</a></div>'
+              s = open(path,encoding='utf-8',errors='ignore').read()
+              s = re.sub(r'<div id="ks-float-actions".*?</div>','',s,flags=re.S)
+              if '</body>' in s:
+                  s = s.replace('</body>', block + '</body>',1)
+                  open(path,'w',encoding='utf-8').write(s)
+                  print(path)
+          PY
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add WhatsApp and Executive Profile PDF buttons all pages" || exit 0
+          git pull --rebase origin main || true
+          git push
