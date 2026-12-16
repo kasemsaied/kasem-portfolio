@@ -1,0 +1,50 @@
+name: Unify English font
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  font:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import glob, re
+          css = '''<style id="ks-font-standard">
+          body,button,input,textarea,select{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif!important}
+          h1,h2,h3,h4{font-family:Georgia,"Times New Roman",serif!important}
+          header.ks-header,header.ks-header .brand,header.ks-header nav a{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif!important;text-transform:none!important;letter-spacing:normal!important}
+          </style>'''
+          fixes = {
+              'On-site Riyadh • Remote (US time zones)': 'Based in Riyadh • Immediately available across Saudi Arabia',
+              'Remote (US time zones)': 'Immediately available across Saudi Arabia',
+              'Executive Assistant role / Remote EA support': 'Executive Assistant role / executive support',
+              'Sumou Holding — Office Manager (Private Office)': 'Sumou Holding — Executive Assistant to Chairman & CEO',
+              'Henkel (Multinational) — Executive Office Manager (MD)': 'Henkel — Executive Office Manager',
+              'Alfanar (Construction) — Executive Secretary': 'Al-Fanar — Senior Executive Secretary',
+              '© 2025 Kasem Saied Saied': '© 2026 Kasem Saied',
+              '©2025 Kasem Saied Saied': '© 2026 Kasem Saied',
+              'Kasem Saied Saied': 'Kasem Saied',
+          }
+          for path in sorted(glob.glob('*.html')):
+              s = open(path, encoding='utf-8', errors='ignore').read()
+              orig = s
+              for a, b in fixes.items():
+                  s = s.replace(a, b)
+              s = s.replace('~6 years', 'Oct 2008 – Mar 2014').replace('~3 years', 'Nov 2005 – Oct 2008')
+              if path == 'about.html' and 'Shutter Gate — Senior Executive Assistant' not in s:
+                  card = '<div class="highlight"><div class="highlight-top"><b>Shutter Gate — Senior Executive Assistant to the Co-Founder</b><span class="pill">Sep 2024 – Present</span></div><p>Supporting the Co-Founder in Riyadh across a group with 10+ subsidiaries: executive priorities, board and committee preparation, confidential correspondence and stakeholder coordination. Based in Riyadh and immediately available across Saudi Arabia.</p></div>'
+                  s = s.replace('<div class="highlight">', card + '<div class="highlight">', 1)
+              s = re.sub(r'<style id="ks-font-standard">.*?</style>', '', s, flags=re.S)
+              if '</head>' in s:
+                  s = s.replace('</head>', css + '</head>', 1)
+              if s != orig:
+                  open(path, 'w', encoding='utf-8').write(s)
+                  print('updated', path)
+          PY
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Unify English font with home and fix outdated About content" || exit 0
+          git push
