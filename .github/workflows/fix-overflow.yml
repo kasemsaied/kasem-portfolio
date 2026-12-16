@@ -1,0 +1,27 @@
+name: Fix home overflow
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import re
+          css = '<style id="home-wide">*,*::before,*::after{box-sizing:border-box!important}html,body{overflow-x:hidden!important;max-width:100%!important}.ks-header-inner{width:min(94vw,1440px)!important;max-width:1440px!important;margin:0 auto!important}.container,.wrap,main>section,body>section{width:min(94vw,1440px)!important;max-width:1440px!important;margin-left:auto!important;margin-right:auto!important}.hero,.hero-grid{display:grid!important;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)!important;gap:40px!important;align-items:center!important}.hero>*,.hero-grid>*{min-width:0!important}img{max-width:100%!important}img[src*="kasem-saied.jpg"]{width:100%!important;max-width:500px!important;height:auto!important;max-height:620px!important;object-fit:cover!important;object-position:top center!important;display:block!important;margin:0 auto!important}.ks-header nav a{transition:color .2s,border-color .2s}.ks-header nav a:hover,.ks-header nav a.active{color:#f3e2ae!important;border-bottom:3px solid #d9b45c!important;padding-bottom:4px}.home-strip{width:min(94vw,1440px);margin:34px auto;padding:0}.home-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}.home-stat{background:linear-gradient(135deg,#11100d,#332913);color:#fff;border:1px solid #d9b45c;border-radius:20px;padding:26px;text-align:center;box-shadow:0 14px 30px rgba(0,0,0,.22)}.home-stat b{display:block;font-size:40px;color:#f3e2ae;font-family:Georgia,serif}.home-companies{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-top:22px}.home-company{background:#fffdf6;border:1px solid #e5d5a8;border-radius:999px;padding:16px 30px;font-weight:900;font-size:20px;color:#2b2110;box-shadow:0 10px 24px rgba(122,90,18,.16)}.home-books{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-top:22px}.home-book{background:#fffdf6;border:1px solid #e5d5a8;border-radius:20px;padding:18px;text-align:center;text-decoration:none;color:#2b2110;box-shadow:0 12px 28px rgba(122,90,18,.16)}.home-book img{width:100%;height:300px;object-fit:cover;border-radius:14px}.home-book b{display:block;margin-top:14px;font-size:17px}.home-strip h2{text-align:center;font-family:Georgia,serif;font-size:36px;color:#2b2110;margin:40px 0 6px}@media(max-width:900px){.hero,.hero-grid{grid-template-columns:minmax(0,1fr)!important}img[src*="kasem-saied.jpg"]{max-width:430px!important}}</style>'
+          for path in ['index.html','ar/index.html']:
+              s = open(path,encoding='utf-8',errors='ignore').read()
+              s = re.sub(r'<style id="home-wide">.*?</style>','',s,flags=re.S)
+              s = s.replace('</head>', css + '</head>',1)
+              open(path,'w',encoding='utf-8').write(s)
+              print(path)
+          PY
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Fix home overflow center photo EN AR" || exit 0
+          git pull --rebase origin main || true
+          git push
