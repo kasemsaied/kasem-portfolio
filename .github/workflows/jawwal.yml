@@ -15,19 +15,23 @@ jobs:
               s2 = s.replace('الهاتف','جوال').replace('هاتف','جوال')
               if s2 != s:
                   open(path,'w',encoding='utf-8').write(s2)
-                  print(path)
           css = '<style id="eyebrow-large">.eyebrow,.kicker,[class*="eyebrow"],[class*="kicker"]{font-size:19px!important;letter-spacing:.18em!important;font-weight:900!important;color:#a87f14!important;line-height:1.5!important}</style>'
           for path in ['index.html','ar/index.html']:
               s = open(path,encoding='utf-8',errors='ignore').read()
               s = re.sub(r'<style id="eyebrow-large">.*?</style>','',s,flags=re.S)
               s = s.replace('</head>', css + '</head>',1)
               open(path,'w',encoding='utf-8').write(s)
-              print('eyebrow',path)
+          about_css = '<style id="about-highlight">[class*="highlight"] h3,[class*="career"] h3,.timeline h3{font-size:20px!important;font-weight:800!important;line-height:1.4!important}[class*="highlight"] [class*="date"],[class*="highlight"] [class*="pill"],[class*="highlight"] [class*="period"],[class*="career"] [class*="date"],[class*="career"] [class*="pill"]{float:right!important;margin-left:16px!important}</style>'
+          for path in ['about.html','ar/about.html']:
+              s = open(path,encoding='utf-8',errors='ignore').read()
+              s = re.sub(r'<style id="about-highlight">.*?</style>','',s,flags=re.S)
+              s = s.replace('</head>', about_css + '</head>',1)
+              open(path,'w',encoding='utf-8').write(s)
           PY
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Jawwal wording and larger golden eyebrow titles" || exit 0
+          git commit -m "Jawwal, eyebrow titles, About highlight matching" || exit 0
           git pull --rebase origin main || true
           git push
