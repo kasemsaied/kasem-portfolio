@@ -23,7 +23,7 @@ jobs:
           header nav::-webkit-scrollbar{display:none!important}
           header nav a,header .lang-switch a{color:#f7ead0!important;text-decoration:none!important;font-size:15px!important;font-weight:600!important;white-space:nowrap!important;padding:6px 2px!important;background:transparent!important;border-radius:0!important}
           header nav a:hover,header nav a.active{color:#ffffff!important;border-bottom:2px solid #e8c877!important}
-          @media(max-width:900px){header{padding:0 16px!important}header .brand{font-size:15px!important}header nav{gap:14px!important}header nav a{font-size:13.5px!important}header .brand img,header .brand-badge,header .logo-badge,header .ks-badge,header .badge{width:38px!important;height:38px!important;min-width:38px!important;flex-basis:38px!important}}
+          .profile-role,.hero-role,.profile-title{font-size:18px!important;font-weight:700!important;color:#7a5a12!important;line-height:1.35!important}@media(max-width:900px){header{padding:0 16px!important}header .brand{font-size:15px!important}header nav{gap:14px!important}header nav a{font-size:13.5px!important}header .brand img,header .brand-badge,header .logo-badge,header .ks-badge,header .badge{width:38px!important;height:38px!important;min-width:38px!important;flex-basis:38px!important}}
           </style>'''
           files = sorted(glob.glob('*.html') + glob.glob('ar/*.html'))
           for path in files:
@@ -32,7 +32,7 @@ jobs:
               m = re.search(r'<!DOCTYPE html', s, re.I)
               if m and m.start() > 0:
                   s = s[m.start():]
-              s = s.replace('KASEM SAIED SAIED', 'KASEM SAIED').replace('Kasem Saied Saied', 'Kasem Saied').replace('قاسم سعيد سعيد', 'قاسم سعيد')
+              s = s.replace('KASEM SAIED SAIED', 'KASEM SAIED').replace('Kasem Saied Saied', 'Kasem Saied').replace('قاسم سعيد سعيد', 'قاسم سعيد'); title = 'مساعد تنفيذي أول' if path.startswith('ar/') else 'Senior Executive Assistant'; s = re.sub(r'(<[^>]*class="[^"]*(?:profile-role|hero-role|profile-title)[^"]*"[^>]*>).*?(</[^>]+>)', lambda m: m.group(1) + title + m.group(2), s, flags=re.S); s = s.replace('Senior Executive Assistant to the Co-Founder · Shutter Gate', 'Senior Executive Assistant').replace('مساعد تنفيذي أول للشريك المؤسس · Shutter Gate', 'مساعد تنفيذي أول')
               s = re.sub(r'<style id="ks-header-standard">.*?</style>', '', s, flags=re.S)
               if '</head>' in s:
                   s = s.replace('</head>', css + '</head>', 1)
