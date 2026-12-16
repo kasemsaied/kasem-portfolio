@@ -1,0 +1,35 @@
+name: Executive nav link
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  nav:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import glob, re
+          for path in sorted(glob.glob('*.html') + glob.glob('ar/*.html') + glob.glob('partials/*.html')):
+              ar = path.startswith('ar/')
+              s = open(path, encoding='utf-8', errors='ignore').read()
+              orig = s
+              # remove any existing executive nav link to avoid duplicates
+              s = re.sub(r'<a[^>]*href="(?:\.\./)?executive\.html"[^>]*>(?:Executive|التنفيذي)</a>', '', s)
+              if ar:
+                  link = '<a href="../executive.html">التنفيذي</a>'
+                  s = re.sub(r'(<a[^>]*href="contact\.html"[^>]*>تواصل</a>)', link + r'\1', s, count=1)
+              else:
+                  link = '<a href="executive.html">Executive</a>'
+                  s = re.sub(r'(<a[^>]*href="contact\.html"[^>]*>Contact</a>)', link + r'\1', s, count=1)
+              if s != orig:
+                  open(path, 'w', encoding='utf-8').write(s)
+                  print('updated', path)
+          PY
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add Executive link to main navigation all pages" || exit 0
+          git pull --rebase origin main || true
+          git push
