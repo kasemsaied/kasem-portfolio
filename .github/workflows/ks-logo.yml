@@ -10,17 +10,23 @@ jobs:
       - run: |
           python3 - <<'PY'
           import glob, re
-          css = '<style id="ks-logo-standard">header.ks-header .brand img,.ks-footer-ribbon img{width:56px!important;height:56px!important;min-width:56px!important;border-radius:50%!important;border:2px solid #d9b45c!important;background:#11100d!important;object-fit:cover!important;box-shadow:0 0 0 3px rgba(217,180,92,.45)!important;margin:0!important;padding:0!important}footer:not(.ks-footer-ribbon),#footer-placeholder{display:none!important}.ks-footer-ribbon{margin-top:48px;background:linear-gradient(90deg,#11100d 0%,#332913 55%,#8a6a1f 100%);color:#fff;padding:24px 20px;display:flex;align-items:center;justify-content:center;gap:18px;text-align:center;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}.ks-footer-ribbon .ks-foot-line1{font-size:17px;font-weight:700;letter-spacing:.02em}.ks-footer-ribbon .ks-foot-line2{font-size:15px;color:#f3e2ae;margin-top:4px}@media(max-width:900px){header.ks-header .brand img,.ks-footer-ribbon img{width:48px!important;height:48px!important;min-width:48px!important}}</style>'
+          css = '<style id="ks-logo-standard">header.ks-header .brand img,.ks-footer-ribbon img{width:56px!important;height:56px!important;min-width:56px!important;border-radius:50%!important;border:2px solid #d9b45c!important;background:#11100d!important;object-fit:cover!important;box-shadow:0 0 0 3px rgba(217,180,92,.45)!important;margin:0!important;padding:0!important}footer:not(.ks-footer-ribbon),#footer-placeholder,.footer{display:none!important}.ks-footer-ribbon{margin-top:48px;background:linear-gradient(90deg,#11100d 0%,#332913 55%,#8a6a1f 100%);color:#fff;padding:24px 20px;display:flex;align-items:center;justify-content:center;gap:18px;text-align:center;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}.ks-footer-ribbon .ks-foot-line1{font-size:17px;font-weight:700}.ks-footer-ribbon .ks-foot-line2{font-size:15px;color:#f3e2ae;margin-top:4px}@media(max-width:900px){header.ks-header .brand img,.ks-footer-ribbon img{width:48px!important;height:48px!important;min-width:48px!important}}</style>'
+          def clean(m):
+              t = m.group(0)
+              return t if ('All rights reserved' in t or 'جميع الحقوق محفوظة' in t) else ''
           for path in sorted(glob.glob('*.html') + glob.glob('ar/*.html')):
               ar = path.startswith('ar/')
               prefix = '../' if ar else ''
               s = open(path, encoding='utf-8', errors='ignore').read()
               orig = s
               s = re.sub(r'<style id="ks-logo-standard">.*?</style>', '', s, flags=re.S)
+              s = re.sub(r'<div[^>]*id="footer-placeholder"[^>]*>.*?</div>', '', s, flags=re.S)
+              s = re.sub(r'<(p|div|small|span)[^>]*>\s*©\s*20\d\d[^<]*</\1>', clean, s)
               if '</head>' in s:
                   s = s.replace('</head>', css + '</head>', 1)
               img = '<img src="' + prefix + 'favicon.png" alt="Kasem Saied golden KS logo">'
-              s = re.sub(r'(<a class="brand"[^>]*>)(\s*<span)', r'\1' + img + r'\2', s, count=1) if 'favicon.png" alt="Kasem Saied golden KS logo"><span' not in s and not re.search(r'<a class="brand"[^>]*>\s*<img', s) else s
+              if not re.search(r'<a class="brand"[^>]*>\s*<img', s):
+                  s = re.sub(r'(<a class="brand"[^>]*>)(\s*<span)', r'\1' + img + r'\2', s, count=1)
               if ar:
                   foot = '<footer class="ks-footer-ribbon">' + img + '<div><div class="ks-foot-line1">© 2026 قاسم سعيد — جميع الحقوق محفوظة</div><div class="ks-foot-line2">مساعد تنفيذي أول — الرياض، المملكة العربية السعودية</div></div></footer>'
               else:
@@ -38,6 +44,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Large KS circle and golden footer ribbon all pages" || exit 0
+          git commit -m "Only golden footer ribbon, remove old copyright lines" || exit 0
           git pull --rebase origin main || true
           git push
