@@ -10,16 +10,21 @@ jobs:
       - run: pip install -q beautifulsoup4
       - run: |
           python3 - <<'PY'
-          import copy, os
+          import copy, os, re, unicodedata
           from bs4 import BeautifulSoup
           keys=['Arabic Literature Bachelor','Professional Diploma-Business','International Certificate-Strategical','CRM Course Certificate','P.C (Dos)','P.C (Win)']
           css='#ks-education-top{width:min(94vw,1500px)!important;max-width:1500px!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box!important}#ks-education-top .ks-edu-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:24px!important;justify-content:center!important}#ks-education-top article{min-height:250px!important;box-sizing:border-box!important}@media(max-width:900px){#ks-education-top .ks-edu-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}@media(max-width:600px){#ks-education-top .ks-edu-grid{grid-template-columns:minmax(0,1fr)!important}}'
+          def norm(s):
+              s=unicodedata.normalize('NFKD',s)
+              return re.sub(r'[^0-9A-Za-z\u0600-\u06FF]+','',s).lower()
           for path, edu_words, prof_words, first_words in [
-              ('certificates.html','Education & Diplomas','Professional Courses','Employer Experience'),
-              ('ar/certificates.html','المؤهلات العلمية','الدورات المهنية','شهادات الخبرة')]:
+              ('certificates.html','Education','Professional Courses','Employer'),
+              ('ar/certificates.html','المؤهلات','الدورات','الخبرة')]:
               soup=BeautifulSoup(open(path,encoding='utf-8').read(),'html.parser')
+              heads=soup.find_all(['h2','h3'])
+              print(path,'headings',[h.get_text(' ',strip=True) for h in heads])
               def find_h(words):
-                  return next(h for h in soup.find_all('h2') if words in h.get_text(' ',strip=True))
+                  return next(h for h in heads if norm(words) in norm(h.get_text(' ',strip=True)))
               edu_h=find_h(edu_words); prof_h=find_h(prof_words); first_h=find_h(first_words)
               def section_of(h):
                   sec=h.find_parent('section')
