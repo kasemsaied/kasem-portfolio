@@ -1,0 +1,83 @@
+name: Education certificates top 3x2
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q beautifulsoup4
+      - run: |
+          python3 - <<'PY'
+          import copy, os, re
+          from bs4 import BeautifulSoup
+          keys=['Arabic Literature Bachelor','Professional Diploma-Business','International Certificate-Strategical','CRM Course Certificate','P.C (Dos)','P.C (Win)']
+          css='#ks-education-top{width:min(94vw,1500px)!important;max-width:1500px!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box!important}#ks-education-top .ks-edu-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:24px!important;justify-content:center!important}#ks-education-top article{min-height:250px!important;box-sizing:border-box!important}@media(max-width:900px){#ks-education-top .ks-edu-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}@media(max-width:600px){#ks-education-top .ks-edu-grid{grid-template-columns:minmax(0,1fr)!important}}'
+          for path, edu_words, prof_words, first_words in [
+              ('certificates.html','Education & Diplomas','Professional Courses','Employer Certificates'),
+              ('ar/certificates.html','المؤهلات العلمية','الدورات المهنية','شهادات الخبرة')]:
+              soup=BeautifulSoup(open(path,encoding='utf-8').read(),'html.parser')
+              def find_h(words):
+                  return next(h for h in soup.find_all('h2') if words in h.get_text(' ',strip=True))
+              edu_h=find_h(edu_words); prof_h=find_h(prof_words); first_h=find_h(first_words)
+              def section_of(h):
+                  sec=h.find_parent('section')
+                  if sec: return sec
+                  # climb to a container that holds articles but is not main/body
+                  node=h
+                  while node.parent and node.parent.name not in ('main','body','html'):
+                      node=node.parent
+                      if node.find('article'): return node
+                  return h.parent
+              edu_sec=section_of(edu_h); prof_sec=section_of(prof_h); first_sec=section_of(first_h)
+              print(path,'edu',edu_sec.name,edu_sec.get('class'),'prof',prof_sec.name,prof_sec.get('class'),'first',first_sec.name,first_sec.get('class'))
+              articles=[]
+              for sec in [edu_sec,prof_sec]:
+                  for a in sec.find_all('article'):
+                      if a not in articles: articles.append(a)
+              by={}
+              for k in keys:
+                  for a in articles:
+                      hrefs=' '.join(x.get('href','') for x in a.find_all('a'))
+                      if k.lower() in hrefs.lower(): by[k]=a; break
+              print(path,'found',list(by))
+              assert len(by)>=5, by.keys()
+              # Arabic combined DOS+Windows card: split into two
+              if by.get(keys[4]) is not None and by.get(keys[4]) is by.get(keys[5]):
+                  orig=by[keys[4]]; clone=copy.deepcopy(orig)
+                  for card,keep,drop,title in [(orig,keys[4],keys[5],'دورة الحاسب بنظام DOS – 1996'),(clone,keys[5],keys[4],'دورة الحاسب بنظام Windows – 1996')]:
+                      for x in card.find_all('a'):
+                          if drop.lower() in x.get('href','').lower(): x.decompose()
+                      h=card.find(['h3','h4'])
+                      if h: h.string=title
+                  by[keys[5]]=clone
+              ordered=[by[k].extract() if by[k].parent else by[k] for k in keys if k in by]
+              # grid container inside education section
+              grid=None
+              for d in edu_sec.find_all('div'):
+                  if d.find('article',recursive=False) or 'grid' in ' '.join(d.get('class',[])): grid=d; break
+              if grid is None:
+                  grid=soup.new_tag('div'); edu_sec.append(grid)
+              grid['class']=list(grid.get('class',[]))+['ks-edu-grid']
+              for a in list(grid.find_all('article')): a.extract()
+              for a in ordered: grid.append(a)
+              edu_sec['id']='ks-education-top'
+              if prof_sec is not edu_sec: prof_sec.decompose()
+              edu_sec.extract()
+              first_sec.insert_before(edu_sec)
+              style=soup.find('style',id='ks-edu-top')
+              if style: style.decompose()
+              st=soup.new_tag('style',id='ks-edu-top'); st.string=css; soup.head.append(st)
+              open(path,'w',encoding='utf-8').write(str(soup))
+              print(path,'ordered',len(ordered))
+          for old in ['.github/workflows/stc-grid.yml']:
+              if os.path.exists(old): os.remove(old)
+          PY
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Education and courses top 3x2 centred EN AR" || exit 0
+          git pull --rebase origin main || true
+          git push
