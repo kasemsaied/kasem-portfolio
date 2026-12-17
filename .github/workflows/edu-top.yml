@@ -19,7 +19,7 @@ jobs:
               return re.sub(r'[^0-9A-Za-z\u0600-\u06FF]+','',s).lower()
           for path, edu_words, prof_words, first_words in [
               ('certificates.html','Education','Professional Courses','Employer'),
-              ('ar/certificates.html','المؤهلات','الدورات','الخبرة')]:
+              ('ar/certificates.html','المؤهلات','دورات','الخبرة')]:
               soup=BeautifulSoup(open(path,encoding='utf-8').read(),'html.parser')
               heads=soup.find_all(['h2','h3'])
               print(path,'headings',[h.get_text(' ',strip=True) for h in heads])
