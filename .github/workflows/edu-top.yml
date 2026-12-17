@@ -10,12 +10,12 @@ jobs:
       - run: pip install -q beautifulsoup4
       - run: |
           python3 - <<'PY'
-          import copy, os, re
+          import copy, os
           from bs4 import BeautifulSoup
           keys=['Arabic Literature Bachelor','Professional Diploma-Business','International Certificate-Strategical','CRM Course Certificate','P.C (Dos)','P.C (Win)']
           css='#ks-education-top{width:min(94vw,1500px)!important;max-width:1500px!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box!important}#ks-education-top .ks-edu-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:24px!important;justify-content:center!important}#ks-education-top article{min-height:250px!important;box-sizing:border-box!important}@media(max-width:900px){#ks-education-top .ks-edu-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}@media(max-width:600px){#ks-education-top .ks-edu-grid{grid-template-columns:minmax(0,1fr)!important}}'
           for path, edu_words, prof_words, first_words in [
-              ('certificates.html','Education & Diplomas','Professional Courses','Employer Certificates'),
+              ('certificates.html','Education & Diplomas','Professional Courses','Employer Experience'),
               ('ar/certificates.html','المؤهلات العلمية','الدورات المهنية','شهادات الخبرة')]:
               soup=BeautifulSoup(open(path,encoding='utf-8').read(),'html.parser')
               def find_h(words):
@@ -24,7 +24,6 @@ jobs:
               def section_of(h):
                   sec=h.find_parent('section')
                   if sec: return sec
-                  # climb to a container that holds articles but is not main/body
                   node=h
                   while node.parent and node.parent.name not in ('main','body','html'):
                       node=node.parent
@@ -43,17 +42,15 @@ jobs:
                       if k.lower() in hrefs.lower(): by[k]=a; break
               print(path,'found',list(by))
               assert len(by)>=5, by.keys()
-              # Arabic combined DOS+Windows card: split into two
               if by.get(keys[4]) is not None and by.get(keys[4]) is by.get(keys[5]):
                   orig=by[keys[4]]; clone=copy.deepcopy(orig)
-                  for card,keep,drop,title in [(orig,keys[4],keys[5],'دورة الحاسب بنظام DOS – 1996'),(clone,keys[5],keys[4],'دورة الحاسب بنظام Windows – 1996')]:
+                  for card,drop,title in [(orig,keys[5],'دورة الحاسب بنظام DOS – 1996'),(clone,keys[4],'دورة الحاسب بنظام Windows – 1996')]:
                       for x in card.find_all('a'):
                           if drop.lower() in x.get('href','').lower(): x.decompose()
                       h=card.find(['h3','h4'])
                       if h: h.string=title
                   by[keys[5]]=clone
               ordered=[by[k].extract() if by[k].parent else by[k] for k in keys if k in by]
-              # grid container inside education section
               grid=None
               for d in edu_sec.find_all('div'):
                   if d.find('article',recursive=False) or 'grid' in ' '.join(d.get('class',[])): grid=d; break
