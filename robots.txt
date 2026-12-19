@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kasemsaied.github.io/kasem-portfolio/sitemap.xml
