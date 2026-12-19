@@ -1085,5 +1085,225 @@ input,textarea,select{font-size:var(--ks-text)!important;line-height:1.6!importa
 .hero-name,.profile-name{font-size:var(--ks-card-title)!important}
 .ico,.support-icon,.icon{font-size:18px!important}
 </style>
+<style id="ks-colour">
+/* ===== Kasem Saied — unified golden colour + 3D cards (2026-12) =====
+   Home's palette is the standard for every page, English and Arabic.
+   This layer comes last, beside the typography layer, because the pages
+   grew up with their own colours: Home/Services in warm cream, About and
+   support-details on plain white panels, Executive fully dark, and the
+   Arabic pages each with a slightly different cream. Canonical copy:
+   assets/style.css. Dark black-and-gold stays as an accent — header,
+   centrepiece bands, counter tiles, cover strip, closing CTAs, footer. */
+:root{
+  --ks-page:#f4efe4;
+  --ks-card-top:#fffaf0; --ks-card:#fbf4e7; --ks-card-soft:#f8ecd8;
+  --ks-inner-top:#fffdf6; --ks-inner:#fdf1dc;
+  --ks-ink:#2c2924; --ks-body-text:#4a3f2d; --ks-gold:#d0a13c;
+  --ks-gold-deep:#8a6a1f; --ks-gold-text:#6f520f; --ks-gold-soft:#f3d89c;
+  --ks-border:rgba(208,161,60,.34); --ks-border-strong:rgba(208,161,60,.55);
+  --ks-dark:#11100d; --ks-dark-2:#2b2110; --ks-on-dark:#f3e2ae; --ks-on-dark-soft:#d8c9a3;
+  /* layered warm depth: top highlight, contact shadow, ambient shadow */
+  --ks-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(138,106,31,.10),
+    0 2px 4px rgba(90,65,10,.09),0 14px 28px rgba(90,65,10,.14),0 32px 56px -20px rgba(90,65,10,.28);
+  --ks-shadow-hover:inset 0 1px 0 rgba(255,255,255,1),inset 0 -1px 0 rgba(138,106,31,.12),
+    0 4px 8px rgba(90,65,10,.10),0 24px 40px rgba(90,65,10,.20),0 48px 80px -24px rgba(90,65,10,.38);
+  --ks-shadow-dark:inset 0 1px 0 rgba(243,226,174,.22),inset 0 -1px 0 rgba(0,0,0,.5),
+    0 3px 6px rgba(60,45,10,.22),0 20px 38px rgba(60,45,10,.30),0 44px 76px -22px rgba(60,45,10,.45);
+  --ks-shadow-dark-hover:inset 0 1px 0 rgba(243,226,174,.30),inset 0 -1px 0 rgba(0,0,0,.5),
+    0 6px 10px rgba(60,45,10,.24),0 30px 52px rgba(60,45,10,.38),0 62px 100px -26px rgba(60,45,10,.55);
+  --ks-sheen:linear-gradient(180deg,rgba(255,255,255,.70),rgba(255,255,255,0) 44%);
+  /* old variable names the pages still use, pointed at the same palette */
+  --bg-body:var(--ks-page);--bg-page:var(--ks-page);--bg:var(--ks-page);
+  --bg-card:var(--ks-card);--panel:var(--ks-card);--bg-card-soft:var(--ks-card-soft);
+  --bg-accent:var(--ks-card-soft);--border-soft:#e4d2ab;--stroke:#e4d2ab;--stroke-2:#e4d2ab;
+  --text-main:var(--ks-ink);--ink:var(--ks-ink);
+}
+body{background:var(--ks-page)!important;color:var(--ks-ink)!important}
+h1,h2,h3,h4,h1 em,.hero-title,.page-title,.cert-title,.timeline-role,.ks-tl-org{color:var(--ks-ink)!important}
+h1 em{color:var(--ks-gold-text)!important}
+p,li,dd,td,.muted,.sub,.detail,.hero-sub,.section-intro,.section-caption,.lead,.about p,
+.cert-org,.cert-meta,.ks-tl-role,.ks-books-note,.profile-meta,.profile-tag,.hero-caption,
+.timeline-company,.timeline-period,.ks-filter-status,.form-helper{color:var(--ks-body-text)!important}
+.eyebrow,.kicker,.adv-eye,.hero-eyebrow,.hero-kicker,.section-kicker,.page-kicker,.cert-type,
+.card-header-label,.hero-subtitle,.cap,.role time,.role .date,.ks-tl-dates,.company,
+.profile-role,.hero-role,.profile-title,.quick-facts h3,.en-label,.page-subtitle{color:var(--ks-gold-text)!important}
+a{color:inherit}
+.cert-link,.link-inline,.ks-amazon-link,.ks-book .ks-amazon,.ks-books-note a,.contact a{color:var(--ks-gold-text)!important}
+
+/* ---- major surfaces: Home's golden cream, with depth ---- */
+.hero,.hero-card,.adv-hero,.ks-ab-hero{
+  background:var(--ks-sheen),linear-gradient(145deg,#fffaf1,var(--ks-card-soft))!important;
+  border:1px solid var(--ks-border-strong)!important;border-radius:28px!important;box-shadow:var(--ks-shadow)!important}
+.card,.profile-card,.section-card,.contact-panel,.contact-card,.details-card,.info-card,
+.adv-cta,.section,.toc,.arx,.panel,.ks-ab-sec,#published-books,.cta-bar{
+  background:var(--ks-sheen),linear-gradient(160deg,var(--ks-card-top),var(--ks-card))!important;
+  border:1px solid var(--ks-border)!important;border-radius:24px!important;box-shadow:var(--ks-shadow)!important;color:var(--ks-ink)!important}
+.card--highlight{background:var(--ks-sheen),linear-gradient(160deg,#fff3d6,var(--ks-card-soft))!important}
+
+/* ---- inner boxes: a step lighter, still golden, never flat white ---- */
+.support-item,.item,.role,.book,.cert-card,.portfolio-card,.adv-card,.ks-step,.ks-call,.ks-book,
+.ks-faq details,.timeline-item,.support-card,.home-book,.arx-book,.arx-box,.mini .box,.toc a,
+.ks-ab-card,.ks-ab-role,.ks-ab-cred,#published-books li,#stc-training-certificates a{
+  background:var(--ks-sheen),linear-gradient(165deg,var(--ks-inner-top),var(--ks-inner))!important;
+  border:1px solid var(--ks-border)!important;border-radius:20px!important;box-shadow:var(--ks-shadow)!important;color:var(--ks-ink)!important}
+.ks-call{border-inline-start:4px solid var(--ks-gold)!important}
+.role{border-inline-start:5px solid var(--ks-gold)!important}
+.ks-ab-role{border-inline-start:1px solid var(--ks-border)!important}
+.icon,.ico,.arx-ico,.support-icon{background:linear-gradient(150deg,#2b2110,#11100d)!important;
+  border:1px solid var(--ks-gold)!important;box-shadow:inset 0 1px 0 rgba(243,226,174,.35),0 8px 18px rgba(60,45,10,.30)!important;color:var(--ks-on-dark)!important}
+.ks-card-num{color:var(--ks-gold-deep)!important}
+.tag,.pill,.chip,.badge,.info-tags span,.support-tag,.card-badge,.home-company,.ks-ab-chip,.role .top span{
+  background:linear-gradient(180deg,#fff8ea,var(--ks-card-soft))!important;
+  border:1px solid var(--ks-border-strong)!important;color:#5f470c!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 4px 10px rgba(90,65,10,.12)!important}
+.pdf-badge,.cert-card .pdf-badge{background:linear-gradient(180deg,#f3d89c,#e6c978)!important;
+  border:1px solid var(--ks-gold-deep)!important;color:#3d2c05!important;box-shadow:0 5px 12px rgba(90,65,10,.22)!important}
+
+/* ---- buttons, filter, forms ---- */
+.btn,.btn-primary,.send-btn,.btn-submit,.adv-gold{
+  background:linear-gradient(180deg,#e8c877,var(--ks-gold) 55%,#b98a1e)!important;color:#1f1805!important;
+  border:1px solid var(--ks-gold-deep)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 3px 6px rgba(90,65,10,.18),0 14px 28px -8px rgba(90,65,10,.45)!important}
+.btn-outline,.btn-ghost,.btn-secondary,.btn.secondary,.btn.alt,.adv-line,.back,.pill-link{
+  background:linear-gradient(180deg,rgba(255,253,246,.95),rgba(248,236,216,.95))!important;
+  color:var(--ks-gold-text)!important;border:1.5px solid var(--ks-gold)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 8px 18px -6px rgba(90,65,10,.30)!important}
+.ks-filter button{background:linear-gradient(180deg,#fffdf6,#f8ecd8)!important;color:#4a3a12!important;
+  border:1.5px solid var(--ks-border-strong)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 5px 12px rgba(90,65,10,.14)!important}
+.ks-filter button:hover{border-color:var(--ks-gold-deep)!important}
+.ks-filter button[aria-pressed="true"]{background:linear-gradient(150deg,#2b2110,#11100d)!important;
+  color:var(--ks-on-dark)!important;border-color:var(--ks-gold-deep)!important;box-shadow:var(--ks-shadow-dark)!important}
+input,textarea,select,.field{background:#fffdf6!important;color:var(--ks-ink)!important;
+  border:1px solid var(--ks-border-strong)!important;
+  box-shadow:inset 0 2px 5px rgba(90,65,10,.10),inset 0 -1px 0 rgba(255,255,255,.9)!important}
+input:focus,textarea:focus,select:focus,.field:focus{border-color:var(--ks-gold-deep)!important;
+  box-shadow:inset 0 2px 5px rgba(90,65,10,.08),0 0 0 3px rgba(208,161,60,.30)!important;outline:none}
+label,.field-label{color:#5f470c!important}
+.ks-catalogue-btn{background:linear-gradient(150deg,#2b2110,#11100d)!important;color:var(--ks-on-dark)!important;
+  border:1px solid var(--ks-gold)!important;box-shadow:var(--ks-shadow-dark)!important}
+.ks-catalogue-btn-outline{background:linear-gradient(180deg,#fffdf6,#f8ecd8)!important;color:var(--ks-gold-text)!important}
+
+/* ---- dark accents, and only accents ---- */
+header{background:linear-gradient(90deg,#11100d 0%,#332913 55%,#8a6a1f 100%)!important}
+html[dir="rtl"] header{background:linear-gradient(270deg,#11100d 0%,#332913 55%,#8a6a1f 100%)!important}
+header .logo,header .brand{color:#f7ead0!important}
+header nav a{color:#f7ead0!important}
+.ks-counter,.stat,.home-stat{
+  background:linear-gradient(180deg,rgba(243,226,174,.14),rgba(243,226,174,0) 46%),linear-gradient(150deg,#2b2110,#11100d)!important;
+  border:1px solid var(--ks-gold-deep)!important;border-radius:18px!important;box-shadow:var(--ks-shadow-dark)!important;color:var(--ks-on-dark-soft)!important}
+.ks-counter-num,.stat b,.home-stat b{color:var(--ks-on-dark)!important}
+.ks-counter-label,.stat span,.home-stat span{color:#e6d9b8!important}
+.ks-band,.ks-centrepiece,.ks-strip,.cta-card,section.cta,.ks-cta{
+  background:radial-gradient(ellipse at 50% 0%,#2a2210 0%,#11100d 58%,#0a0908 100%)!important;
+  border:1px solid var(--ks-gold-deep)!important;box-shadow:var(--ks-shadow-dark)!important;color:var(--ks-on-dark-soft)!important}
+.ks-band h2,.ks-centrepiece h2,.ks-strip h2,.cta-card h2,section.cta h2,.ks-cta h2,
+.ks-band blockquote,.ks-centrepiece blockquote,.ks-strip-title{color:#f7ead0!important}
+.ks-band p,.ks-centrepiece p,.cta-card p,section.cta p,.ks-cta p,.ks-cta li,.cta-card li,section.cta li{color:var(--ks-on-dark-soft)!important}
+.ks-band .kicker,.ks-cta .kicker,.cta-card .kicker,section.cta .kicker,.ks-centrepiece figcaption{color:#e8c877!important}
+.ks-strip-link{color:#e8c877!important}
+section.cta .btn-outline,.ks-cta .btn.alt,.cta-card .btn-outline{
+  background:rgba(243,226,174,.08)!important;color:var(--ks-on-dark)!important;border-color:var(--ks-gold)!important}
+.ks-soon,.designed-cover{background:linear-gradient(165deg,#11100d,#3a2c10 58%,#8a6a1f)!important;
+  border:1px solid var(--ks-gold)!important;color:var(--ks-on-dark)!important;box-shadow:var(--ks-shadow-dark)!important}
+.ks-soon .ks-soon-years{color:#e6d9b8!important}
+.ks-footer-ribbon{box-shadow:0 -6px 24px rgba(60,45,10,.25)}
+#ks-float-actions a:first-child{box-shadow:inset 0 1px 0 rgba(243,226,174,.35),0 14px 32px rgba(60,45,10,.40)!important}
+#ks-float-actions a:last-child{box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 14px 32px rgba(6,61,30,.35)!important}
+.timeline .role::before{background:#fbf4e7!important;border:2px solid var(--ks-gold)!important}
+.timeline .role:first-child::before{background:var(--ks-gold)!important}
+.photo,.profile-photo,.ks-adv-portrait img,.ks-ab-portrait img{border:2px solid var(--ks-gold)!important;
+  box-shadow:0 4px 8px rgba(90,65,10,.16),0 28px 56px -16px rgba(90,65,10,.45)!important}
+
+/* Executive's hero was bare text on black; now that it sits on a cream
+   card it needs real padding and a gap under the header */
+.hero:has(.photo){padding:58px 50px!important;margin:28px 0 10px}
+@media(max-width:900px){.hero:has(.photo){padding:38px 26px!important}}
+/* ---- 3D movement: lift and a few degrees at most ----
+   JS marks leaf cards .ks-tilt (never containers holding other cards, never
+   forms or FAQ) and feeds --ks-rx/--ks-ry from the cursor. Without JS the
+   same boxes still lift on hover from the selector list below. */
+.support-item,.item,.role,.book,.cert-card,.portfolio-card,.adv-card,.ks-step,.ks-call,.ks-book,
+.timeline-item,.support-card,.home-book,.arx-book,.arx-box,.mini .box,.ks-counter,.stat,.home-stat,
+.ks-ab-card,.ks-ab-role,.ks-ab-cred,#published-books li,#stc-training-certificates a,.ks-tilt{
+  transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease;
+  transform-style:preserve-3d;will-change:auto}
+.ks-faq details{transition:box-shadow .28s ease,border-color .28s ease}
+@media(hover:hover) and (pointer:fine){
+  .support-item:hover,.item:hover,.role:hover,.book:hover,.cert-card:hover,.portfolio-card:hover,
+  .adv-card:hover,.ks-step:hover,.ks-call:hover,.ks-book:hover,.timeline-item:hover,.support-card:hover,
+  .home-book:hover,.arx-book:hover,.arx-box:hover,.mini .box:hover,.ks-ab-card:hover,.ks-ab-role:hover,
+  .ks-ab-cred:hover,#published-books li:hover,#stc-training-certificates a:hover{
+    transform:perspective(950px) translateY(-7px)!important;box-shadow:var(--ks-shadow-hover)!important;
+    border-color:var(--ks-border-strong)!important;position:relative;z-index:2}
+  .ks-counter:hover,.stat:hover,.home-stat:hover{
+    transform:perspective(950px) translateY(-6px)!important;box-shadow:var(--ks-shadow-dark-hover)!important;position:relative;z-index:2}
+  /* cursor tilt wins over the plain lift when JS is running */
+  .ks-tilt.ks-tilting{transition:transform .12s ease-out,box-shadow .28s ease;
+    transform:perspective(950px) rotateX(var(--ks-rx,0deg)) rotateY(var(--ks-ry,0deg)) translateY(-7px)!important;
+    position:relative;z-index:2}
+  .ks-faq details:hover{box-shadow:var(--ks-shadow-hover)!important;border-color:var(--ks-border-strong)!important}
+  .btn:hover,.btn-primary:hover,.send-btn:hover,.btn-submit:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 8px 14px rgba(90,65,10,.18),0 22px 38px -10px rgba(90,65,10,.50)!important}
+  .ks-book img,.book img,.home-book img,#published-books img{transition:transform .4s ease,box-shadow .4s ease;
+    box-shadow:0 3px 6px rgba(60,45,10,.20),0 18px 34px -10px rgba(60,45,10,.42)}
+  .ks-book:hover img,.book:hover img,.home-book:hover img,#published-books li:hover img{
+    transform:translateY(-6px) scale(1.025);box-shadow:0 6px 10px rgba(60,45,10,.20),0 30px 48px -12px rgba(60,45,10,.52)}
+}
+/* touch: a tap presses the box in, then it settles back */
+@media(hover:none){
+  .support-item:active,.item:active,.role:active,.book:active,.cert-card:active,.portfolio-card:active,
+  .adv-card:active,.ks-step:active,.ks-call:active,.ks-book:active,.timeline-item:active,.support-card:active,
+  .home-book:active,.ks-counter:active,.stat:active,.home-stat:active,.ks-ab-card:active,.ks-ab-role:active,
+  .ks-ab-cred:active,#published-books li:active,#stc-training-certificates a:active,.ks-tilt:active{
+    transform:perspective(950px) translateY(-2px) scale(.992)!important;box-shadow:var(--ks-shadow-hover)!important;
+    transition:transform .10s ease,box-shadow .10s ease}
+  .btn:active,.ks-filter button:active{transform:translateY(1px) scale(.98)}
+}
+@media(prefers-reduced-motion:reduce){
+  .support-item,.item,.role,.book,.cert-card,.portfolio-card,.adv-card,.ks-step,.ks-call,.ks-book,
+  .timeline-item,.support-card,.home-book,.arx-book,.arx-box,.mini .box,.ks-counter,.stat,.home-stat,
+  .ks-ab-card,.ks-ab-role,.ks-ab-cred,#published-books li,#stc-training-certificates a,.ks-tilt,.btn{
+    transition:none!important}
+  .support-item:hover,.item:hover,.role:hover,.book:hover,.cert-card:hover,.portfolio-card:hover,
+  .adv-card:hover,.ks-step:hover,.ks-call:hover,.ks-book:hover,.timeline-item:hover,.support-card:hover,
+  .home-book:hover,.arx-book:hover,.arx-box:hover,.mini .box:hover,.ks-counter:hover,.stat:hover,
+  .home-stat:hover,.ks-ab-card:hover,.ks-ab-role:hover,.ks-ab-cred:hover,#published-books li:hover,
+  #stc-training-certificates a:hover,.ks-tilt.ks-tilting,.ks-tilt:active,.btn:hover,.btn:active,
+  .ks-book:hover img,.book:hover img,.home-book:hover img{transform:none!important}
+}
+</style>
+<script id="ks-tilt-js">
+(function(){
+"use strict";
+var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(reduced)return;
+var SEL=".support-item,.item,.role,.book,.cert-card,.portfolio-card,.adv-card,.ks-step,.ks-call,.ks-book,.timeline-item,.support-card,.home-book,.arx-book,.arx-box,.mini .box,.ks-counter,.stat,.home-stat,.ks-ab-card,.ks-ab-role,.ks-ab-cred,#published-books li,#stc-training-certificates a,.card";
+var els=[].slice.call(document.querySelectorAll(SEL)).filter(function(el){
+  /* leaf cards only: no containers holding other cards, no forms, no FAQ */
+  return !el.querySelector(SEL+",form,input,textarea,select,details")&&!el.closest("form,details");
+});
+els.forEach(function(el){el.classList.add("ks-tilt");});
+if(!(window.matchMedia&&window.matchMedia("(hover:hover) and (pointer:fine)").matches))return;
+els.forEach(function(el){
+  var book=el.matches(".book,.ks-book,.home-book,#published-books li");
+  var max=book?4:3, raf=null;
+  el.addEventListener("pointermove",function(e){
+    if(raf)return;
+    raf=requestAnimationFrame(function(){
+      raf=null;
+      var r=el.getBoundingClientRect(); if(!r.width||!r.height)return;
+      var x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+      el.style.setProperty("--ks-ry",(x*2*max).toFixed(2)+"deg");
+      el.style.setProperty("--ks-rx",(-y*2*max).toFixed(2)+"deg");
+      el.classList.add("ks-tilting");
+    });
+  });
+  el.addEventListener("pointerleave",function(){
+    el.classList.remove("ks-tilting");
+    el.style.removeProperty("--ks-rx");el.style.removeProperty("--ks-ry");
+  });
+});
+})();
+</script>
 </body>
 </html>
