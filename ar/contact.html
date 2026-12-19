@@ -381,12 +381,12 @@ header.ks-header nav a:hover,header.ks-header nav a.active{color:#ffffff!importa
           <div>
             <h1 class="form-title">نموذج تواصل سريع</h1>
             <p class="form-helper">
-              يمكنك استخدام النموذج لإرسال رسالة مختصرة. سأتفقد البريد الإلكتروني الافتراضي لديك لتأكيد الإرسال.
-              أفضل طريقة للتواصل هي البريد الإلكتروني أو رسالة مكتوبة أولاً، ثم يمكن ترتيب مكالمة أو اجتماع حسب ما يناسب جدولك.
+              املأ النموذج واضغط «إرسال الرسالة». سيفتح تطبيق البريد الافتراضي لديك والرسالة موجَّهة جاهزة إلى قاسم —
+              ولن يُرسَل شيء حتى تضغط زر الإرسال هناك. إذا لم يفتح أي تطبيق بريد، فاكتب مباشرة إلى
+              <a href="mailto:kasem.saied@gmail.com">kasem.saied@gmail.com</a>.
             </p>
 
-            <form class="contact-form"
-              onsubmit="window.location='mailto:kasem.saied@gmail.com?subject=' + encodeURIComponent(this.subject.value || 'رسالة جديدة من النموذج') + '&body=' + encodeURIComponent('الاسم: ' + (this.name.value || '') + '\nالبريد الإلكتروني: ' + (this.email.value || '') + '\n\nالرسالة:\n' + (this.message.value || '')); return false;">
+            <form class="contact-form" id="ks-contact-form">
               <div>
                 <div class="field-label">البريد الإلكتروني</div>
                 <input class="field" type="email" name="email" placeholder="your@email.com" required />
@@ -394,7 +394,7 @@ header.ks-header nav a:hover,header.ks-header nav a.active{color:#ffffff!importa
 
               <div>
                 <div class="field-label">الاسم الكامل</div>
-                <input class="field" type="text" name="name" placeholder="اكتب اسمك هنا" />
+                <input class="field" type="text" name="name" autocomplete="name" required placeholder="اكتب اسمك هنا" />
               </div>
 
               <div>
@@ -404,7 +404,7 @@ header.ks-header nav a:hover,header.ks-header nav a.active{color:#ffffff!importa
 
               <div>
                 <div class="field-label">الرسالة</div>
-                <textarea class="field field-textarea" name="message"
+                <textarea class="field field-textarea" name="message" required
                   placeholder="اكتب بإيجاز ما تود مناقشته أو نوع الفرصة التي ترغب في الحديث عنها."></textarea>
               </div>
 
@@ -412,6 +412,17 @@ header.ks-header nav a:hover,header.ks-header nav a.active{color:#ffffff!importa
                 <button type="submit" class="btn-submit">إرسال الرسالة</button>
               </div>
             </form>
+            <script>
+            document.getElementById('ks-contact-form').addEventListener('submit', function (e) {
+              e.preventDefault();
+              var f = new FormData(e.target);
+              var subject = (f.get('subject') || '').trim() || 'رسالة جديدة من نموذج الموقع';
+              var body = 'الاسم: ' + (f.get('name') || '') + '\nالبريد الإلكتروني: ' + (f.get('email') || '') +
+                         '\n\nالرسالة:\n' + (f.get('message') || '');
+              window.location.href = 'mailto:kasem.saied@gmail.com?subject=' + encodeURIComponent(subject) +
+                                     '&body=' + encodeURIComponent(body);
+            });
+            </script>
           </div>
 
           <!-- Right: contact info -->
@@ -436,13 +447,13 @@ header.ks-header nav a:hover,header.ks-header nav a.active{color:#ffffff!importa
             </p>
             <p class="info-item">
               <strong>حساب لينكدإن:</strong>
-              <a href="https://www.linkedin.com/in/kasem-saied" target="_blank" rel="noopener">
+              <a href="https://www.linkedin.com/in/kasem-saied/" target="_blank" rel="noopener">
                 linkedin.com/in/kasem-saied
               </a>
             </p>
 
             <div class="info-links">
-              <span class="pill-link">متاح لدعم قيادات عن بُعد في السعودية ودولياً</span>
+              <span class="pill-link">منفتح على الفرصة العليا المناسبة في المملكة العربية السعودية</span>
               <span class="pill-link">جاهز لمقابلات عبر Zoom / Teams حسب الترتيب</span>
             </div>
           </aside>
@@ -462,5 +473,76 @@ header.ks-header nav a:hover,header.ks-header nav a.active{color:#ffffff!importa
  
     </div>
   </div>
-<footer class="ks-footer-ribbon"><img src="../favicon.png" alt="Kasem Saied golden KS logo"><div><div class="ks-foot-line1">© 2026 قاسم سعيد — جميع الحقوق محفوظة</div><div class="ks-foot-line2">مساعد تنفيذي أول — الرياض، المملكة العربية السعودية</div></div></footer><div id="ks-float-actions" style="position:fixed;right:22px;bottom:22px;z-index:9999;display:flex;flex-direction:column;gap:12px;align-items:flex-end;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif"><a href="../assets/Kasem-Saied-CV-2026.pdf" download style="background:linear-gradient(135deg,#11100d,#8a6a1f);color:#fff;border:2px solid #d9b45c;border-radius:999px;padding:13px 20px;font-weight:800;text-decoration:none;box-shadow:0 14px 32px rgba(0,0,0,.32);font-size:15px">⬇ تنزيل الملف التنفيذي PDF</a><a href="https://wa.me/966553075340" target="_blank" rel="noopener" aria-label="WhatsApp" style="background:#25D366;color:#fff;border-radius:999px;padding:14px 22px;font-weight:900;text-decoration:none;box-shadow:0 14px 32px rgba(0,0,0,.32);font-size:16px">💬 واتساب</a></div></body>
+<footer class="ks-footer-ribbon"><img src="../favicon.png" alt="Kasem Saied golden KS logo"><div><div class="ks-foot-line1">© 2026 قاسم سعيد — جميع الحقوق محفوظة</div><div class="ks-foot-line2">مساعد تنفيذي أول — الرياض، المملكة العربية السعودية</div></div></footer><div id="ks-float-actions" style="position:fixed;right:22px;bottom:22px;z-index:9999;display:flex;flex-direction:column;gap:12px;align-items:flex-end;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif"><a href="../assets/Kasem-Saied-CV-2026.pdf" download aria-label="تنزيل السيرة الذاتية (PDF)" title="تنزيل السيرة الذاتية (PDF)" style="background:linear-gradient(135deg,#11100d,#8a6a1f);color:#fff;border:2px solid #d9b45c;border-radius:999px;padding:13px 20px;font-weight:800;text-decoration:none;box-shadow:0 14px 32px rgba(0,0,0,.32);font-size:15px">⬇ تنزيل السيرة الذاتية (PDF)</a><a href="https://wa.me/966553075340" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp" style="background:#25D366;color:#fff;border-radius:999px;padding:14px 22px;font-weight:900;text-decoration:none;box-shadow:0 14px 32px rgba(0,0,0,.32);font-size:16px">💬 واتساب</a></div><style id="ks-improvements">
+/* ===== Kasem Saied — readability, mobile menu, floating buttons, certificates (2026-12) ===== */
+body{font-size:16px!important}
+main p,main li,body>section p,.cert-meta,.muted,.hero-note,.section-caption,.section-note,.profile-tag,.quick-facts,.info-item,.support-item p,.role p,.item p,.item li,.card p,.timeline-item p,dl,.bullets,.hero-text,.hero-summary,.page-subtitle,.hero-meta,.form-helper,.contact-info p,.info-list div,.book p,.sec-title p,.hero-sub,.section-intro{font-size:16px!important;line-height:1.7!important}
+.cert-card,.card,.portfolio-card,.support-card,.info-card,.details-card,.item,.support-item{font-size:16px!important}
+.cert-org{font-size:15px!important;line-height:1.55!important}
+.cert-title{font-size:17px!important;line-height:1.45!important}
+input,textarea,select{font-size:16px!important}
+.btn,.btn-primary,.btn-secondary,.btn-ghost{font-size:15px!important}
+.lead{font-size:19px!important;line-height:1.8!important}
+.about p{font-size:18px!important}
+.hero-eyebrow,.eyebrow,.kicker,.cert-type,.hero-kicker,.section-kicker,.page-kicker,.card-header-label,.quick-facts h3,.hero-subtitle,.adv-eye,.date,.role .date,.timeline-period,.kicker-strip,.section-header .en-label,.support-tag,.support-meta{color:#6f520f!important;font-size:13px!important}
+.profile-role,.company,.timeline-company,.cert-link{color:#6f520f!important;font-size:15px!important}
+.tag,.pill,.chip{color:#5f470c!important;font-size:13px!important}
+header nav a.active,.ks-header nav a.active{color:#11100d!important;background:linear-gradient(135deg,#f3e2ae,#d9b45c)!important}
+.card h2{font-size:20px!important;line-height:1.4!important}
+.card h3,.item h3,.support-item h3{font-size:18px!important;line-height:1.45!important}
+/* featured books + catalogue button */
+.books-grid.ks-featured-books{grid-template-columns:repeat(3,1fr)!important}
+@media(max-width:900px){.books-grid.ks-featured-books{grid-template-columns:repeat(2,1fr)!important}}
+@media(max-width:480px){.books-grid.ks-featured-books{grid-template-columns:1fr!important}}
+.ks-book-action{margin:12px 0 0!important}
+.ks-amazon-link{display:inline-block;margin-top:8px;color:#6f520f!important;font-weight:800;font-size:15px;text-decoration:underline;text-underline-offset:3px}
+.ks-catalogue-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:24px}
+.ks-catalogue-btn{display:inline-flex;align-items:center;padding:12px 24px;border-radius:999px;background:linear-gradient(135deg,#11100d,#8a6a1f);color:#fff!important;border:2px solid #d9b45c;font-weight:800;font-size:16px;text-decoration:none!important}
+.ks-catalogue-btn-outline{background:transparent;color:#6f520f!important}
+/* floating buttons: smaller on desktop, icon-only circles on mobile */
+#ks-float-actions{right:16px!important;bottom:16px!important;gap:8px!important}
+#ks-float-actions a{padding:9px 15px!important;font-size:14px!important;line-height:1.25!important}
+@media(max-width:640px){
+#ks-float-actions{right:12px!important;bottom:12px!important}
+#ks-float-actions a{width:48px!important;height:48px!important;padding:0!important;border-radius:50%!important;display:flex!important;align-items:center!important;justify-content:center!important;font-size:0!important;overflow:hidden}
+#ks-float-actions a:first-child::before{content:"\2B07";font-size:20px;line-height:1}
+#ks-float-actions a:last-child::before{content:"\1F4AC";font-size:20px;line-height:1}
+}
+/* certificates: badge moves to the opposite top corner so it never sits on the icon,
+   and cards size to their content instead of a fixed tall minimum */
+.cert-card{position:relative!important;padding:20px!important;min-height:0!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important}
+#ks-education-top article{min-height:0!important}
+.cert-card .pdf-badge{position:absolute!important;top:16px!important;left:auto!important;inset-inline-end:16px!important;width:auto!important;height:auto!important;padding:4px 9px!important;flex-direction:row!important;gap:5px!important;font-size:11px!important;font-weight:800;color:#5f470c}
+.cert-card>a:first-child{flex:0 0 auto}
+.cert-card p{margin:6px 0 10px!important}
+.cert-card .tag-row{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+.cert-card .cert-link{margin-top:10px!important;font-weight:700}
+.cert-card .cert-link-en{margin-top:4px!important}
+#stc-training-certificates a{min-height:0!important;padding:24px 18px!important;justify-content:flex-start!important}
+/* mobile menu (button is added by the small script below; without JS the old scrolling nav stays) */
+.ks-menu-btn{display:none}
+@media(max-width:900px){
+html.ks-menu-ready .ks-menu-btn{display:inline-flex!important;align-items:center;justify-content:center;width:44px;height:44px;flex:0 0 44px;margin-inline-start:auto;border-radius:12px;border:1px solid rgba(243,226,174,.8);background:rgba(0,0,0,.35);color:#f3e2ae;font-size:22px;line-height:1;cursor:pointer;padding:0}
+html.ks-menu-ready header.ks-header nav,html.ks-menu-ready header nav{display:none!important}
+html.ks-menu-ready header.ks-nav-open nav{display:flex!important;position:fixed!important;top:72px!important;left:0!important;right:0!important;flex-direction:column!important;align-items:stretch!important;gap:4px!important;padding:12px 16px 18px!important;margin:0!important;background:linear-gradient(180deg,#171410,#11100d)!important;border-bottom:2px solid #d9b45c;box-shadow:0 22px 40px rgba(0,0,0,.45);max-height:calc(100vh - 72px);overflow-y:auto!important;overflow-x:hidden!important;z-index:9998}
+html.ks-menu-ready header:not(.ks-header).ks-nav-open nav{top:76px!important;max-height:calc(100vh - 76px)}
+html.ks-menu-ready header.ks-nav-open nav a{display:block!important;margin:0!important;padding:12px 16px!important;font-size:16px!important;white-space:normal!important;text-align:start;border-radius:12px!important}
+}
+</style><script id="ks-mobile-menu">(function(){
+var header=document.querySelector('header');if(!header)return;
+var nav=header.querySelector('nav');if(!nav)return;
+var ar=(document.documentElement.lang||'').toLowerCase().indexOf('ar')===0||document.documentElement.dir==='rtl';
+if(!nav.id)nav.id='ks-main-nav';
+var btn=document.createElement('button');btn.type='button';btn.className='ks-menu-btn';
+btn.setAttribute('aria-controls',nav.id);btn.setAttribute('aria-expanded','false');
+btn.setAttribute('aria-label',ar?'فتح القائمة':'Open menu');btn.innerHTML='\u2630';
+var host=header.querySelector('.ks-header-inner')||header.querySelector('.nav')||header;
+host.appendChild(btn);document.documentElement.classList.add('ks-menu-ready');
+function close(){header.classList.remove('ks-nav-open');btn.setAttribute('aria-expanded','false');btn.innerHTML='\u2630';btn.setAttribute('aria-label',ar?'فتح القائمة':'Open menu');}
+btn.addEventListener('click',function(e){e.stopPropagation();var open=header.classList.toggle('ks-nav-open');btn.setAttribute('aria-expanded',open?'true':'false');btn.innerHTML=open?'\u2715':'\u2630';btn.setAttribute('aria-label',open?(ar?'إغلاق القائمة':'Close menu'):(ar?'فتح القائمة':'Open menu'));});
+nav.addEventListener('click',function(e){if(e.target.closest('a'))close();});
+document.addEventListener('click',function(e){if(header.classList.contains('ks-nav-open')&&!header.contains(e.target))close();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+window.addEventListener('resize',function(){if(window.innerWidth>900)close();});
+})();</script></body>
 </html>
