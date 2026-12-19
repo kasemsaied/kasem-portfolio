@@ -1390,5 +1390,151 @@ html[dir="rtl"] .ks-card-num{right:auto!important;left:26px}
  .support-item:hover,.item:hover,.role:hover,.book:hover,.cert-card:hover,.portfolio-card:hover,.adv-card:hover,.ks-step:hover,.ks-call:hover,.ks-book:hover,.timeline-item:hover,.support-card:hover,.home-book:hover,.arx-book:hover,.arx-box:hover,.mini .box:hover,.ks-counter:hover,.stat:hover,.home-stat:hover,.ks-ab-card:hover,.ks-ab-role:hover,.ks-ab-cred:hover,#published-books li:hover,#stc-training-certificates a:hover,.ks-tilt:hover,.ks-tilt.ks-tilting{transform:none!important}
 }
 </style>
-</body>
+<style id="ks-stage">
+/* ===== Kasem Saied — wide rich stage + portrait only on Home (2026-12) =====
+   The outer column already capped at 1580px, but key sections inside it
+   still stopped at 1080-1240px, which is why wide monitors showed plain
+   cream at the sides. This layer sets one stage, lifts those inner caps,
+   gives the ground quiet atmosphere, and lets dark bands run edge to edge.
+   Canonical copy: assets/style.css; inlined last on every page. */
+:root{--ks-stage:1640px;--ks-gutter:24px}
+html{overflow-x:clip}
+body{position:relative;background:#f4efe4!important}
+/* Atmosphere: lit centre, warm vignette, faint diamond stationery pattern.
+   Fixed and pointer-events:none, so it costs one paint and never shifts layout. */
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(1100px 620px at 50% -80px,rgba(255,214,130,.52),rgba(255,214,130,0) 68%),
+    radial-gradient(760px 560px at 8% 18%,rgba(208,161,60,.20),rgba(208,161,60,0) 70%),
+    radial-gradient(760px 560px at 92% 18%,rgba(208,161,60,.20),rgba(208,161,60,0) 70%),
+    linear-gradient(90deg,rgba(138,106,31,.16),rgba(138,106,31,0) 18%,rgba(138,106,31,0) 82%,rgba(138,106,31,.16)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23a87f14' stroke-opacity='.13'%3E%3Cpath d='M36 4 68 36 36 68 4 36Z'/%3E%3Ccircle cx='36' cy='36' r='2' fill='%23a87f14' fill-opacity='.16' stroke='none'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(180deg,#f7f0df 0%,#f4efe4 34%,#efe4cd 100%)}
+/* Oversized monogram, only where the sides have room for it */
+@media(min-width:1280px){
+  body::after{content:"KS";position:fixed;top:96px;inset-inline-end:-28px;z-index:-1;pointer-events:none;
+    font-family:Georgia,"Times New Roman",serif;font-size:340px;font-weight:700;line-height:1;
+    letter-spacing:-.06em;color:rgba(138,106,31,.065)}
+}
+/* ---- one stage for every page ---- */
+body>main,body>.page,main.ks-about,main.page-wrap,main.page-wrapper,main.wrap,main.container{
+  width:min(var(--ks-stage),calc(100% - 2*var(--ks-gutter)))!important;
+  max-width:var(--ks-stage)!important;margin-inline:auto!important;padding-inline:0!important;box-sizing:border-box}
+.page-shell{width:100%!important;max-width:100%!important;padding-inline:0!important}
+main .container,main .wrap,.page-shell .container{width:100%!important;max-width:100%!important;padding-inline:0!important}
+.ks-header-inner{width:min(var(--ks-stage),calc(100% - 2*var(--ks-gutter)))!important;max-width:var(--ks-stage)!important;padding-inline:0!important}
+.home-strip{width:100%!important;max-width:100%!important}
+/* inner caps that were stranding content in the middle of the stage */
+.ks-adv-sec,.adv-sec,.ks-strip,#published-books,.ks-ab-snap,.ks-ab-timeline,.section,.contact-panel{
+  max-width:100%!important;width:auto!important}
+#published-books{padding:36px!important}
+.ks-ab-timeline{max-width:1180px!important} /* a timeline reads better than it sprawls */
+.ks-faq{max-width:1040px!important}
+/* reading measure: prose stays comfortable while cards use the room */
+main p,main li,.lead,.hero-sub,.section-intro,.sub,.about p{max-width:72ch}
+.ks-band p,.ks-centrepiece p,.ks-cta p,.cta-card p,section.cta p,.ks-ab-head,.ks-adv-sec>p{margin-inline:auto}
+.card p,.item p,.support-item p,.adv-card p,.ks-step p,.ks-call p,.cert-card p,.ks-faq p,
+.timeline-item p,.role p,.ks-ab-card p,.ks-ab-role p{max-width:none}
+@media(min-width:1400px){
+  .support-grid{gap:22px!important}
+  .grid,.adv-grid,.ks-steps,.ks-thinking,.ks-ab-grid,.card-grid{gap:24px!important}
+  .ks-edu-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+  #stc-training-certificates>div{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+  .books-grid.ks-featured-books{grid-template-columns:repeat(3,minmax(0,400px))!important;justify-content:center;gap:28px!important}
+  .ks-thinking,.ks-books{grid-template-columns:repeat(3,minmax(0,440px))!important;justify-content:center}
+  #published-books>ul{grid-template-columns:repeat(auto-fill,minmax(215px,1fr))!important;gap:22px!important}
+  .ks-counters,.stats,.home-stats{gap:22px!important}
+  .hero-layout{gap:36px!important}
+}
+/* ---- dark bands run edge to edge ----
+   Negative margins of (50% - 50vw) are symmetric, so LTR and RTL behave
+   identically and no transform is needed. html overflow-x:clip absorbs the
+   scrollbar width that 100vw includes, so no horizontal scrollbar appears. */
+.ks-band,.ks-centrepiece,.ks-strip,.cta-card,section.cta,.ks-cta,.ks-ab-cta{
+  margin-inline:calc(50% - 50vw)!important;max-width:none!important;width:auto!important;
+  border-radius:0!important;border-inline:0!important;
+  padding-inline:max(28px,calc(50vw - (var(--ks-stage)/2) + 8px))!important;
+  background:
+    radial-gradient(900px 420px at 50% 0%,rgba(208,161,60,.20),rgba(208,161,60,0) 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23d9b45c' stroke-opacity='.10'%3E%3Cpath d='M36 4 68 36 36 68 4 36Z'/%3E%3C/g%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 50% 0%,#2a2210 0%,#11100d 58%,#0a0908 100%)!important}
+.ks-band,.ks-centrepiece{padding-block:64px!important}
+.ks-cta,.cta-card,section.cta{padding-block:56px!important}
+.ks-strip{padding-block:34px!important}
+/* ---- quiet side details, wide screens only ---- */
+@media(min-width:1780px){
+  html::before,html::after{content:"";position:fixed;top:72px;bottom:0;width:1px;z-index:-1;pointer-events:none;
+    background:linear-gradient(180deg,transparent,rgba(168,127,20,.55) 12%,rgba(168,127,20,.55) 88%,transparent)}
+  html::before{left:calc(50% - (var(--ks-stage)/2) - 44px)}
+  html::after{right:calc(50% - (var(--ks-stage)/2) - 44px)}
+  body>main::before,body>.page::before{content:"RIYADH · SAUDI ARABIA";position:fixed;top:300px;
+    left:calc(50% - (var(--ks-stage)/2) - 78px);writing-mode:vertical-rl;transform:rotate(180deg);
+    font-size:12px;font-weight:700;letter-spacing:.42em;color:rgba(111,82,15,.72);pointer-events:none;z-index:-1}
+  html[lang^="ar"] body>main::before{content:"الرياض · المملكة العربية السعودية";letter-spacing:0;font-size:15px}
+  body>main::after,body>.page::after{content:"KS — EXECUTIVE SUPPORT";position:fixed;top:300px;
+    right:calc(50% - (var(--ks-stage)/2) - 78px);writing-mode:vertical-rl;
+    font-size:12px;font-weight:700;letter-spacing:.42em;color:rgba(111,82,15,.72);pointer-events:none;z-index:-1}
+  html[lang^="ar"] body>main::after{content:"الدعم التنفيذي · السرية · الموثوقية";letter-spacing:0;font-size:15px}
+}
+/* ---- hero panels: the monogram does the work the photo was doing ---- */
+.ks-hero-panel{position:relative;overflow:hidden;align-self:stretch;display:flex;flex-direction:column;
+  justify-content:center;gap:18px;padding:38px 34px;border-radius:24px;color:#e6d9b8!important;
+  background:radial-gradient(420px 300px at 50% 0%,rgba(208,161,60,.28),rgba(208,161,60,0) 72%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23d9b45c' stroke-opacity='.12'%3E%3Cpath d='M36 4 68 36 36 68 4 36Z'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(160deg,#2b2110,#11100d 62%,#0a0908);
+  border:1px solid #8a6a1f;box-shadow:var(--ks-shadow-dark,0 30px 60px -18px rgba(60,45,10,.5));text-align:center}
+.ks-hero-panel .ks-mono{font-family:Georgia,"Times New Roman",serif;font-size:74px;font-weight:700;line-height:1;
+  letter-spacing:.02em;color:#f3d89c;text-shadow:0 2px 18px rgba(208,161,60,.45)}
+.ks-hero-panel .ks-mono-rule{width:120px;height:1px;margin:0 auto;
+  background:linear-gradient(90deg,transparent,#d0a13c,transparent)}
+.ks-hero-panel .ks-panel-title{font-family:Georgia,"Times New Roman",serif;font-size:22px;font-weight:700;color:#f7ead0!important;line-height:1.4}
+html[lang^="ar"] .ks-hero-panel .ks-panel-title{font-family:"Noto Naskh Arabic",serif;font-size:24px}
+.ks-hero-panel ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ks-hero-panel li{color:#e6d9b8!important;font-size:16px!important;line-height:1.55!important;max-width:none}
+.ks-hero-panel li::before{content:"◆ ";color:#d0a13c;font-size:10px;vertical-align:2px}
+.ks-hero-panel .ks-panel-foot{color:#d8c9a3!important;font-size:14px!important;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+html[lang^="ar"] .ks-hero-panel .ks-panel-foot{letter-spacing:0;font-size:15px!important}
+/* About: counters become a dark band under the intro */
+.ks-ab-hero .ks-counters{margin-top:34px!important;padding:26px;border-radius:22px;
+  background:radial-gradient(700px 260px at 50% 0%,rgba(208,161,60,.22),rgba(208,161,60,0) 72%),
+    linear-gradient(160deg,#2b2110,#11100d 65%,#0a0908);border:1px solid #8a6a1f}
+.ks-ab-hero .ks-counter{background:rgba(243,226,174,.06)!important;border-color:rgba(208,161,60,.45)!important}
+.ks-ab-hero-grid{grid-template-columns:minmax(0,1fr) 360px!important;gap:48px!important}
+/* Advisory: headline carries it, counters full presence, band close behind */
+.ks-adv-hero{grid-template-columns:minmax(0,1fr) 340px!important;gap:48px!important}
+html[lang^="ar"] .hero:has(.ks-hero-panel){display:grid!important;grid-template-columns:minmax(0,1fr) 340px;gap:48px;align-items:center}
+.ks-adv-hero .ks-counters,html[lang^="ar"] .hero .ks-counters{margin-top:30px!important}
+/* Executive: typographic hero, gold rule, panel, counters right behind */
+.hero.ks-exec-hero{display:grid!important;grid-template-columns:minmax(0,1fr) 380px!important;gap:56px!important;
+  align-items:stretch!important;padding:56px 54px!important}
+.hero.ks-exec-hero .eyebrow::after{content:"";display:block;width:140px;height:2px;margin-top:18px;
+  background:linear-gradient(90deg,#d0a13c,transparent)}
+html[dir="rtl"] .hero.ks-exec-hero .eyebrow::after{background:linear-gradient(270deg,#d0a13c,transparent)}
+.hero.ks-exec-hero .lead{max-width:62ch!important}
+.hero.ks-exec-hero .btn{margin-top:14px;margin-inline-end:12px}
+main:has(.ks-exec-hero) .stats{margin-top:26px!important}
+/* Services: panel floats where the photo sat */
+.ks-services-hero .ks-hero-panel{float:right;width:360px;margin:0 0 24px 44px;min-height:340px}
+html[dir="rtl"] .ks-services-hero .ks-hero-panel{float:left;margin:0 44px 24px 0}
+.ks-services-hero::after{content:"";display:table;clear:both}
+@media(max-width:1020px){
+  .ks-ab-hero-grid,.ks-adv-hero,.hero.ks-exec-hero,html[lang^="ar"] .hero:has(.ks-hero-panel){grid-template-columns:1fr!important;gap:32px!important}
+  .ks-hero-panel{padding:32px 26px}
+  .ks-services-hero .ks-hero-panel{float:none;width:100%;margin:0 0 26px;min-height:0}
+  html[dir="rtl"] .ks-services-hero .ks-hero-panel{float:none;margin:0 0 26px}
+}
+@media(max-width:640px){
+  :root{--ks-gutter:14px}
+  #published-books{padding:24px 18px!important}
+  .ks-band,.ks-centrepiece,.ks-cta,.cta-card,section.cta{padding-block:42px!important}
+  .hero.ks-exec-hero{padding:38px 24px!important}
+  .ks-hero-panel .ks-mono{font-size:58px}
+}
+/* Advisory wraps main in .page-shell — same stage */
+.page-shell>main,.page-shell>main.container{width:min(var(--ks-stage),calc(100% - 2*var(--ks-gutter)))!important;max-width:var(--ks-stage)!important;margin-inline:auto!important;padding-inline:0!important}
+form{max-width:780px}
+/* 404 keeps its intimate card, gains the atmosphere */
+body.ks-404>main{width:min(920px,calc(100% - 32px))!important;max-width:920px!important;padding:56px 42px!important}
+@media(prefers-reduced-motion:reduce){body::before,body::after{animation:none!important}}
+</style></body>
 </html>
