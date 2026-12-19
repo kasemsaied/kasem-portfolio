@@ -1246,8 +1246,10 @@ html[dir="rtl"] .ks-footer-ribbon{background:linear-gradient(270deg,#11100d 0%,#
 .ks-foot-links{display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:center;max-width:920px}
 .ks-foot-links a{color:#f7ead0!important;text-decoration:none;font-weight:650;padding:8px 4px;display:inline-flex;align-items:center;min-height:44px}
 .ks-foot-links a:hover{text-decoration:underline;text-underline-offset:4px}
-/* CTA buttons one size in both languages, including Arabic About */
-.ks-cta .btn,.ks-ab-cta .btn,section.cta .btn,.cta-card .btn{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:54px!important;padding:14px 30px!important;font-size:17px!important;line-height:1.35!important;border-radius:999px!important;text-align:center}
+/* Hero/CTA buttons: full geometry lives here, not in per-page leftovers.
+   Pages that never defined .btn (Arabic About) or defined it small
+   (Arabic home/certificates, certificates) all get the same pill. */
+.btn,.btn-primary,.btn-secondary,.btn-ghost,.btn-outline,.adv-btns a,.ks-catalogue-btn{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px;min-height:54px!important;padding:14px 30px!important;font-size:17px!important;line-height:1.35!important;border-radius:999px!important;text-align:center;text-decoration:none!important;cursor:pointer}
 .ks-ab-actions{display:flex;flex-wrap:wrap;gap:14px}
 /* Executive hero: capped portrait, text and caption in balance */
 .hero:has(.photo){grid-template-columns:minmax(0,1fr) 320px!important;gap:52px!important;align-items:center!important;padding:48px 50px!important}
