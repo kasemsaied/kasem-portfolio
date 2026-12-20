@@ -461,8 +461,7 @@ header.ks-header nav a:hover,header.ks-header nav a.active{color:#ffffff!importa
             <h2>تواصل معي</h2>
             <p>
               إذا كنت تبحث عن مساعد تنفيذي أول يدير مكتبك بهدوء وفعالية، أو ترغب في مناقشة فرصة عمل أو تعاون،
-              يسعدني أن أتواصل معك. أفضل أسلوب للتواصل هو البريد الإلكتروني أو الرسائل المكتوبة أولاً، ثم يمكن ترتيب مكالمة
-              أو اجتماع خلال وقت منسَّق قدر المستطاع.
+              يسعدني أن أتواصل معك، ويمكن أن تتبع ذلك مكالمة أو اجتماع افتراضي في وقت منسَّق يناسبك.
             </p>
 
             <p class="info-item">
@@ -1273,7 +1272,7 @@ var P=[[/mutual assessment|تقييم متبادل/i,'mutual'],
 [/office management|إدارة المكتب|تنفيذ واعتمادية|شريك موثوق|خبرة عملية|executive support|دعم تنفيذي|executive office|مكتب تنفيذي/i,'executive']];
 function pick(title){var t=title.toLowerCase();for(var i=0;i<P.length;i++){if(P[i][0].test(t))return D[P[i][1]];}return D.generic;}
 var overlay=document.createElement('div');overlay.id='ks-detail-overlay';overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');
-overlay.innerHTML='<div class="ks-detail-panel"><button class="ks-detail-close" aria-label="Close">&times;</button><div class="ks-detail-eyebrow">'+(ar?'بعمق أكثر — التفاصيل والمهام':'Going deeper — details & tasks')+'</div><h2></h2><p class="ks-detail-desc"></p><div class="ks-detail-sub">'+(ar?'ما يشمله ذلك عملياً':'What this involves in practice')+'</div><ul></ul></div>';
+overlay.innerHTML='<div class="ks-detail-panel"><button class="ks-detail-close" aria-label="'+(ar?'إغلاق':'Close')+'">&times;</button><div class="ks-detail-eyebrow">'+(ar?'بعمق أكثر — التفاصيل والمهام':'Going deeper — details & tasks')+'</div><h2></h2><p class="ks-detail-desc"></p><div class="ks-detail-sub">'+(ar?'ما يشمله ذلك عملياً':'What this involves in practice')+'</div><ul></ul></div>';
 document.body.appendChild(overlay);
 function close(){overlay.classList.remove('open');document.body.style.overflow='';}
 overlay.addEventListener('click',function(e){if(e.target===overlay||e.target.closest('.ks-detail-close'))close();});
