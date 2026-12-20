@@ -887,4 +887,25 @@ document.querySelectorAll(sel).forEach(function(el){
 });
 })();
 </script>
-<script>document.addEventListener('click',e=>{let a=e.target.closest('a');let box=e.target.closest('.support-item,.support-card');if(box&&a){e.preventDefault();e.stopPropagation();box.click();}},true);</script></body></html>
+<script>document.addEventListener('click',e=>{let a=e.target.closest('a');let box=e.target.closest('.support-item,.support-card');if(box&&a){e.preventDefault();e.stopPropagation();box.click();}},true);</script><script id="ks-service-auto-open">
+(function(){
+  var IDS=['executive-support','board-governance','stakeholder-management','confidential-correspondence','travel-protocol','office-management'];
+  function openFromHash(){
+    var id='';
+    try{id=decodeURIComponent((location.hash||'').slice(1));}catch(e){return;}
+    if(IDS.indexOf(id)===-1)return;
+    var card=document.getElementById(id);
+    if(!card||!card.classList.contains('ks-detail-clickable'))return;
+    var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    card.scrollIntoView({behavior:reduced?'auto':'smooth',block:'center'});
+    window.setTimeout(function(){
+      var overlay=document.getElementById('ks-detail-overlay');
+      if(overlay&&overlay.classList.contains('open'))return;
+      card.click();
+    },reduced?0:450);
+  }
+  if(document.readyState==='complete')openFromHash();
+  else window.addEventListener('load',openFromHash);
+  window.addEventListener('hashchange',openFromHash);
+})();
+</script></body></html>
