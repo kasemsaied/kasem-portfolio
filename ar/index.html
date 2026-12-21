@@ -471,6 +471,13 @@ section.two-column>article.card:first-child h2,section.two-column>article.card:f
 section.two-column>article.card:first-child dd,section.two-column>article.card:first-child p{color:#fff6df!important}
 section.two-column>article.card:first-child .pill{background:rgba(217,180,92,.16)!important;color:#ffe9a8!important;border:1px solid rgba(217,180,92,.55)!important}
 @media(max-width:900px){section.two-column{grid-template-columns:1fr!important}}
+</style><style id="ks-home-photo-executive-size">
+/* Homepage photo — same 320x400 (4:5) proportion as Executive page; balanced card */
+.hero-card{grid-template-columns:minmax(320px,360px) minmax(0,1fr)!important;gap:28px!important;align-items:center!important}
+.hero-photo-wrap{width:100%!important;max-width:360px!important;margin:0 auto!important;align-self:center!important}
+.hero-photo-ring{width:100%!important;max-width:320px!important;height:auto!important;aspect-ratio:4/5!important;margin:0 auto 14px!important}
+.hero-photo-ring .hero-photo{width:100%!important;max-width:320px!important;height:100%!important;max-height:400px!important;aspect-ratio:4/5!important;object-fit:cover!important;object-position:top center!important;margin:0 auto!important}
+@media(max-width:1000px){.hero-card{grid-template-columns:minmax(0,1fr)!important}.hero-photo-wrap{max-width:340px!important}.hero-photo-ring,.hero-photo-ring .hero-photo{max-width:300px!important}.hero-photo-ring .hero-photo{max-height:375px!important}}
 </style></head>
 
 <body>
