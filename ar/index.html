@@ -450,6 +450,14 @@ html[dir="rtl"] header.ks-header,html[dir="rtl"] header{background-image:radial-
 .hero,.ks-ab-hero,.adv-hero,.ks-adv-hero,.page-hero,.hero-card,main>.card:first-of-type{position:relative;isolation:isolate}
 .hero::before,.ks-ab-hero::before,.adv-hero::before,.ks-adv-hero::before,.page-hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;background:radial-gradient(900px 420px at 50% -120px,rgba(255,214,130,.46),rgba(255,214,130,0) 68%),radial-gradient(520px 320px at 8% 12%,rgba(208,161,60,.20),rgba(208,161,60,0) 70%),radial-gradient(520px 320px at 92% 12%,rgba(208,161,60,.20),rgba(208,161,60,0) 70%)}
 @media(max-width:640px){.hero::before,.ks-ab-hero::before,.adv-hero::before,.ks-adv-hero::before,.page-hero::before{background:radial-gradient(520px 300px at 50% -90px,rgba(255,214,130,.40),rgba(255,214,130,0) 68%)}}
+</style><style id="ks-golden-light-animation">
+/* Golden light sweep — one smooth cycle about every 6.5 seconds */
+@keyframes ksGoldenSweep{0%{transform:translateX(-55%) skewX(-12deg);opacity:0}18%{opacity:.55}50%{opacity:.85}82%{opacity:.45}100%{transform:translateX(55%) skewX(-12deg);opacity:0}}
+header.ks-header,header,.hero,.ks-ab-hero,.adv-hero,.ks-adv-hero,.page-hero{overflow:hidden}
+header.ks-header::after,header::after,.hero::after,.ks-ab-hero::after,.adv-hero::after,.ks-adv-hero::after,.page-hero::after{content:"";position:absolute;inset:-40% -20%;z-index:0;pointer-events:none;background:linear-gradient(105deg,transparent 38%,rgba(255,233,168,.20) 47%,rgba(255,214,130,.34) 50%,rgba(255,233,168,.20) 53%,transparent 62%);animation:ksGoldenSweep 6.5s ease-in-out infinite;will-change:transform,opacity}
+header.ks-header,header{position:relative}
+header.ks-header>*,header>*,.hero>*,.ks-ab-hero>*,.adv-hero>*,.ks-adv-hero>*,.page-hero>*{position:relative;z-index:1}
+@media(prefers-reduced-motion:reduce){header.ks-header::after,header::after,.hero::after,.ks-ab-hero::after,.adv-hero::after,.ks-adv-hero::after,.page-hero::after{animation:none;opacity:0}}
 </style></head>
 
 <body>
