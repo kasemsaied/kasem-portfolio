@@ -15,8 +15,7 @@ jobs:
           total=0
           for path in sorted(glob.glob('*.html')+glob.glob('ar/*.html')):
               s=open(path,encoding='utf-8',errors='ignore').read()
-              # View-on-Amazon anchor immediately after the 25 Years cover anchor
-              s2,n=re.subn(r'(<a\b[^>]*href="'+re.escape(target)+r'"[^>]*>.*?</a>\s*<a\b[^>]*href=")'+re.escape(author)+r'(")',r'\1'+target+r'\2',s,flags=re.S)
+              s2,n=re.subn(r'(<a\b[^>]*href="'+re.escape(target)+r'"[^>]*>.*?</a>(?:\s|<p[^>]*>)*<a\b[^>]*href=")'+re.escape(author)+r'(")',r'\1'+target+r'\2',s,flags=re.S)
               print(path,n)
               total+=n
               if s2!=s: open(path,'w',encoding='utf-8').write(s2)
