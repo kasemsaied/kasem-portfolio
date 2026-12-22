@@ -1481,4 +1481,43 @@ document.querySelectorAll(sel).forEach(function(el){
 })();
 </script>
 <script>document.addEventListener('click',e=>{let a=e.target.closest('a');let box=e.target.closest('.support-item,.support-card');if(box&&a){e.preventDefault();e.stopPropagation();box.click();}},true);</script><p class="ks-plan-internal-link" style="text-align:center;padding:18px"><a href="executive-office-90-day-plan.html">خطة تشغيل المكتب التنفيذي — أول 90 يوماً</a></p></body>
-<script>(function(){function swap(){var map={'The Best Employees Burn First':'best.jpg','The Economics of Trust':'economics.jpg','The Cost of Trust':'cost.jpg','The Last Cup...Was Love':'last-cup-arabic-visible-gold-author.svg?v=20261220f'};document.querySelectorAll('.book-cover-fallback,[aria-label*="designed book cover"]').forEach(function(d){var t=(d.getAttribute('aria-label')||'').replace(/ designed book cover.*$/,'').replace(/ cover$/,'');if(map[t]){var i=document.createElement('img');i.className='book-cover';i.src=(location.pathname.indexOf('/ar/')>-1?'../':'')+'assets/covers/'+map[t];i.alt=t+' book cover by Kasem Saied';i.loading='lazy';i.style.cssText='width:100%;aspect-ratio:2/3;object-fit:cover;display:block;border-radius:8px';d.replaceWith(i);}});}document.addEventListener('DOMContentLoaded',swap);swap();})();</script></html>
+<script>(function(){function swap(){var map={'The Best Employees Burn First':'best.jpg','The Economics of Trust':'economics.jpg','The Cost of Trust':'cost.jpg','The Last Cup...Was Love':'last-cup-arabic-visible-gold-author.svg?v=20261220f'};document.querySelectorAll('.book-cover-fallback,[aria-label*="designed book cover"]').forEach(function(d){var t=(d.getAttribute('aria-label')||'').replace(/ designed book cover.*$/,'').replace(/ cover$/,'');if(map[t]){var i=document.createElement('img');i.className='book-cover';i.src=(location.pathname.indexOf('/ar/')>-1?'../':'')+'assets/covers/'+map[t];i.alt=t+' book cover by Kasem Saied';i.loading='lazy';i.style.cssText='width:100%;aspect-ratio:2/3;object-fit:cover;display:block;border-radius:8px';d.replaceWith(i);}});}document.addEventListener('DOMContentLoaded',swap);swap();})();</script>
+<style id="ks-cover-lightbox-style">
+img[src*="damascus-my-eternal-love"]{cursor:zoom-in}
+img[src*="damascus-my-eternal-love"]:focus-visible{outline:3px solid #c9a227;outline-offset:3px}
+#ks-cover-lightbox{position:fixed;inset:0;background:rgba(10,9,6,.92);z-index:20000;display:none;align-items:center;justify-content:center;flex-direction:column;padding:18px;box-sizing:border-box}
+#ks-cover-lightbox.open{display:flex}
+#ks-cover-lightbox img{max-width:min(94vw,720px);max-height:88vh;width:auto;height:auto;object-fit:contain;border:2px solid #c9a227;border-radius:10px;box-shadow:0 30px 90px rgba(0,0,0,.7);background:#111}
+#ks-cover-lightbox figcaption{color:#f3d67b;font-weight:700;margin-top:14px;text-align:center;font-size:1rem}
+#ks-cover-lightbox .ks-lb-close{position:absolute;top:16px;inset-inline-end:16px;width:44px;height:44px;border-radius:50%;border:1px solid #c9a227;background:#11100d;color:#f3d67b;font-size:24px;line-height:1;cursor:pointer}
+</style>
+<script id="ks-cover-lightbox-script">
+(function(){
+var ar=document.documentElement.lang&&document.documentElement.lang.indexOf('ar')===0;
+function init(){
+ var img=document.querySelector('img[src*="damascus-my-eternal-love"]');
+ if(!img||img.dataset.ksLightbox)return; img.dataset.ksLightbox='1';
+ img.setAttribute('tabindex','0'); img.setAttribute('role','button');
+ img.setAttribute('aria-label', ar?'عرض غلاف كتاب دمشق حبي الأبدي كاملاً':'View the full cover of Damascus My Eternal Love');
+ img.title= ar?'انقر لعرض الغلاف كاملاً':'Click to view the full cover';
+ var box=document.createElement('div'); box.id='ks-cover-lightbox'; box.setAttribute('role','dialog'); box.setAttribute('aria-modal','true');
+ box.setAttribute('aria-label', ar?'غلاف كتاب دمشق حبي الأبدي':'Damascus My Eternal Love book cover');
+ var fig=document.createElement('figure'); fig.style.margin='0'; fig.style.display='flex'; fig.style.flexDirection='column'; fig.style.alignItems='center';
+ var big=document.createElement('img'); big.src=img.currentSrc||img.src; big.alt=img.alt;
+ var cap=document.createElement('figcaption'); cap.textContent= ar?'«دمشق حبي الأبدي» — قريبًا':'“Damascus My Eternal Love” — Coming Soon';
+ var close=document.createElement('button'); close.type='button'; close.className='ks-lb-close'; close.innerHTML='&times;';
+ close.setAttribute('aria-label', ar?'إغلاق':'Close');
+ fig.appendChild(big); fig.appendChild(cap); box.appendChild(fig); box.appendChild(close);
+ document.body.appendChild(box);
+ function open(){box.classList.add('open');document.body.style.overflow='hidden';close.focus();}
+ function shut(){box.classList.remove('open');document.body.style.overflow='';img.focus();}
+ img.addEventListener('click',open);
+ img.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});
+ close.addEventListener('click',shut);
+ box.addEventListener('click',function(e){if(e.target===box)shut();});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&box.classList.contains('open'))shut();});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+</html>
