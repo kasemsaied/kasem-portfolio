@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kasemsaied.github.io/kasem-portfolio/maktabat-rawda/sitemap.xml
