@@ -42,7 +42,27 @@ h2{font-size:clamp(28px,4vw,42px);color:#fff8e6;text-align:center;margin:0 0 10p
 footer{padding:44px 5%;text-align:center;background:#030912;border-top:2px solid #c9a227;color:#c7d2e4}
 footer .demo{color:#ffdf8a;font-size:14px;letter-spacing:1px}
 .pagehero{padding:66px 5% 6px;text-align:center;background:radial-gradient(800px 360px at 50% -80px,rgba(212,175,55,.24),transparent 60%),linear-gradient(180deg,#0a1f3d,#040c1a)}
-@media(max-width:720px){.logo .word{font-size:20px}nav a{padding:6px 11px;font-size:14px}}
+.tool{background:linear-gradient(160deg,#0a1f3d,#051224);border:1px solid rgba(201,162,39,.65);border-radius:22px;padding:30px;margin:0 auto 34px;max-width:980px}
+.tool h3{color:#ffdf8a;font-size:27px;margin:0 0 6px;text-align:center}
+.tool .note{text-align:center;color:#c7d2e4;margin:0 auto 24px;max-width:760px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.field label{display:block;color:#ffe9a8;font-weight:700;margin-bottom:7px}
+.field input,.field select,.field textarea{width:100%;padding:13px 15px;border-radius:13px;border:1px solid rgba(201,162,39,.6);background:#040c1a;color:#eef1f6;font:inherit}
+.field textarea{min-height:96px;resize:vertical}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:20px 0}
+.checks label{display:flex;gap:10px;align-items:flex-start;background:rgba(255,255,255,.04);border:1px solid rgba(201,162,39,.45);border-radius:13px;padding:13px;cursor:pointer}
+.checks input{width:20px;height:20px;accent-color:#c9a227;flex:none}
+.tool .btns{margin-top:24px}
+button.btn{border:0;cursor:pointer;font:inherit}
+.result{display:none;margin-top:24px;background:rgba(212,175,55,.1);border:1px solid #c9a227;border-radius:16px;padding:22px}
+.result.show{display:block}
+.result h4{color:#ffdf8a;font-size:22px;margin:0 0 10px}
+.result ul{margin:8px 0;padding-inline-start:22px}
+.barwrap{height:14px;background:#040c1a;border:1px solid rgba(201,162,39,.6);border-radius:20px;overflow:hidden;margin:10px 0 16px}
+.bar{height:100%;background:linear-gradient(90deg,#9a6b14,#ffe9a8,#c9a227);width:0;transition:width .5s}
+.error{color:#ffb4a2;text-align:center;font-weight:700;min-height:1.4em}
+.small{font-size:14px;color:#c7d2e4}
+@media(max-width:720px){.logo .word{font-size:20px}nav a{padding:6px 11px;font-size:14px}.tool{padding:22px 18px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
 </style></head>
 <body>
@@ -51,8 +71,11 @@ footer .demo{color:#ffdf8a;font-size:14px;letter-spacing:1px}
 <div class="hero"><div class="kicker">Qistas Mobeen Law Firm — Riyadh</div>
 <h1>Justice, weighed <span class="gold">exactly.</span></h1>
 <p class="sub">القِسطاس — the exact balance. Clear legal counsel for companies and families in Saudi Arabia, in equal Arabic and English.</p>
-<div class="btns"><a class="btn goldb" href="https://wa.me/966553075340" target="_blank" rel="noopener">Request a Consultation</a><a class="btn ghost" href="practice.html">Practice Areas</a></div></div><section><h2>Practice areas</h2><p class="lead">Six fields, one standard: nothing heavier on either side.</p><div class="grid"><div class="card"><h3>Corporate & Commercial</h3><p>Company formation, governance, shareholder agreements and commercial contracts — clear before you sign.</p></div><div class="card"><h3>Real Estate & Construction</h3><p>Sale and lease contracts, development agreements, contractor disputes and title matters.</p></div><div class="card"><h3>Employment</h3><p>Employment contracts, internal policies, terminations and labour disputes handled with care.</p></div><div class="card"><h3>Banking & Finance</h3><p>Financing documents, guarantees and security — reviewed line by line.</p></div><div class="card"><h3>Dispute Resolution</h3><p>Negotiation, mediation, arbitration and litigation strategy with honest odds.</p></div><div class="card"><h3>Family & Inheritance</h3><p>Family matters and estate division handled privately, respectfully and by the book.</p></div></div></section>
+<div class="btns"><a class="btn goldb" href="contact.html#booking">Request a Consultation</a><a class="btn ghost" href="practice.html">Practice Areas</a></div></div><section><h2>Practice areas</h2><p class="lead">Six fields, one standard: nothing heavier on either side.</p><div class="grid"><div class="card"><h3>Corporate & Commercial</h3><p>Company formation, governance, shareholder agreements and commercial contracts — clear before you sign.</p></div><div class="card"><h3>Real Estate & Construction</h3><p>Sale and lease contracts, development agreements, contractor disputes and title matters.</p></div><div class="card"><h3>Employment</h3><p>Employment contracts, internal policies, terminations and labour disputes handled with care.</p></div><div class="card"><h3>Banking & Finance</h3><p>Financing documents, guarantees and security — reviewed line by line.</p></div><div class="card"><h3>Dispute Resolution</h3><p>Negotiation, mediation, arbitration and litigation strategy with honest odds.</p></div><div class="card"><h3>Family & Inheritance</h3><p>Family matters and estate division handled privately, respectfully and by the book.</p></div></div></section>
 <section><div class="stats"><div class="stat"><b>6</b>Practice areas</div><div class="stat"><b>2</b>Equal languages</div><div class="stat"><b>1</b>Exact balance</div><div class="stat"><b>100%</b>Confidential</div></div></section>
+<section><h2>Start in two clear steps</h2><p class="lead">Check your case first, then book your consultation — no waiting, no confusion.</p>
+<div class="grid"><div class="card"><h3>Case Checker</h3><p>Four questions give your document readiness, what to prepare, how urgent it is, and the next step.</p><a href="contact.html#checker"><b>Check your case →</b></a></div>
+<div class="card"><h3>Book a Consultation</h3><p>Choose the day, time and consultation mode, and your booking is prepared as a clear WhatsApp or email message.</p><a href="contact.html#booking"><b>Book a consultation →</b></a></div></div></section>
 <section><h2>Why Qistas Mobeen?</h2><p class="lead">The scales in our mark are balanced — that is the promise: exact justice, clearly explained.</p>
 <div class="grid"><div class="card"><h3>Clear before you sign</h3><p>Every contract explained in plain Arabic and English — risks first, then signature.</p></div>
 <div class="card"><h3>Honest odds</h3><p>We tell you the strength of your case as it is, not as you wish it to be.</p></div>
