@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kasemsaied.github.io/pcd/sitemap.xml
