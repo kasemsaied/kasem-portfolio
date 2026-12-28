@@ -56,8 +56,8 @@
     var m = document.createElement('meta');
     m.name = 'robots'; m.content = 'noindex,nofollow'; document.head.appendChild(m);
   }
-  if (/(portfolio|case-studies)\.html$/.test(location.pathname)) return; /* direct URL only: unlinked + noindex */  var PORTFOLIO_HEAD = /portfolio|case stud|training|معرض|دراسات الحالة|نماذج تدريبية/i;
-  var PORTFOLIO_HEAD = /portfolio|case stud|training|معرض|دراسات الحالة|نماذج تدريبية/i; var replaced = 0; document.querySelectorAll('a.card,a.stat,a.boxlink').forEach(function (a) { if (!isDemo(a)) return; var head = a.querySelector('h2,h3,h4'); var ht = head ? head.textContent : ''; if (a.classList.contains('card') && PORTFOLIO_HEAD.test(ht)) { var kind = replaced++ % 2 === 0 ? 'executed' : 'signature'; a.classList.add('pcd-replacement'); a.setAttribute('href', T[kind][3]); a.setAttribute('aria-label', T[kind][0]); a.innerHTML = '<h3>' + T[kind][0] + '</h3><p>' + T[kind][1] + '</p><span class="more">' + T[kind][2] + '</span>'; } else { a.setAttribute('href', a.classList.contains('stat') ? 'index.html' : 'contact.html'); } });
+  if (/(portfolio|case-studies)\.html$/.test(location.pathname)) return; /* direct URL only: unlinked + noindex */  var PORTFOLIO_HEAD = /portfolio|case stud|training|معرض|دراسات الحالة|نماذج تدريبية|أعمالنا/i;
+  var PORTFOLIO_HEAD = /portfolio|case stud|training|معرض|دراسات الحالة|نماذج تدريبية|أعمالنا/i; var replaced = 0; document.querySelectorAll('a.card,a.stat,a.boxlink').forEach(function (a) { if (!isDemo(a)) return; var head = a.querySelector('h2,h3,h4'); var ht = head ? head.textContent : ''; if (a.classList.contains('card') && PORTFOLIO_HEAD.test(ht)) { var kind = replaced++ % 2 === 0 ? 'executed' : 'signature'; a.classList.add('pcd-replacement'); a.setAttribute('href', T[kind][3]); a.setAttribute('aria-label', T[kind][0]); a.innerHTML = '<h3>' + T[kind][0] + '</h3><p>' + T[kind][1] + '</p><span class="more">' + T[kind][2] + '</span>'; } else { a.setAttribute('href', a.classList.contains('stat') ? 'index.html' : 'contact.html'); } });
   Array.prototype.slice.call(document.querySelectorAll('.card')).forEach(function (card) {
     var links = Array.prototype.slice.call(card.querySelectorAll('a')).filter(isDemo);
     if (!links.length) return;
@@ -110,7 +110,7 @@
   var nodes = [];
   while (walker.nextNode()) nodes.push(walker.currentNode);
   nodes.forEach(function (n) {
-    if (!n.parentElement.closest('.pcd-replacement') && /349|training portfolio|معرض تدريبي|24\s*(years|عام)/.test(n.nodeValue)) {
+    if (/ثلاثمئة|three hundred forty/i.test(n.nodeValue)) { n.nodeValue = T.lead; } else if (!n.parentElement.closest('.pcd-replacement') && /349|training portfolio|معرض تدريبي|24\s*(years|عام)/.test(n.nodeValue)) {
       n.nodeValue = n.nodeValue.replace(/349/g, '3')
         .replace(/training portfolio/gi, 'signature demos on request')
         .replace(/معرض تدريبي/g, 'نماذج مميزة عند الطلب').replace(/\b24(\+?\s*(?:years|yrs))/gi, '25$1').replace(/24\s*عام/g, '25 عام');
