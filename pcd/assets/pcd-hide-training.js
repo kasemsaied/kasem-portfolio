@@ -1,74 +1,149 @@
-/* PCD: hide training demos from public sales pages (approved by Kasem).
-   Demo folders/files are NOT deleted; direct URLs still open.
-   Portfolio / case-studies pages only get noindex,nofollow. */
+/* PCD: keep training demos hidden WITHOUT breaking card grids.
+   Legitimate text cards whose overlay pointed at portfolio/case-studies are
+   kept and retargeted. Portfolio/Case Studies boxes become honest boxes:
+   Executed Projects (3 live) and Signature Demos (6, WhatsApp request).
+   Training-demo cards/links (EN+AR) removed; no 349 claim; orphan rows balanced. */
 (function () {
-  var path = location.pathname;
-  if (/\/(portfolio|case-studies)\.html$/.test(path)) {
-    if (!document.querySelector('meta[name="robots"]')) {
-      var m = document.createElement('meta');
-      m.name = 'robots'; m.content = 'noindex,nofollow';
-      document.head.appendChild(m);
+  'use strict';
+  if (document.documentElement.dataset.pcdBalanced) return;
+  document.documentElement.dataset.pcdBalanced = '1';
+  var ar = (document.documentElement.lang || '').indexOf('ar') === 0 ||
+           document.documentElement.dir === 'rtl' || /\/ar\//.test(location.pathname);
+  var WA = 'https://wa.me/966553075340?text=' + encodeURIComponent(ar ?
+    'مرحباً، أرغب في الاطلاع على النماذج المميزة من PCD.' :
+    'Hello, I would like to see the PCD Signature Demos.');
+  var LIVE = /(shutter-gate|exquisite-system)/i;
+  var DEMO = /(portfolio\.html|case-studies\.html|istabraq|qistas|sabeel|nama-|sari-|rawda|rawd-|damascus|halboun|training)/i;
+  function isDemo(a) {
+    var h = (a.getAttribute('href') || '').trim();
+    if (!h || LIVE.test(h)) return false;
+    if (DEMO.test(h)) return true;
+    if (/^\.\.\/\.\.\/[a-z][a-z0-9-]*\/(ar\/)?(#.*)?$/i.test(h)) return true;
+    return /^\.\.\/[a-z][a-z0-9-]*\/(ar\/)?(#.*)?$/i.test(h) && !/books|pcd/.test(h);
+  }
+  var T = ar ? {
+    executed: ['المشاريع المنفذة', '3 مشاريع منفذة ومتاحة مباشرة: الموقع الشخصي لكاسم، وShutter Gate، وExquisite.', 'عرض المشاريع المنفذة', 'index.html'],
+    signature: ['النماذج المميزة — عند الطلب', '6 نماذج مميزة تُعرض عند الطلب عبر واتساب. لا يوجد معرض تدريبي عام.', 'اطلبها عبر واتساب', WA],
+    assess: ['تقييم مجاني للموقع', 'أرسل رابط موقعك الحالي وسنرد بتقييم واضح وخطوات عملية تالية.', 'ابدأ التقييم', 'contact.html'],
+    lead: '3 مشاريع منفذة ومتاحة مباشرة، و6 نماذج مميزة تُعرض عند الطلب عبر واتساب. لا يوجد معرض تدريبي عام.',
+    live: 'مشاريع منفذة ومتاحة', demos: 'نماذج مميزة عند الطلب'
+  } : {
+    executed: ['Executed Projects', '3 live executed projects: Kasem personal, Shutter Gate and Exquisite.', 'See executed projects', 'index.html'],
+    signature: ['Signature Demos - Available on Request', '6 signature demos, shared on request via WhatsApp. There is no public training portfolio.', 'Request on WhatsApp', WA],
+    assess: ['Free Website Assessment', 'Send your current website and receive a clear assessment with practical next steps.', 'Start the assessment', 'contact.html'],
+    lead: '3 live executed projects, plus 6 signature demos available on request via WhatsApp. There is no public training portfolio.',
+    live: 'Live executed projects', demos: 'Signature demos on request'
+  };
+  function boxHTML(kind) {
+    var b = T[kind];
+    return '<a class="box-overlay" href="' + b[3] + '" aria-label="' + b[0] + '"></a>' +
+      '<h3>' + b[0] + '</h3><p>' + b[1] + '</p><span class="more">' + b[2] + '</span>';
+  }
+  function makeBox(kind) {
+    var d = document.createElement('div');
+    d.className = 'card boxwrap pcd-replacement';
+    d.innerHTML = boxHTML(kind);
+    return d;
+  }
+  var st = document.createElement('style');
+  st.textContent = '.grid{align-items:stretch}.grid>.card{height:100%;box-sizing:border-box;' +
+    'display:flex;flex-direction:column}.grid>.card .more{margin-top:auto;padding-top:14px}' +
+    '.stats{align-items:stretch}.pcd-orphan{grid-column:1/-1;text-align:center}' +
+    '.pcd-orphan p{max-width:760px;margin-inline:auto}.pcd-replacement{position:relative}';
+  document.head.appendChild(st);
+  if (/(portfolio|case-studies)\.html$/.test(location.pathname) &&
+      !document.querySelector('meta[name="robots"]')) {
+    var m = document.createElement('meta');
+    m.name = 'robots'; m.content = 'noindex,nofollow'; document.head.appendChild(m);
+  }
+  var PORTFOLIO_HEAD = /portfolio|case stud|training|معرض|دراسات الحالة|نماذج تدريبية/i;
+  var replaced = 0;
+  Array.prototype.slice.call(document.querySelectorAll('.card')).forEach(function (card) {
+    var links = Array.prototype.slice.call(card.querySelectorAll('a')).filter(isDemo);
+    if (!links.length) return;
+    var head = card.querySelector('h2,h3,h4');
+    var headText = head ? head.textContent : '';
+    if (card.querySelector('.browser,img,.screen')) { card.remove(); return; }
+    if (PORTFOLIO_HEAD.test(headText)) {
+      card.classList.add('boxwrap', 'pcd-replacement');
+      card.innerHTML = boxHTML(replaced++ % 2 === 0 ? 'executed' : 'signature');
+      return;
     }
-    return;
-  }
-  var ar = (document.documentElement.lang || '').indexOf('ar') === 0;
-  var honest = ar
-    ? 'محفظة التدريب متاحة عند الطلب — 349 مشروعًا مخططًا نحو 500، مرتبة حسب المستوى؛ أول 3 منفذة: موقع قاسم السيد الشخصي، Shutter Gate، Exquisite.'
-    : 'Training portfolio available on request — 349 planned projects toward 500, sorted by tier; first 3 executed: Kasem Saied personal site, Shutter Gate, Exquisite.';
-  function demoHref(h) {
-    if (!h) return false;
-    if (/(^|\/)(portfolio|case-studies)\.html([#?]|$)/.test(h)) return true;
-    if (/^(\.\.\/)+(?!pcd\/)[a-z0-9-]+\/?([#?]|$)/.test(h)) return true;
-    if (/\/kasem-portfolio\/(rawda-|damascus|halboun|istabraq|maktabat-rawda|nama-capital|qistas-mobeen|sabeel-)/.test(h)) return true;
-    return false;
-  }
-  function clean() {
-    document.querySelectorAll('.pcd-filter').forEach(function (el) { el.remove(); });
-    document.querySelectorAll('.card, .boxwrap').forEach(function (card) {
-      var overlay = card.querySelector('a.box-overlay');
-      if (overlay && demoHref(overlay.getAttribute('href'))) { card.remove(); return; }
-      if (card.tagName === 'A' && demoHref(card.getAttribute('href'))) card.remove();
+    links.forEach(function (a) {
+      if (a.classList.contains('box-overlay')) {
+        a.setAttribute('href', 'contact.html');
+        if (headText) a.setAttribute('aria-label', headText.trim());
+      } else if (a.classList.contains('btn')) {
+        a.setAttribute('href', WA); a.textContent = T.signature[2];
+      } else { a.remove(); }
     });
-    document.querySelectorAll('a').forEach(function (a) {
-      if (demoHref(a.getAttribute('href'))) a.remove();
-    });
-    document.querySelectorAll('h2, h3').forEach(function (h) {
-      if (/live case studies|case studies|portfolio|دراسات حالة|دراسة حالة|أعمالنا|معرض الأعمال/i.test(h.textContent)) {
-        var sec = h.closest('section');
-        if (sec && sec.querySelector('.card, .boxwrap')) {
-          h.textContent = ar ? 'المشاريع المنفذة' : 'Executed projects';
-          var lead = sec.querySelector('p.lead, p');
-          if (lead) lead.textContent = honest;
-        } else if (sec) { sec.remove(); }
+  });
+  document.querySelectorAll('.pcd-filter').forEach(function (el) { el.remove(); });
+  Array.prototype.slice.call(document.querySelectorAll('a')).filter(isDemo).forEach(function (a) {
+    if (a.closest('nav,footer,header')) { (a.closest('li') || a).remove(); return; }
+    if (a.classList.contains('btn')) { a.setAttribute('href', WA); a.textContent = T.signature[2]; return; }
+    if (a.classList.contains('tag') || a.classList.contains('chip')) { a.remove(); return; }
+    a.setAttribute('href', WA);
+    if (PORTFOLIO_HEAD.test(a.textContent)) a.textContent = T.signature[0];
+  });
+  document.querySelectorAll('h2,h3').forEach(function (h) {
+    if (/live case studies|case studies|portfolio|دراسات حالة|دراسة حالة|أعمالنا|معرض الأعمال/i.test(h.textContent) &&
+        !h.closest('.pcd-replacement')) {
+      var sec = h.closest('section');
+      if (sec && sec.querySelector('.card,.boxwrap')) h.textContent = T.executed[0];
+    }
+  });
+  document.querySelectorAll('p.lead,.lead').forEach(function (p) {
+    if (/349|training|تدريب|معرض/.test(p.textContent)) p.textContent = T.lead;
+  });
+  document.querySelectorAll('h1,h2').forEach(function (h) {
+    if (/349/.test(h.textContent)) h.textContent = T.executed[0] + ' - ' + T.signature[0];
+  });
+  document.querySelectorAll('.stat').forEach(function (s) {
+    if (/349/.test(s.textContent)) s.innerHTML = '<b>3</b><span>' + T.live + '</span>';
+    else if (/\b500\b/.test(s.textContent)) s.innerHTML = '<b>6</b><span>' + T.demos + '</span>';
+  });
+  document.querySelectorAll('.tag,.chip').forEach(function (t) {
+    if (/349|portfolio|tier|training|معرض|مستويات/i.test(t.textContent)) t.remove();
+  });
+  var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  var nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach(function (n) {
+    if (/349|training portfolio|معرض تدريبي/.test(n.nodeValue)) {
+      n.nodeValue = n.nodeValue.replace(/349[^.]*/g, T.lead)
+        .replace(/training portfolio/gi, 'signature demos on request')
+        .replace(/معرض تدريبي/g, 'نماذج مميزة عند الطلب');
+    }
+  });
+  document.querySelectorAll('meta[content]').forEach(function (meta) {
+    var c = meta.getAttribute('content');
+    if (c && /349/.test(c)) meta.setAttribute('content', T.lead);
+  });
+  var filledOrphan = false;
+  function balance() {
+    document.querySelectorAll('.grid').forEach(function (grid) {
+      var kids = Array.prototype.slice.call(grid.children);
+      kids.forEach(function (c) { c.classList.remove('pcd-orphan'); });
+      if (!kids.length) {
+        if (!grid.dataset.pcdFilled) {
+          grid.dataset.pcdFilled = '1';
+          ['executed', 'signature', 'assess'].forEach(function (k) { grid.appendChild(makeBox(k)); });
+        }
+        return;
+      }
+      var cols = getComputedStyle(grid).gridTemplateColumns.split(' ').filter(Boolean).length;
+      if (cols < 2 || kids.length <= cols || kids.length % cols !== 1) return;
+      if (!filledOrphan && !grid.querySelector('.pcd-replacement')) {
+        filledOrphan = true;
+        var kinds = ['executed', 'signature', 'assess'];
+        for (var i = 0; i < cols - 1; i++) grid.appendChild(makeBox(kinds[i % 3]));
+      } else {
+        kids[kids.length - 1].classList.add('pcd-orphan');
       }
     });
-    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-    var nodes = [];
-    while (walker.nextNode()) nodes.push(walker.currentNode);
-    nodes.forEach(function (n) {
-      var t = n.nodeValue, o = t;
-      t = t.replace(/search 349 live websites and open any one of them\.?/gi, honest);
-      t = t.replace(/three hundred and forty-nine live bilingual websites/gi, '349 planned training projects');
-      t = t.replace(/three hundred and forty-nine/gi, '349 planned');
-      t = t.replace(/349 live (bilingual )?(websites|projects|sites)/gi, '349 planned training projects');
-      t = t.replace(/349 (websites|projects|sites)/gi, '349 planned projects');
-      t = t.replace(/live case studies/gi, 'executed projects');
-      t = t.replace(/349 (موقعًا حيًا|موقع حي|مشروعًا حيًا|موقعًا|مشروعًا)/g, '349 مشروعًا مخططًا للتدريب');
-      if (t !== o) n.nodeValue = t;
-    });
-    document.querySelectorAll('meta[content]').forEach(function (meta) {
-      var c = meta.getAttribute('content');
-      if (c && /349/.test(c)) meta.setAttribute('content', c.replace(/349 live (bilingual )?(websites|projects|sites)/gi, '349 planned training projects').replace(/349 (websites|projects|sites)/gi, '349 planned projects'));
-    });
-    if (document.body && document.body.textContent.indexOf(ar ? 'محفظة التدريب متاحة عند الطلب' : 'Training portfolio available on request') === -1) {
-      var s = document.createElement('section');
-      s.className = 'wrap';
-      s.innerHTML = '<div class="card"><p class="lead"></p></div>';
-      s.querySelector('p').textContent = honest;
-      var footer = document.querySelector('footer');
-      if (footer) footer.parentNode.insertBefore(s, footer); else document.body.appendChild(s);
-    }
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', clean);
-  else clean();
+  balance();
+  var rt;
+  window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(balance, 200); });
 })();
