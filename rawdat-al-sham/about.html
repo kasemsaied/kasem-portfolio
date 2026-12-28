@@ -108,6 +108,40 @@ a.card{text-decoration:none;color:inherit;display:block}
 .dlb button{position:absolute;background:rgba(244,201,93,.15);border:1px solid #d99a2b;color:#f4c95d;width:52px;height:52px;border-radius:50%;font-size:26px;cursor:pointer}
 .dlb button:hover{background:#d99a2b;color:#3d1418}.dlb .x{top:18px;inset-inline-end:18px}.dlb .pv{inset-inline-start:16px;top:50%}.dlb .nx{inset-inline-end:16px;top:50%}
 .damascus-strip img,.damascus-banner img,.herophoto{cursor:zoom-in}
+
+/*wide-sides*/
+body{background-color:#fdf3df;background-image:
+ radial-gradient(circle at 1px 1px,rgba(217,154,43,.16) 1.6px,transparent 1.7px),
+ linear-gradient(45deg,rgba(91,31,36,.045) 25%,transparent 25%,transparent 75%,rgba(91,31,36,.045) 75%),
+ linear-gradient(-45deg,rgba(91,31,36,.045) 25%,transparent 25%,transparent 75%,rgba(91,31,36,.045) 75%);
+ background-size:34px 34px,68px 68px,68px 68px}
+section{max-width:1560px;padding:56px clamp(20px,3vw,56px)}
+.damascus-banner{max-width:1560px;padding:34px clamp(20px,3vw,56px) 0}
+.lead{max-width:1020px}
+.tool{max-width:1120px}
+.grid{grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:28px}
+.damascus-strip{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.stats{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+header{padding:12px clamp(20px,3vw,56px)}
+footer{padding:44px clamp(20px,3vw,56px)}
+@media(min-width:1500px){
+ body::before,body::after{content:"دمشق ✿ ياسمين ✿ روضة الشام ✿ حديقة من دمشق ✿ DAMASCUS ✿ JASMINE ✿ RAWDAT AL SHAM ✿";
+  position:fixed;top:0;bottom:0;width:58px;z-index:1;pointer-events:none;
+  writing-mode:vertical-rl;text-orientation:mixed;display:flex;align-items:center;justify-content:center;
+  font-size:17px;letter-spacing:6px;color:#f4c95d;text-align:center;
+  background:linear-gradient(180deg,#3d1418,#5b1f24 30%,#7a2a30 50%,#5b1f24 70%,#3d1418);
+  box-shadow:0 0 34px rgba(61,20,24,.35)}
+ body::before{left:0;border-right:3px solid #d99a2b}
+ body::after{right:0;border-left:3px solid #d99a2b;transform:rotate(180deg)}
+ header,footer{margin-inline:58px}
+ section,.damascus-banner{max-width:min(1560px,calc(100vw - 150px))}
+}
+@media(max-width:760px){
+ section{padding:40px 16px}
+ .grid{grid-template-columns:1fr}
+ .damascus-strip{grid-template-columns:1fr}
+ .tool{padding:22px 16px}
+}
 </style></head>
 <body>
 <header><a class="logo" href="index.html" aria-label="Rawdat Al Sham"><svg viewBox="0 0 220 200" role="img" aria-label="Rawdat Al Sham arch and jasmine logo" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="rg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4c95d"/><stop offset="1" stop-color="#d99a2b"/></linearGradient></defs><path d="M40 188 L40 96 C40 48 72 22 110 12 C148 22 180 48 180 96 L180 188" fill="none" stroke="url(#rg)" stroke-width="11" stroke-linecap="round"/><path d="M62 188 L62 100 C62 64 84 44 110 36 C136 44 158 64 158 100 L158 188" fill="none" stroke="url(#rg)" stroke-width="5" opacity=".65"/><g fill="#fff7ea" stroke="#d99a2b" stroke-width="3"><ellipse cx="110" cy="82" rx="13" ry="24"/><ellipse cx="110" cy="82" rx="13" ry="24" transform="rotate(72 110 106)"/><ellipse cx="110" cy="82" rx="13" ry="24" transform="rotate(144 110 106)"/><ellipse cx="110" cy="82" rx="13" ry="24" transform="rotate(216 110 106)"/><ellipse cx="110" cy="82" rx="13" ry="24" transform="rotate(288 110 106)"/></g><circle cx="110" cy="106" r="11" fill="#d99a2b"/><path d="M110 118 C104 140 96 154 82 164 C98 166 110 158 114 142" fill="#7a8b4a"/><path d="M110 118 C116 140 124 154 138 164 C122 166 110 158 106 142" fill="#5a6b3a"/><path d="M28 188 L192 188" stroke="url(#rg)" stroke-width="8" stroke-linecap="round"/></svg><span><span class="word">RAWDAT AL SHAM</span><small>RESTAURANT • RIYADH</small></span></a>
