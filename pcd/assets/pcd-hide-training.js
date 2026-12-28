@@ -63,7 +63,7 @@
     if (!links.length) return;
     var head = card.querySelector('h2,h3,h4');
     var headText = head ? head.textContent : '';
-    if (card.querySelector('.browser,img,.screen')) { card.remove(); return; }
+    if (card.querySelector('a[href*="shutter-gate"],a[href*="exquisite-system"]')) { links.forEach(function (a) { a.remove(); }); return; } if (card.querySelector('.browser,img,.screen')) { card.remove(); return; }
     if (PORTFOLIO_HEAD.test(headText)) {
       card.classList.add('boxwrap', 'pcd-replacement');
       card.innerHTML = boxHTML(replaced++ % 2 === 0 ? 'executed' : 'signature');
@@ -93,13 +93,13 @@
       h.textContent = T.executed[0];
     }
   });
-  document.querySelectorAll('p.lead,.lead').forEach(function (p) {
+  document.querySelectorAll('p.lead,.lead,.pcd-intro').forEach(function (p) {
     if (/349|training|case stud|portfolio|تدريب|معرض|دراسة/.test(p.textContent)) p.textContent = T.lead;
   });
   document.querySelectorAll('h1,h2').forEach(function (h) {
     if (/349/.test(h.textContent)) h.textContent = T.executed[0] + ' - ' + T.signature[0];
   });
-  document.querySelectorAll('.stats').forEach(function (g) { if (!/349|500|Search|بحث|tier|مستويات/i.test(g.textContent)) return; var L = ar ? [['3','مشاريع منفذة ومتاحة','index.html'],['6','نماذج مميزة عند الطلب',WA],['EN+AR','لغتان متساويتان','../index.html'],['5','مستويات أسعار','packages.html']] : [['3','Live executed projects','index.html'],['6','Signature demos on request',WA],['EN+AR','Equal languages','ar/index.html'],['5','Price tiers','packages.html']]; g.innerHTML = L.map(function (x) { return '<a class="stat boxlink" href="' + x[2] + '"><b>' + x[0] + '</b><span>' + x[1] + '</span></a>'; }).join(''); }); document.querySelectorAll('.stat').forEach(function (s) {
+  document.querySelectorAll('.stats,.pcd-stats').forEach(function (g) { if (!/349|500|Search|بحث|tier|مستويات/i.test(g.textContent)) return; var L = ar ? [['3','مشاريع منفذة ومتاحة','index.html'],['6','نماذج مميزة عند الطلب',WA],['EN+AR','لغتان متساويتان','../index.html'],['5','مستويات أسعار','packages.html']] : [['3','Live executed projects','index.html'],['6','Signature demos on request',WA],['EN+AR','Equal languages','ar/index.html'],['5','Price tiers','packages.html']]; g.innerHTML = L.map(function (x) { return '<a class="stat boxlink" href="' + x[2] + '"><b>' + x[0] + '</b><span>' + x[1] + '</span></a>'; }).join(''); }); document.querySelectorAll('.stat').forEach(function (s) {
     if (/349/.test(s.textContent)) s.innerHTML = '<b>3</b><span>' + T.live + '</span>';
     else if (/\b500\b/.test(s.textContent)) s.innerHTML = '<b>6</b><span>' + T.demos + '</span>';
   });
