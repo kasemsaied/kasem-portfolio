@@ -12,7 +12,7 @@
   var WA = 'https://wa.me/966553075340?text=' + encodeURIComponent(ar ?
     'مرحباً، أرغب في الاطلاع على النماذج المميزة من PCD.' :
     'Hello, I would like to see the PCD Signature Demos.');
-  var LIVE = /(shutter-gate|exquisite-system)/i;
+  var LIVE = /(shutter-gate|exquisite-system|executive.html|case-studies.html#executive)/i;
   var DEMO = /(portfolio\.html|case-studies\.html|istabraq|qistas|sabeel|nama-|sari-|rawda|rawd-|damascus|halboun|training)/i;
   function isDemo(a) {
     var h = (a.getAttribute('href') || '').trim();
@@ -121,7 +121,7 @@
     if (c && /349/.test(c)) meta.setAttribute('content', T.lead);
   });
   document.querySelectorAll('img.logo-img').forEach(function (img) { var s = document.createElement('span'); s.className = 'pcd-logo-text'; s.innerHTML = '<b>PCD</b><span>Premium Corporate Digital<small>Corporate Websites - Executive Branding</small></span>'; img.replaceWith(s); }); document.querySelectorAll('a').forEach(function (a) { var h = a.getAttribute('href'); if (!h || h === '#' || /^javascript:/i.test(h)) a.setAttribute('href', 'contact.html'); }); var filledOrphan = false;
-  function balance() {
+  function restoreExecuted() { var grids = Array.prototype.slice.call(document.querySelectorAll('.grid')); var grid = grids.filter(function (g) { return g.querySelector('a[href*="shutter-gate"]') && g.querySelector('a[href*="exquisite-system"]'); })[0]; if (!grid || grid.dataset.pcdKasem) return; grid.dataset.pcdKasem = '1'; var exLink = grid.querySelector('a[href*="exquisite-system"]'); var exCard = exLink.closest('.card,.boxwrap,article,li') || grid.children[1]; var exImg = exCard && exCard.querySelector('img'); if (exImg) { exImg.src = (ar ? '../assets/' : 'assets/') + 'exquisite-aluminum-shading.svg'; exImg.alt = ar ? 'إكويزيت — أنظمة ألمنيوم وتظليل وستائر رولر' : 'Exquisite — Aluminum systems and Shading and roller blinds'; } var exP = exCard && exCard.querySelector('p'); if (exP) exP.textContent = ar ? 'أنظمة ألمنيوم وتظليل وستائر رولر لمبانٍ سكنية وتجارية.' : 'Aluminum systems, shading and roller blinds for residential and commercial buildings.'; var cards = Array.prototype.slice.call(document.querySelectorAll('.card,.boxwrap,article')); var kasem = cards.filter(function (c) { return c.parentElement && c.parentElement.classList.contains('grid') && c.querySelector('img') && /Executive Portfolio|Kasem Saied|قاسم سعيد/.test(c.textContent); })[0]; if (!kasem && exCard) kasem = exCard.cloneNode(true); if (!kasem) return; if (kasem.tagName === 'A') { var wrap = document.createElement('article'); wrap.className = kasem.className; if (kasem.parentNode) kasem.parentNode.removeChild(kasem); kasem = wrap; } kasem.classList.add('pcd-kasem-personal'); var href = ar ? '../../executive.html' : '../executive.html'; kasem.innerHTML = '<a class="shot-link" href="' + href + '" target="_blank" rel="noopener"><img src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fkasemsaied.github.io%2Fkasem-portfolio%2Fexecutive.html?w=720" alt="' + (ar ? 'الموقع الشخصي لقاسم سعيد — دعم موثوق لرؤساء مجالس الإدارة والرؤساء التنفيذيين والمؤسسين' : 'Kasem Saied personal website — Trusted support for Chairmen, CEOs and Founders') + '" loading="lazy"></a><h3><a class="title-link" href="' + href + '" target="_blank" rel="noopener">' + (ar ? 'قاسم سعيد — الموقع الشخصي' : 'Kasem Saied — Personal Website') + '</a></h3><p>' + (ar ? 'ملف تنفيذي: دعم موثوق لرؤساء مجالس الإدارة والرؤساء التنفيذيين والمؤسسين، بخبرة 25 عامًا.' : 'Executive profile — trusted support for Chairmen, CEOs & Founders, with 25 years of experience.') + '</p>'; grid.insertBefore(kasem, grid.firstChild); } restoreExecuted(); function balance() {
     document.querySelectorAll('.grid').forEach(function (grid) {
       var kids = Array.prototype.slice.call(grid.children);
       kids.forEach(function (c) { c.classList.remove('pcd-orphan'); });
@@ -132,8 +132,8 @@
         }
         return;
       }
-      var cols = getComputedStyle(grid).gridTemplateColumns.split(' ').filter(Boolean).length;
-      if (kids.length === 2 && cols === 3 && grid.querySelector('a[href*="shutter-gate"]') && !grid.dataset.pcdSig) { grid.dataset.pcdSig = '1'; grid.appendChild(makeBox('signature')); return; } if (cols < 2 || kids.length <= cols || kids.length % cols !== 1) return;
+      if (grid.querySelector('a[href*="executive.html"]')) { grid.style.gridTemplateColumns = window.innerWidth >= 900 ? 'repeat(2,minmax(0,1fr))' : ''; } var cols = getComputedStyle(grid).gridTemplateColumns.split(' ').filter(Boolean).length;
+      if ((kids.length === 2 || kids.length === 3) && cols >= 2 && grid.querySelector('a[href*="shutter-gate"]') && !grid.dataset.pcdSig) { grid.dataset.pcdSig = '1'; grid.appendChild(makeBox('signature')); return; } if (cols < 2 || kids.length <= cols || kids.length % cols !== 1) return;
       if (!filledOrphan && !grid.querySelector('.pcd-replacement')) {
         filledOrphan = true;
         var kinds = ['executed', 'signature', 'assess'];
