@@ -57,7 +57,7 @@
     m.name = 'robots'; m.content = 'noindex,nofollow'; document.head.appendChild(m);
   }
   if (/(portfolio|case-studies)\.html$/.test(location.pathname)) return; /* direct URL only: unlinked + noindex */  var PORTFOLIO_HEAD = /portfolio|case stud|training|معرض|دراسات الحالة|نماذج تدريبية/i;
-  var replaced = 0;
+  var PORTFOLIO_HEAD = /portfolio|case stud|training|معرض|دراسات الحالة|نماذج تدريبية/i; var replaced = 0; document.querySelectorAll('a.card,a.stat,a.boxlink').forEach(function (a) { if (!isDemo(a)) return; var head = a.querySelector('h2,h3,h4'); var ht = head ? head.textContent : ''; if (a.classList.contains('card') && PORTFOLIO_HEAD.test(ht)) { var kind = replaced++ % 2 === 0 ? 'executed' : 'signature'; a.classList.add('pcd-replacement'); a.setAttribute('href', T[kind][3]); a.innerHTML = '<h3>' + T[kind][0] + '</h3><p>' + T[kind][1] + '</p><span class="more">' + T[kind][2] + '</span>'; } else { a.setAttribute('href', a.classList.contains('stat') ? 'index.html' : 'contact.html'); } });
   Array.prototype.slice.call(document.querySelectorAll('.card')).forEach(function (card) {
     var links = Array.prototype.slice.call(card.querySelectorAll('a')).filter(isDemo);
     if (!links.length) return;
