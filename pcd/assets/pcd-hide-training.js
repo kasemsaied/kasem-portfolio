@@ -48,7 +48,7 @@
   var st = document.createElement('style');
   st.textContent = '.grid{align-items:stretch}.grid>.card{height:100%;box-sizing:border-box;' +
     'display:flex;flex-direction:column}.grid>.card .more{margin-top:auto;padding-top:14px}' +
-    '.stats{align-items:stretch}.pcd-orphan{grid-column:1/-1;text-align:center}' +
+    '.stats{align-items:stretch}.stats>.stat{height:auto;min-height:0;display:flex;flex-direction:column;justify-content:center}.stat b{font-size:clamp(28px,4vw,42px);line-height:1.1;overflow-wrap:break-word}.pcd-orphan{grid-column:1/-1;text-align:center}' +
     '.pcd-orphan p{max-width:760px;margin-inline:auto}.pcd-replacement{position:relative}';
   document.head.appendChild(st);
   if (/(portfolio|case-studies)\.html$/.test(location.pathname) &&
@@ -90,7 +90,7 @@
     if (/live case studies|case studies|portfolio|دراسات حالة|دراسة حالة|أعمالنا|معرض الأعمال/i.test(h.textContent) &&
         !h.closest('.pcd-replacement')) {
       var sec = h.closest('section');
-      if (sec && sec.querySelector('.card,.boxwrap')) h.textContent = T.executed[0];
+      h.textContent = T.executed[0];
     }
   });
   document.querySelectorAll('p.lead,.lead').forEach(function (p) {
@@ -99,7 +99,7 @@
   document.querySelectorAll('h1,h2').forEach(function (h) {
     if (/349/.test(h.textContent)) h.textContent = T.executed[0] + ' - ' + T.signature[0];
   });
-  document.querySelectorAll('.stat').forEach(function (s) {
+  document.querySelectorAll('.stats').forEach(function (g) { if (!/349|500|Search|بحث|tier|مستويات/i.test(g.textContent)) return; var L = ar ? [['3','مشاريع منفذة ومتاحة','index.html'],['6','نماذج مميزة عند الطلب',WA],['EN+AR','لغتان متساويتان','../index.html'],['5','مستويات أسعار','packages.html']] : [['3','Live executed projects','index.html'],['6','Signature demos on request',WA],['EN+AR','Equal languages','ar/index.html'],['5','Price tiers','packages.html']]; g.innerHTML = L.map(function (x) { return '<a class="stat boxlink" href="' + x[2] + '"><b>' + x[0] + '</b><span>' + x[1] + '</span></a>'; }).join(''); }); document.querySelectorAll('.stat').forEach(function (s) {
     if (/349/.test(s.textContent)) s.innerHTML = '<b>3</b><span>' + T.live + '</span>';
     else if (/\b500\b/.test(s.textContent)) s.innerHTML = '<b>6</b><span>' + T.demos + '</span>';
   });
@@ -111,7 +111,7 @@
   while (walker.nextNode()) nodes.push(walker.currentNode);
   nodes.forEach(function (n) {
     if (/349|training portfolio|معرض تدريبي/.test(n.nodeValue)) {
-      n.nodeValue = n.nodeValue.replace(/349[^.]*/g, T.lead)
+      n.nodeValue = n.nodeValue.replace(/349/g, '3')
         .replace(/training portfolio/gi, 'signature demos on request')
         .replace(/معرض تدريبي/g, 'نماذج مميزة عند الطلب');
     }
