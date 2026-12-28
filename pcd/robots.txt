@@ -1,3 +1,20 @@
 User-agent: *
 Allow: /
-Sitemap: https://kasemsaied.github.io/pcd/sitemap.xml
+
+# PCD training demos: hidden from public sales pages; direct URLs still open.
+# Training portfolio available on request.
+Disallow: /kasem-portfolio/pcd/portfolio.html
+Disallow: /kasem-portfolio/pcd/case-studies.html
+Disallow: /kasem-portfolio/pcd/ar/portfolio.html
+Disallow: /kasem-portfolio/pcd/ar/case-studies.html
+Disallow: /kasem-portfolio/rawda-
+Disallow: /kasem-portfolio/damascus/
+Disallow: /kasem-portfolio/halboun/
+Disallow: /kasem-portfolio/istabraq/
+Disallow: /kasem-portfolio/maktabat-rawda/
+Disallow: /kasem-portfolio/nama-capital/
+Disallow: /kasem-portfolio/qistas-mobeen/
+Disallow: /kasem-portfolio/sabeel-
+Disallow: /kasem-portfolio/souq-
+
+Sitemap: https://kasemsaied.github.io/kasem-portfolio/pcd/sitemap.xml
