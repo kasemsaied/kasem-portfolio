@@ -1,15 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://kasemsaied.github.io/kasem-portfolio/rawda-apps/</loc></url>
-<url><loc>https://kasemsaied.github.io/kasem-portfolio/rawda-apps/ar/</loc></url>
-<url><loc>https://kasemsaied.github.io/kasem-portfolio/rawda-apps/services.html</loc></url>
-<url><loc>https://kasemsaied.github.io/kasem-portfolio/rawda-apps/apps.html</loc></url>
 <url><loc>https://kasemsaied.github.io/kasem-portfolio/rawda-apps/about.html</loc></url>
-<url><loc>https://kasemsaied.github.io/kasem-portfolio/rawda-apps/insights.html</loc></url>
+<url><loc>https://kasemsaied.github.io/kasem-portfolio/rawda-apps/apps-range.html</loc></url>
+<url><loc>https://kasemsaied.github.io/kasem-portfolio/rawda-apps/apps.html</loc></url>
 <url><loc>https://kasemsaied.github.io/kasem-portfolio/rawda-apps/contact.html</loc></url>
-<url><loc>https://kasemsaied.github.io/kasem-portfolio/rawda-apps/ar/services.html</loc></url>
-<url><loc>https://kasemsaied.github.io/kasem-portfolio/rawda-apps/ar/apps.html</loc></url>
+<url><loc>https://kasemsaied.github.io/kasem-portfolio/rawda-apps/departments.html</loc></url>
+<url><loc>https://kasemsaied.github.io/kasem-portfolio/rawda-apps/</loc></url>
+<url><loc>https://kasemsaied.github.io/kasem-portfolio/rawda-apps/insights.html</loc></url>
+<url><loc>https://kasemsaied.github.io/kasem-portfolio/rawda-apps/prequalification.html</loc></url>
+<url><loc>https://kasemsaied.github.io/kasem-portfolio/rawda-apps/quality.html</loc></url>
+<url><loc>https://kasemsaied.github.io/kasem-portfolio/rawda-apps/search.html</loc></url>
+<url><loc>https://kasemsaied.github.io/kasem-portfolio/rawda-apps/sectors.html</loc></url>
+<url><loc>https://kasemsaied.github.io/kasem-portfolio/rawda-apps/services.html</loc></url>
 <url><loc>https://kasemsaied.github.io/kasem-portfolio/rawda-apps/ar/about.html</loc></url>
-<url><loc>https://kasemsaied.github.io/kasem-portfolio/rawda-apps/ar/insights.html</loc></url>
+<url><loc>https://kasemsaied.github.io/kasem-portfolio/rawda-apps/ar/apps-range.html</loc></url>
+<url><loc>https://kasemsaied.github.io/kasem-portfolio/rawda-apps/ar/apps.html</loc></url>
 <url><loc>https://kasemsaied.github.io/kasem-portfolio/rawda-apps/ar/contact.html</loc></url>
+<url><loc>https://kasemsaied.github.io/kasem-portfolio/rawda-apps/ar/departments.html</loc></url>
+<url><loc>https://kasemsaied.github.io/kasem-portfolio/rawda-apps/ar/</loc></url>
+<url><loc>https://kasemsaied.github.io/kasem-portfolio/rawda-apps/ar/insights.html</loc></url>
+<url><loc>https://kasemsaied.github.io/kasem-portfolio/rawda-apps/ar/prequalification.html</loc></url>
+<url><loc>https://kasemsaied.github.io/kasem-portfolio/rawda-apps/ar/quality.html</loc></url>
+<url><loc>https://kasemsaied.github.io/kasem-portfolio/rawda-apps/ar/search.html</loc></url>
+<url><loc>https://kasemsaied.github.io/kasem-portfolio/rawda-apps/ar/sectors.html</loc></url>
+<url><loc>https://kasemsaied.github.io/kasem-portfolio/rawda-apps/ar/services.html</loc></url>
 </urlset>
