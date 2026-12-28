@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kasemsaied.github.io/kasem-portfolio/rawda-mep-contracting/sitemap.xml
