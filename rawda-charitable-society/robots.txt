@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kasemsaied.github.io/kasem-portfolio/rawda-charitable-society/sitemap.xml
