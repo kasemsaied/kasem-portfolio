@@ -110,17 +110,17 @@
   var nodes = [];
   while (walker.nextNode()) nodes.push(walker.currentNode);
   nodes.forEach(function (n) {
-    if (!n.parentElement.closest('.pcd-replacement') && /349|training portfolio|معرض تدريبي/.test(n.nodeValue)) {
+    if (!n.parentElement.closest('.pcd-replacement') && /349|training portfolio|معرض تدريبي|24\s*(years|عام)/.test(n.nodeValue)) {
       n.nodeValue = n.nodeValue.replace(/349/g, '3')
         .replace(/training portfolio/gi, 'signature demos on request')
-        .replace(/معرض تدريبي/g, 'نماذج مميزة عند الطلب');
+        .replace(/معرض تدريبي/g, 'نماذج مميزة عند الطلب').replace(/\b24(\+?\s*(?:years|yrs))/gi, '25$1').replace(/24\s*عام/g, '25 عام');
     }
   });
   document.querySelectorAll('meta[content]').forEach(function (meta) {
     var c = meta.getAttribute('content');
     if (c && /349/.test(c)) meta.setAttribute('content', T.lead);
   });
-  document.querySelectorAll('img.logo-img').forEach(function (img) { var s = document.createElement('span'); s.className = 'pcd-logo-text'; s.innerHTML = '<b>PCD</b><span>Premium Corporate Digital<small>Corporate Websites - Executive Branding</small></span>'; img.replaceWith(s); }); var filledOrphan = false;
+  document.querySelectorAll('img.logo-img').forEach(function (img) { var s = document.createElement('span'); s.className = 'pcd-logo-text'; s.innerHTML = '<b>PCD</b><span>Premium Corporate Digital<small>Corporate Websites - Executive Branding</small></span>'; img.replaceWith(s); }); document.querySelectorAll('a').forEach(function (a) { var h = a.getAttribute('href'); if (!h || h === '#' || /^javascript:/i.test(h)) a.setAttribute('href', 'contact.html'); }); var filledOrphan = false;
   function balance() {
     document.querySelectorAll('.grid').forEach(function (grid) {
       var kids = Array.prototype.slice.call(grid.children);
