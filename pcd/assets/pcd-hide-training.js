@@ -56,7 +56,7 @@
     var m = document.createElement('meta');
     m.name = 'robots'; m.content = 'noindex,nofollow'; document.head.appendChild(m);
   }
-  var PORTFOLIO_HEAD = /portfolio|case stud|training|معرض|دراسات الحالة|نماذج تدريبية/i;
+  if (/(portfolio|case-studies)\.html$/.test(location.pathname)) return; /* direct URL only: unlinked + noindex */  var PORTFOLIO_HEAD = /portfolio|case stud|training|معرض|دراسات الحالة|نماذج تدريبية/i;
   var replaced = 0;
   Array.prototype.slice.call(document.querySelectorAll('.card')).forEach(function (card) {
     var links = Array.prototype.slice.call(card.querySelectorAll('a')).filter(isDemo);
