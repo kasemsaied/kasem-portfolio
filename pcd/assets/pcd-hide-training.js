@@ -49,7 +49,7 @@
   st.textContent = '.grid{align-items:stretch}.grid>.card{height:100%;box-sizing:border-box;' +
     'display:flex;flex-direction:column}.grid>.card .more{margin-top:auto;padding-top:14px}' +
     '.stats{align-items:stretch}.stats>.stat{height:auto;min-height:0;display:flex;flex-direction:column;justify-content:center}.stat b{font-size:clamp(28px,4vw,42px);line-height:1.1;overflow-wrap:break-word}.pcd-orphan{grid-column:1/-1;text-align:center}' +
-    '.pcd-orphan p{max-width:760px;margin-inline:auto}.pcd-replacement{position:relative}';
+    '.pcd-orphan p{max-width:760px;margin-inline:auto}.pcd-replacement{position:relative}.pcd-logo-text{display:flex;align-items:center;gap:12px;color:#f7ead0}.pcd-logo-text>b{font-size:34px;letter-spacing:3px;color:#e8c877;border:1px solid #c9a227;border-radius:10px;padding:2px 10px}.pcd-logo-text>span{font-size:17px;letter-spacing:2px;text-transform:uppercase;line-height:1.25}.pcd-logo-text small{display:block;font-size:10px;letter-spacing:1px;color:#cbbd93;text-transform:none}';
   document.head.appendChild(st);
   if (/(portfolio|case-studies)\.html$/.test(location.pathname) &&
       !document.querySelector('meta[name="robots"]')) {
@@ -120,7 +120,7 @@
     var c = meta.getAttribute('content');
     if (c && /349/.test(c)) meta.setAttribute('content', T.lead);
   });
-  var filledOrphan = false;
+  document.querySelectorAll('img.logo-img').forEach(function (img) { var s = document.createElement('span'); s.className = 'pcd-logo-text'; s.innerHTML = '<b>PCD</b><span>Premium Corporate Digital<small>Corporate Websites - Executive Branding</small></span>'; img.replaceWith(s); }); var filledOrphan = false;
   function balance() {
     document.querySelectorAll('.grid').forEach(function (grid) {
       var kids = Array.prototype.slice.call(grid.children);
