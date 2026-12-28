@@ -96,6 +96,13 @@ body.rtl .filters{font-family:'Noto Naskh Arabic',Arial,sans-serif}
 .damascus-banner figcaption{font-size:20px;padding:44px 24px 18px}
 a.card{text-decoration:none;color:inherit;display:block}
 @media(max-width:820px){.story{grid-template-columns:1fr}.damascus-banner img{height:230px}}
+/*damascus-lightbox*/
+.dlb{position:fixed;inset:0;background:rgba(20,5,7,.96);z-index:200;display:none;align-items:center;justify-content:center;flex-direction:column;padding:24px}
+.dlb.open{display:flex}.dlb img{max-width:94vw;max-height:78vh;object-fit:contain;border-radius:16px;box-shadow:0 30px 80px #000}
+.dlb .cap{color:#fff7ea;font-size:20px;text-align:center;margin:16px 60px 0;max-width:900px}
+.dlb button{position:absolute;background:rgba(244,201,93,.15);border:1px solid #d99a2b;color:#f4c95d;width:52px;height:52px;border-radius:50%;font-size:26px;cursor:pointer}
+.dlb button:hover{background:#d99a2b;color:#3d1418}.dlb .x{top:18px;inset-inline-end:18px}.dlb .pv{inset-inline-start:16px;top:50%}.dlb .nx{inset-inline-end:16px;top:50%}
+.damascus-strip img,.damascus-banner img,.herophoto{cursor:zoom-in}
 </style><meta name="menu-photos" content="menu-photos-v2">
 </head>
 <body>
@@ -146,4 +153,21 @@ document.querySelectorAll('#filters button').forEach(function(b){
 <a href="https://wa.me/966553075340" target="_blank" rel="noopener">WhatsApp: <span dir="ltr">+966 55 307 5340</span></a> ·
 <a href="mailto:kasem.saied@gmail.com" dir="ltr">kasem.saied@gmail.com</a><br>
 <span class="demo">Concept demo website designed and built by <a href="../pcd/">PCD — Premium Corporate Digital</a>. Dishes and prices shown are illustrative.</span><br>© 2026 Rawdat Al Sham</footer>
-</body></html>
+<script>/*damascus-lightbox*/
+(function(){var imgs=[].slice.call(document.querySelectorAll('.damascus-strip img,.damascus-banner img,.herophoto,.story img'));
+document.querySelectorAll('a.dishcard img').forEach(function(i){if(/Damascus|دمشق|jasmine|ياسمين|fountain|نافورة|Amanah|أمانة/.test(i.alt))imgs.push(i)});
+if(!imgs.length)return;var rtl=document.documentElement.dir==='rtl';
+var lb=document.createElement('div');lb.className='dlb';lb.setAttribute('role','dialog');
+lb.innerHTML='<button class="x" aria-label="Close">×</button><button class="pv" aria-label="Previous">‹</button><img alt=""><div class="cap"></div><button class="nx" aria-label="Next">›</button>';
+document.body.appendChild(lb);var im=lb.querySelector('img'),cap=lb.querySelector('.cap'),cur=0;
+function show(i){cur=(i+imgs.length)%imgs.length;im.src=imgs[cur].src;im.alt=imgs[cur].alt;
+ var f=imgs[cur].closest('figure'),c=f?f.querySelector('figcaption'):null;cap.textContent=c?c.textContent:imgs[cur].alt;}
+imgs.forEach(function(x,i){x.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();show(i);lb.classList.add('open');document.body.style.overflow='hidden'})});
+function close(){lb.classList.remove('open');document.body.style.overflow=''}
+lb.querySelector('.x').onclick=close;
+lb.querySelector('.pv').onclick=function(e){e.stopPropagation();show(cur-1)};
+lb.querySelector('.nx').onclick=function(e){e.stopPropagation();show(cur+1)};
+lb.addEventListener('click',function(e){if(e.target===lb)close()});
+document.addEventListener('keydown',function(e){if(!lb.classList.contains('open'))return;
+ if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(rtl?cur+1:cur-1);if(e.key==='ArrowRight')show(rtl?cur-1:cur+1)});})();
+</script></body></html>
