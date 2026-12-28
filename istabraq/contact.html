@@ -46,12 +46,42 @@ h2{font-size:clamp(28px,4vw,42px);color:#fff8e6;text-align:center;margin:0 0 10p
 footer{padding:44px 5%;text-align:center;background:#03100b;border-top:2px solid #c9a227;color:#cfe3d6}
 footer .demo{color:#ffdf8a;font-size:14px;letter-spacing:1px}
 .pagehero{padding:66px 5% 6px;text-align:center;background:radial-gradient(800px 360px at 50% -80px,rgba(212,175,55,.25),transparent 60%),linear-gradient(180deg,#0a3d2e,#04150f)}
-@media(max-width:720px){.logo .word{font-size:22px}nav a{padding:6px 11px;font-size:14px}}
+.tools{background:linear-gradient(160deg,#0a3d2e,#051b13);border:1px solid rgba(201,162,39,.65);border-radius:20px;padding:26px;margin-bottom:30px}
+.tools h2{font-size:30px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:18px}
+.fgrid label{display:block;color:#ffdf8a;font-size:14px;margin-bottom:6px}
+.fgrid input,.fgrid select{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(201,162,39,.6);background:#03100b;color:#fff8e6;font:inherit;font-size:16px}
+.fgrid input:focus,.fgrid select:focus{outline:2px solid #ffe9a8;outline-offset:1px}
+.tools .row{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:16px}
+.count{color:#cfe3d6}.reset{background:none;border:1px solid #c9a227;color:#ffe9a8;border-radius:30px;padding:9px 20px;font:inherit;cursor:pointer}
+.reset:hover{background:rgba(212,175,55,.15)}
+.noresult{text-align:center;color:#ffdf8a;font-size:19px;padding:34px 10px;border:1px dashed rgba(201,162,39,.6);border-radius:16px}
+.mapwrap{background:linear-gradient(160deg,#0a3d2e,#051b13);border:1px solid rgba(201,162,39,.65);border-radius:20px;padding:26px}
+.mapwrap svg{display:block;width:100%;height:auto}
+.pin{cursor:pointer}.pin circle{fill:#c9a227;stroke:#fff2b0;stroke-width:2}.pin text{fill:#fff8e6;font-size:21px;font-weight:700}
+.pin:hover circle,.pin:focus circle{fill:#ffe9a8}.pin:focus{outline:none}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;align-items:start}
+.calc .out{background:#03100b;border:1px solid rgba(201,162,39,.6);border-radius:16px;padding:24px;text-align:center}
+.calc .monthly{font-size:42px;font-weight:700;color:#fff2b0;line-height:1.2}
+.calc .line{display:flex;justify-content:space-between;gap:14px;padding:9px 2px;border-bottom:1px solid rgba(201,162,39,.25);color:#cfe3d6}
+.calc input[type=range]{width:100%;accent-color:#c9a227;margin-top:10px}
+.note{color:#cfe3d6;font-size:14px;text-align:center;margin-top:16px}
+[hidden]{display:none!important}
+.tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:0 0 28px}
+.tab{background:none;border:1px solid #c9a227;color:#ffe9a8;border-radius:30px;padding:10px 24px;font:inherit;cursor:pointer}
+.tab.on{background:linear-gradient(135deg,#ffe9a8,#c9a227);color:#06231c;font-weight:700}
+.prog{height:10px;background:#03100b;border:1px solid rgba(201,162,39,.6);border-radius:8px;overflow:hidden;margin:10px 0 6px}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,#c9961e,#ffe9a8)}
+.meta{display:flex;gap:16px;flex-wrap:wrap;color:#cfe3d6;font-size:15px;margin-top:8px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;text-align:center}
+.step{background:linear-gradient(160deg,#0a3d2e,#051b13);border:1px solid rgba(201,162,39,.6);border-radius:16px;padding:20px 14px}
+.step b{display:block;font-size:30px;color:#fff2b0}
+@media(max-width:720px){.logo .word{font-size:22px}nav a{padding:6px 11px;font-size:14px}.calc .monthly{font-size:34px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
 </style></head>
 <body>
 <header><a class="logo" href="index.html" aria-label="Istabraq Properties"><svg viewBox="0 0 200 220" role="img" aria-label="Istabraq arch and key logo" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="ig" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a5a12"/><stop offset=".5" stop-color="#fff2b0"/><stop offset="1" stop-color="#c9961e"/></linearGradient></defs><path d="M35 205 L35 105 C35 45 65 12 100 12 C135 12 165 45 165 105 L165 205" fill="none" stroke="url(#ig)" stroke-width="11" stroke-linecap="round"/><path d="M55 205 L55 112 C55 66 75 36 100 36 C125 36 145 66 145 112 L145 205" fill="none" stroke="url(#ig)" stroke-width="4" opacity=".85"/><circle cx="100" cy="98" r="24" fill="none" stroke="url(#ig)" stroke-width="9"/><circle cx="100" cy="98" r="9" fill="url(#ig)"/><rect x="95" y="118" width="10" height="66" rx="5" fill="url(#ig)"/><rect x="105" y="156" width="26" height="9" rx="4" fill="url(#ig)"/><rect x="105" y="174" width="19" height="9" rx="4" fill="url(#ig)"/></svg><span><span class="word">ISTABRAQ</span><small>PROPERTIES</small></span></a>
-<nav><a class="" href="index.html">Home</a><a class="" href="properties.html">Properties</a><a class="" href="projects.html">Projects</a><a class="" href="services.html">Services</a><a class="" href="about.html">About</a><a class="active" href="contact.html">Contact</a><a href="ar/contact.html">العربية</a></nav></header>
+<nav><a class="" href="index.html">Home</a><a class="" href="properties.html">Properties</a><a class="" href="projects.html">Projects</a><a class="" href="services.html">Services</a><a class="" href="about.html">About</a><a class="active" href="contact.html">Contact</a><a class="" href="departments.html">Departments</a><a class="" href="communities.html">Communities</a><a class="" href="prequalification.html">Prequalification</a><a class="" href="insights.html">Insights</a><a class="" href="leadership.html">Leadership</a><a class="" href="search.html">Search</a><a href="ar/contact.html">العربية</a></nav></header>
 
 <div class="pagehero"><div class="kicker">Istabraq Properties</div><h1>Contact</h1></div>
 <section><p class="lead">Tell us the district and budget — we reply with real options, not a long list.</p>
