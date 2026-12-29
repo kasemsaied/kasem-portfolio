@@ -18,7 +18,7 @@ header nav a:hover{color:var(--goldlight)}
 header nav a.active{background:#fff;color:#111}
 header nav a.lang{border:1px solid rgba(232,199,102,.6)}
 /* Hero: Riyadh */
-.hero{color:#fff;padding:96px 5% 72px;background:linear-gradient(90deg,rgba(6,4,2,.9),rgba(6,4,2,.62) 55%,rgba(6,4,2,.28)),url("https://commons.wikimedia.org/wiki/Special:FilePath/Riyadh%20Skyline.jpg?width=1600") center/cover no-repeat #171208}
+.hero{color:#fff;padding:96px 5% 72px;background:linear-gradient(90deg,rgba(6,4,2,.9),rgba(6,4,2,.62) 55%,rgba(6,4,2,.28)),url("/kasem-portfolio/pcd/assets/riyadh-hero.jpg") center/cover no-repeat #171208}
 .hero>*{max-width:1280px;margin-inline:auto}
 .kicker{color:var(--goldlight);font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:13px}
 h1{font-size:clamp(38px,5.4vw,68px);line-height:1.12;margin:14px 0 18px;max-width:900px}
@@ -31,7 +31,7 @@ h1 .gold,.gold{color:var(--goldlight)}
 .stat b{display:block;color:var(--goldlight);font-size:32px;line-height:1.1}
 .stat span{color:var(--cream);font-size:14px}
 /* Inner page hero */
-.pagehero{color:#fff;padding:72px 5% 56px;background:linear-gradient(120deg,rgba(10,7,3,.94),rgba(58,42,8,.82)),url("https://commons.wikimedia.org/wiki/Special:FilePath/Riyadh%20Skyline.jpg?width=1600") center 38%/cover no-repeat #171208}
+.pagehero{color:#fff;padding:72px 5% 56px;background:linear-gradient(120deg,rgba(10,7,3,.94),rgba(58,42,8,.82)),url("/kasem-portfolio/pcd/assets/riyadh-hero.jpg") center 38%/cover no-repeat #171208}
 .pagehero>*{max-width:1280px;margin-inline:auto}
 .pagehero p{color:#fff6dc;font-size:18px;max-width:820px}
 /* Layout */
@@ -200,8 +200,8 @@ body:has(link[rel="canonical"][href*="blog-before-meeting"]) .pagehero{backgroun
 .ind-grid,.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
 .logo-img{height:44px;width:auto}.logo small{display:block;color:var(--goldlight);font-size:11px;letter-spacing:.14em;text-transform:uppercase}.gem{color:var(--goldlight)}.browser{background:#0d0a06;color:var(--cream);border-radius:12px;padding:10px 14px;font-size:13px}
 .boxwrap.cta{padding:36px}.boxwrap.cta h2,.boxwrap.cta h3{color:#fff}.card .btn{align-self:flex-start}
-[dir="rtl"] .hero{background-image:linear-gradient(270deg,rgba(6,4,2,.9),rgba(6,4,2,.62) 55%,rgba(6,4,2,.28)),url("https://commons.wikimedia.org/wiki/Special:FilePath/Riyadh%20Skyline.jpg?width=1600")}
-[dir="rtl"] .pagehero{background-image:linear-gradient(240deg,rgba(10,7,3,.94),rgba(58,42,8,.82)),url("https://commons.wikimedia.org/wiki/Special:FilePath/Riyadh%20Skyline.jpg?width=1600")}
+[dir="rtl"] .hero{background-image:linear-gradient(270deg,rgba(6,4,2,.9),rgba(6,4,2,.62) 55%,rgba(6,4,2,.28)),url("/kasem-portfolio/pcd/assets/riyadh-hero.jpg")}
+[dir="rtl"] .pagehero{background-image:linear-gradient(240deg,rgba(10,7,3,.94),rgba(58,42,8,.82)),url("/kasem-portfolio/pcd/assets/riyadh-hero.jpg")}
 .card.founder{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center}.card.founder .card-photo{flex:0 0 100%}.card.founder .avatar{margin:24px 0 24px 24px}[dir="rtl"] .card.founder .avatar{margin:24px 24px 24px 0}.founder-card .btn{margin-bottom:24px}
 h1,h2,h3{font-family:Georgia,"Times New Roman",serif}.hero,.pcd-hero{background-position:center 38%}
 .pcd-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;max-width:1280px;margin:44px auto 0}.pcd-stat{background:rgba(16,12,6,.72);border:1px solid rgba(232,199,102,.45);border-radius:var(--radius);padding:20px;color:var(--cream)}.pcd-stat b{display:block;color:var(--goldlight);font-size:32px;line-height:1.1}.pcd-stat span{font-size:14px}.pcd-lead{color:var(--muted);font-size:18px;max-width:860px}
@@ -254,3 +254,9 @@ header nav a.lang{border:1px solid rgba(255,233,168,.65)}
 .logo-img{display:block;width:262px;max-width:72vw;height:auto}@media(max-width:820px){.logo-img{width:210px}}
 /* Creamy light-gold diamond lattice — clearly visible, seamless, all pages */
 body{background-color:#f7efdc;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M24 1 47 24 24 47 1 24Z' fill='rgba(217,180,92,0.10)' stroke='rgba(160,116,18,0.42)' stroke-width='1.4'/%3E%3Cpath d='M24 15 33 24 24 33 15 24Z' fill='rgba(201,162,39,0.20)'/%3E%3Ccircle cx='24' cy='24' r='1.6' fill='rgba(160,116,18,0.45)'/%3E%3C/svg%3E"),repeating-linear-gradient(45deg,rgba(184,134,11,.13) 0 1px,transparent 1px 48px),repeating-linear-gradient(-45deg,rgba(184,134,11,.13) 0 1px,transparent 1px 48px);background-size:48px 48px,48px 48px,48px 48px}
+
+/* Premium polish: typography, contrast, clickable boxes, portrait, mobile */
+body{line-height:1.7;overflow-x:hidden}section h2{letter-spacing:-.01em}.lead,.pcd-lead{color:#4a3a1c}.card p{opacity:.96}.tag{color:#6b4e08}.num{color:#8a6414!important}a.card,.boxwrap{cursor:pointer}.boxwrap{position:relative}.boxwrap .title-link::after{content:"";position:absolute;inset:0}.boxwrap .box-overlay a{position:relative;z-index:1}details summary{padding:4px 0}
+.founder-card,.card.founder{max-width:980px;margin-inline:auto}.founder-card img[alt="Kasem Saied"],.card.founder img:not(.card-photo),.founder .avatar{width:min(250px,68vw)!important;height:290px!important;max-height:290px;object-fit:cover;object-position:top center;border-radius:18px;border:3px solid var(--goldlight);margin:24px;flex:0 0 auto}
+[dir="rtl"]{line-height:1.9}[dir="rtl"] h1,[dir="rtl"] h2,[dir="rtl"] h3{font-family:Tahoma,Arial,sans-serif;letter-spacing:0}
+@media(max-width:640px){header{padding:10px 4%;gap:8px}.logo-img{width:190px}header nav{gap:4px}header nav a{padding:6px 9px;font-size:13px}.hero{padding:54px 6% 42px}.pagehero{padding:46px 6% 36px}h1{font-size:clamp(32px,9vw,44px)}.sub,.hero p{font-size:17px}.btn,.btn2{display:block;text-align:center;margin:10px auto 0;max-width:420px}.stats,.pcd-stats{grid-template-columns:1fr 1fr;gap:10px}.stat,.pcd-stat{padding:14px}.stat b,.pcd-stat b{font-size:24px}section{padding:44px 6%}section h2{font-size:30px}.grid,.ind-grid,.cards{grid-template-columns:minmax(0,1fr);gap:18px}.card-photo{height:150px}.logos a,.logos span{width:132px;flex-basis:132px;height:56px;padding:8px 14px}.founder-card img[alt="Kasem Saied"],.card.founder img:not(.card-photo),.founder .avatar{width:min(210px,72vw)!important;height:240px!important;margin:20px auto}.article{padding:22px}table{font-size:14px}th,td{padding:12px}.wa{right:14px;bottom:14px;padding:12px 18px}footer{padding:36px 6%}}
