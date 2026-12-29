@@ -394,3 +394,21 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 ].join('\n');document.head.appendChild(st);}
 [60,600,1600].forEach(function(ms){setTimeout(run,ms);});
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(run,60);});})();
+
+/* PCD polish 7: Services/Industries/Executed/Signature/Why/Process/Packages/Blog/Free Assessment boxes brown-black gold, right page EN+AR */
+(function(){function run(){
+if(!document.getElementById('pcd-polish7')){var st=document.createElement('style');st.id='pcd-polish7';st.textContent=[
+'a.card,.card,.boxwrap,.pcd-card,.tile{background:linear-gradient(150deg,#241407,#120a04 60%,#1d1005)!important;border:1px solid #c9a227!important;color:#f7e7b8!important;box-shadow:0 10px 24px rgba(20,12,2,.45)!important}',
+'a.card *,.card *,.boxwrap *,.pcd-card *,.tile *{color:#f7e7b8!important}',
+'a.card h3,.card h3,.boxwrap h3,.pcd-card h3,.tile h3{color:#f3d27a!important}',
+'a.card:hover,.card:hover,.boxwrap:hover,.tile:hover{box-shadow:0 16px 30px rgba(20,12,2,.55),0 0 0 2px #e9c766!important}'
+].join('\n');document.head.appendChild(st);}
+var waEl=document.querySelector('a[href*="wa.me"]');var wa=waEl?waEl.href:'contact.html';
+var map=[[/^Services$|خدماتنا|الخدمات/,'services.html'],[/^Industries$|القطاعات/,'industries.html'],[/Executed Projects|المشاريع المنفذة/,'index.html#executed-projects'],[/Signature|التوقيع|العروض الخاصة/,'__WA__'],[/Why PCD|لماذا/,'why-pcd.html'],[/Process|العملية|كيف نعمل/,'process.html'],[/^Packages$|الباقات/,'packages.html'],[/^Blog$|المدونة/,'blog.html'],[/Free Assessment|التقييم المجاني/,'contact.html']];
+document.querySelectorAll('a.card,.boxwrap a,a.boxwrap').forEach(function(a){
+ var h=a.querySelector('h3');var t=(h?h.textContent:a.textContent).trim();
+ map.forEach(function(m){if(m[0].test(t))a.href=m[1]==='__WA__'?wa:m[1];});
+});
+}
+[60,600,1600,3000].forEach(function(ms){setTimeout(run,ms);});
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){[60,600,1600].forEach(function(ms){setTimeout(run,ms);});});})();
