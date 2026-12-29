@@ -272,3 +272,34 @@ document.querySelectorAll('.stat,.pcd-trust div').forEach(function(el){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(run,60);});else setTimeout(run,60);
 })();
+
+/* PCD polish 2: bigger sharper logo; top stat boxes brown-black, gold writing, clickable EN+AR */
+(function(){
+function run(){
+var ar=/\/ar\//.test(location.pathname);
+if(!document.getElementById('pcd-polish2')){var st=document.createElement('style');st.id='pcd-polish2';st.textContent=[
+'header .logo-img,header .logo img,header a img{width:385px!important;max-width:385px!important;height:auto!important;max-height:96px!important;object-fit:contain;image-rendering:auto;filter:contrast(1.09) saturate(1.14) brightness(1.03) drop-shadow(0 4px 10px rgba(0,0,0,.45))!important}',
+'@media(max-width:900px){header .logo-img,header .logo img,header a img{width:300px!important;max-width:72vw!important}}',
+'.pcd-trust div,.stat{background:linear-gradient(150deg,#241407,#120a04 60%,#1d1005)!important;border:1px solid #c9a227!important;border-radius:16px!important;color:#e9c766!important;box-shadow:0 10px 24px rgba(20,12,2,.45)!important;cursor:pointer;transition:transform .25s ease,box-shadow .25s ease}',
+'.pcd-trust div b,.pcd-trust div strong,.stat b,.stat strong,.stat .num{color:#f3d27a!important}',
+'.pcd-trust div span,.pcd-trust div small,.stat span,.stat small{color:#d9b95c!important}',
+'.pcd-trust div:hover,.stat:hover{transform:translateY(-3px);box-shadow:0 16px 30px rgba(20,12,2,.55),0 0 0 2px #e9c766!important}'
+].join('\n');document.head.appendChild(st);}
+var waEl=document.querySelector('a[href*="wa.me"]');var wa=waEl?waEl.href:'contact.html';
+function dest(t){
+ if(/Live bilingual|مواقع حية/.test(t)||/^\s*3\b/.test(t))return 'index.html#executed-projects';
+ if(/EN \+ AR|Arabic and English|العربية والإنجليزية/.test(t))return ar?'../index.html':'ar/index.html';
+ if(/Riyadh|الرياض/.test(t))return 'contact.html';
+ if(/WhatsApp|واتساب/.test(t))return wa;
+ if(/After|ما بعد الإطلاق|الدعم|خدمة ما بعد/.test(t))return 'process.html';
+ return null;}
+document.querySelectorAll('.pcd-trust div,.stat').forEach(function(el){
+ if(el.closest('a')||el.dataset.pcdStat2)return;var d=dest(el.textContent);if(!d)return;
+ el.dataset.pcdStat2='1';el.setAttribute('role','link');el.tabIndex=0;el.title=el.textContent.trim();
+ el.addEventListener('click',function(){location.href=d;});
+ el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();location.href=d;}});
+});
+}
+[60,500,1400,3000].forEach(function(ms){setTimeout(run,ms);});
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){[60,500,1400].forEach(function(ms){setTimeout(run,ms);});});
+})();
