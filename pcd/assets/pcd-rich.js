@@ -2,7 +2,7 @@
 (function(){
 function run(){
 if(document.querySelector('.pcd-rich'))return;
-if(location.pathname.indexOf('portfolio')>-1||location.pathname.indexOf('case-studies')>-1)return;
+if(location.pathname.indexOf('/portfolio.html')>-1||location.pathname.indexOf('case-studies')>-1)return;
 var ar=location.pathname.indexOf('/ar/')>-1||document.documentElement.lang==='ar';
 var base=ar?'../assets/':'assets/';
 var waEl=document.querySelector('a[href*="wa.me"]');var wa=waEl?waEl.href:'contact.html';
