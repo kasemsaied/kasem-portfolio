@@ -653,3 +653,5 @@ r.querySelectorAll('a').forEach(function(a){var h=a.querySelector('h3');if(!h)re
 function run(){var r=region();if(!r)return;if(inner.indexOf(file)>-1)r.remove();else glance(r);}
 var n=0;var iv=setInterval(function(){run();if(++n>40)clearInterval(iv);},500);run();if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);})();
 /* PCD card photos loader: Services/Industries/Packages/Blog EN+AR only; home excluded inside pcd-card-photos.js. */(function(){try{if(document.querySelector('script[src*="pcd-card-photos"]'))return;var cs=document.currentScript;var src=cs&&cs.src?cs.src.replace(/pcd-hide-training\.js.*$/,'pcd-card-photos.js?v=1'):(/\/ar\//.test(location.pathname)?'../assets/pcd-card-photos.js?v=1':'assets/pcd-card-photos.js?v=1');var s=document.createElement('script');s.src=src;(document.head||document.documentElement).appendChild(s);}catch(e){}})();
+
+(function(){var c=document.currentScript;var b=c&&c.src?c.src.replace(/[^/]+$/,''):'assets/';var s=document.createElement('script');s.src=b+'pcd-photos.js?v=1';s.defer=true;document.body.appendChild(s);})();
