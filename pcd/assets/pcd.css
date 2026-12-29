@@ -330,3 +330,8 @@ table th{background-image:none!important}
 [dir="rtl"] #after-service{direction:rtl}
 /* Who stands: full page width edge to edge EN AR */
 .founder-card{width:100vw;max-width:100vw;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);border-radius:0;padding-inline:max(24px,calc((100vw - 1180px)/2))}
+
+/* Home: no founder teaser; Executed + Packages preview full width */
+.founder-teaser{display:none!important}
+.homecards .card:has(a[href*="portfolio"]),.homecards .card:has(a[href*="packages"]){grid-column:1/-1}
+.homecards .card:has(a[href*="portfolio"]) .card-photo,.homecards .card:has(a[href*="packages"]) .card-photo{height:240px}
