@@ -511,3 +511,21 @@ document.querySelectorAll('.pl-chips span,.pl-chips a').forEach(function(el){[['
 }
 [0,400,1200,3000].forEach(function(ms){setTimeout(run,ms);});
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();})();
+
+/* Kasem: Process numbers dark on gold; Packages brown-black boxes, golden writing. */
+(function(){function run(){
+if(!document.getElementById('pcd-kasem-process-pack')){var st=document.createElement('style');st.id='pcd-kasem-process-pack';st.textContent=[
+'body .pl-step b,body .pcd-time b,body .step-num,body .num-circle{background:linear-gradient(145deg,#f3d27a,#d9ae45)!important;color:#170d02!important;font-size:32px!important;font-weight:900!important;width:76px!important;height:76px!important;min-width:76px!important;border:3px solid #8a6414!important;opacity:1!important;filter:none!important;text-shadow:none!important;box-shadow:none!important}',
+'body .pl-step{background:linear-gradient(150deg,#241407,#120a04)!important;color:#fff3cf!important;opacity:1!important}',
+'body .pl-step h3{color:#f3d27a!important;opacity:1!important;font-size:23px!important}',
+'body .pl-step p{color:#fff3cf!important;opacity:1!important;filter:none!important;text-shadow:none!important;font-size:17px!important}',
+'body .pl-pack,body .pcd-pack,body .package-card,body .price-card{background:linear-gradient(155deg,#2b1807,#120a04 65%,#1d1005)!important;color:#fff3cf!important;border:2px solid #c49a35!important;opacity:1!important;filter:none!important;backdrop-filter:none!important}',
+'body .pl-pack *,body .pcd-pack *,body .package-card *,body .price-card *{color:#fff3cf!important;opacity:1!important;filter:none!important;text-shadow:none!important}',
+'body .pl-pack h3,body .pcd-pack h3,body .package-card h3,body .price-card h3,body .pl-pack .price,body .package-card .price{color:#f3d27a!important;font-size:26px!important;font-weight:900!important}',
+'body .pl-pack a,body .package-card a{background:linear-gradient(145deg,#f3d27a,#c49a35)!important;color:#170d02!important;font-weight:900!important}',
+'body .pl-faq details{background:linear-gradient(150deg,#241407,#120a04)!important;color:#fff3cf!important}body .pl-faq summary{color:#f3d27a!important}body .pl-faq p{color:#fff3cf!important}'
+].join(' ');document.head.appendChild(st);}
+document.querySelectorAll('.pl-step b,.pcd-time b,.step-num,.num-circle').forEach(function(el){[['color','#170d02'],['font-size','32px'],['font-weight','900'],['opacity','1'],['text-shadow','none']].forEach(function(p){el.style.setProperty(p[0],p[1],'important');});});
+}
+[0,400,1200,3000].forEach(function(ms){setTimeout(run,ms);});
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();})();
