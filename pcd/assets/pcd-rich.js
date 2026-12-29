@@ -145,3 +145,19 @@ box+'{background:linear-gradient(155deg,#2b1807,#120a04 65%,#1d1005)!important;c
 'body .pl-pack .top{flex:0 0 66%!important;height:440px!important;min-height:440px!important;background-size:cover!important;background-position:center!important}'
 ].join(' ');document.head.appendChild(st);}
 [0,500,1500,3500].forEach(function(ms){setTimeout(run,ms);});if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();})();
+
+/* Kasem: stat boxes +30%; Shutter Gate 12+8 and Exquisite writing/numbers large clear, brown-black golden, exact pictures. */
+(function(){function run(){if(document.getElementById('pcd-kasem-stats-proj'))return;var st=document.createElement('style');st.id='pcd-kasem-stats-proj';st.textContent=[
+'body .pl-count>div,body .pcd-trust>div,body .stat{padding:34px 22px!important;min-height:150px!important;background:linear-gradient(155deg,#2b1807,#120a04)!important;color:#fff3cf!important;border:2px solid #c49a35!important}',
+'body .pl-count b,body .stat b{font-size:56px!important;line-height:1.1!important;color:#f3d27a!important;font-weight:900!important;opacity:1!important}',
+'body .pl-count span,body .stat span{font-size:22px!important;line-height:1.5!important;color:#fff3cf!important;font-weight:800!important;opacity:1!important}',
+'body .pcd-trust b{font-size:30px!important;color:#f3d27a!important;font-weight:900!important}body .pcd-trust span{font-size:20px!important;color:#fff3cf!important;font-weight:800!important;opacity:1!important}',
+'body .pl-proj,body .proj{background:linear-gradient(155deg,#2b1807,#120a04)!important;color:#fff3cf!important;border:2px solid #c49a35!important;opacity:1!important}',
+'body .pl-proj img,body .proj img{opacity:1!important;filter:none!important;object-fit:cover!important;object-position:top center!important}',
+'body .pl-proj .cap,body .proj .cap{background:linear-gradient(155deg,#2b1807,#120a04)!important;padding:26px!important}',
+'body .pl-proj h3,body .proj h3{font-size:34px!important;line-height:1.3!important;color:#f3d27a!important;font-weight:900!important;opacity:1!important;text-shadow:none!important}',
+'body .pl-proj p,body .proj p{font-size:21px!important;line-height:1.65!important;color:#fff3cf!important;font-weight:700!important;opacity:1!important;text-shadow:none!important}',
+'body .pl-proj b,body .pl-proj strong,body .proj b,body .proj strong{font-size:42px!important;color:#f3d27a!important;font-weight:900!important;opacity:1!important}',
+'body .pl-proj a,body .proj a{color:#f3d27a!important;font-size:20px!important;font-weight:900!important;opacity:1!important}'
+].join(' ');document.head.appendChild(st);}
+[0,500,1500,3500].forEach(function(ms){setTimeout(run,ms);});if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();})();
