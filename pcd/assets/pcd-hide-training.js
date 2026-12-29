@@ -529,3 +529,21 @@ document.querySelectorAll('.pl-step b,.pcd-time b,.step-num,.num-circle').forEac
 }
 [0,400,1200,3000].forEach(function(ms){setTimeout(run,ms);});
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();})();
+
+/* Kasem: Packages photo = 2/3 box height, brown-black/golden-cream; FAQ brown-black (not white). */
+(function(){function run(){
+if(!document.getElementById('pcd-kasem-pack-faq')){var st=document.createElement('style');st.id='pcd-kasem-pack-faq';st.textContent=[
+'body .pl-pack,body .pcd-pack,body .package-card,body .price-card{display:flex!important;flex-direction:column!important;min-height:660px!important;background:linear-gradient(155deg,#2b1807,#120a04 65%,#1d1005)!important;color:#fff3cf!important;border:2px solid #c49a35!important;overflow:hidden!important;opacity:1!important}',
+'body .pl-pack .ph,body .pcd-pack .ph,body .package-card .ph,body .price-card .ph,body .pl-pack .top{flex:0 0 66%!important;height:440px!important;min-height:440px!important;overflow:hidden!important}',
+'body .pl-pack img,body .pcd-pack img,body .package-card img,body .price-card img{width:100%!important;height:440px!important;min-height:440px!important;object-fit:cover!important;object-position:center!important;display:block!important;opacity:1!important;filter:none!important}',
+'body .pl-pack .bd,body .package-card .bd{flex:1 1 auto!important;background:transparent!important;padding:22px!important}',
+'body .pl-pack *,body .pcd-pack *,body .package-card *,body .price-card *{color:#fff3cf!important;opacity:1!important;filter:none!important;text-shadow:none!important}',
+'body .pl-pack h3,body .pcd-pack h3,body .package-card h3,body .price-card h3{color:#f3d27a!important;font-size:27px!important;font-weight:900!important}',
+'body .pl-pack p,body .package-card p{color:#fff3cf!important;font-size:18px!important;line-height:1.6!important}',
+'body .pl-pack a,body .package-card a{background:linear-gradient(145deg,#f3d27a,#c49a35)!important;color:#170d02!important;font-weight:900!important}',
+'body .pl-faq details,body .faq details,body main details{background:linear-gradient(150deg,#2b1807,#120a04)!important;color:#fff3cf!important;border:2px solid #c49a35!important;opacity:1!important;filter:none!important;backdrop-filter:none!important}',
+'body .pl-faq summary,body .faq summary,body main details summary{color:#f3d27a!important;background:transparent!important;opacity:1!important;font-size:20px!important;font-weight:800!important;text-shadow:none!important}',
+'body .pl-faq p,body .faq p,body main details p{color:#fff3cf!important;opacity:1!important;font-size:18px!important;line-height:1.7!important;text-shadow:none!important}'
+].join(' ');document.head.appendChild(st);}}
+[0,400,1200,3000].forEach(function(ms){setTimeout(run,ms);});
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();})();
