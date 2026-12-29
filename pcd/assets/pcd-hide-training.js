@@ -576,3 +576,14 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 '@media(max-width:640px){html body .pcd-sec,html body .security-grid{grid-template-columns:1fr!important}}'
 ].join(' ');document.head.appendChild(st);}
 [0,500,1500,3500].forEach(function(ms){setTimeout(run,ms);});if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();})();
+
+/* Kasem: Sectors bigger, clear logos/icons, writing +20% black on cream (readable). */
+(function(){function run(){if(!document.getElementById('pcd-kasem-sectors')){var st=document.createElement('style');st.id='pcd-kasem-sectors';st.textContent=[
+'html body .pcd-sectors .pl-card{min-height:560px!important;background:#fff7e0!important;border:2px solid #c49a35!important}',
+'html body .pcd-sectors .pl-card img{height:320px!important;width:100%!important;object-fit:cover!important;opacity:1!important;filter:none!important}',
+'html body .pcd-sectors .pl-card .cap{background:#fff7e0!important;padding:28px!important}',
+'html body .pcd-sectors .pl-card .cap h3{font-size:32px!important;line-height:1.35!important;color:#111111!important;font-weight:900!important}',
+'html body .pcd-sectors .pl-card .cap p{font-size:24px!important;line-height:1.65!important;color:#111111!important;font-weight:700!important;opacity:1!important}'
+].join(' ');document.head.appendChild(st);}
+document.querySelectorAll('h2').forEach(function(h){if(/sector|القطاعات/i.test(h.textContent)){var sec=h.closest('section')||h.parentElement;var grid=sec&&sec.querySelector('.pl-grid');if(grid)grid.classList.add('pcd-sectors');}});}
+[0,500,1500,3500].forEach(function(ms){setTimeout(run,ms);});if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();})();
