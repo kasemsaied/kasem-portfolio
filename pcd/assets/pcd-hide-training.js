@@ -564,3 +564,15 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 '@media(max-width:640px){html body .pcd-life .pl-grid{grid-template-columns:1fr!important}}'
 ].join(' ');document.head.appendChild(st);}
 [0,500,1500,3500].forEach(function(ms){setTimeout(run,ms);});if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();})();
+
+/* Kasem: Security S1-S6 (only 6) 3 up 3 down equal, larger clear writing. */
+(function(){function run(){if(document.getElementById('pcd-kasem-security'))return;var st=document.createElement('style');st.id='pcd-kasem-security';st.textContent=[
+'html body .pcd-sec,html body .security-grid,html body .sec-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:26px!important;align-items:stretch!important}',
+'html body .pcd-sec>a,html body .pcd-sec>div,html body .security-grid>*{min-height:300px!important;height:100%!important;padding:30px!important;background:linear-gradient(155deg,#2b1807,#120a04)!important;color:#fff3cf!important;border:1px solid #c49a35!important}',
+'html body .pcd-sec h3,html body .security-grid h3{font-size:27px!important;line-height:1.35!important;color:#f3d27a!important;font-weight:900!important}',
+'html body .pcd-sec p,html body .security-grid p{font-size:20px!important;line-height:1.65!important;color:#fff8e6!important;font-weight:700!important;opacity:1!important}',
+'html body .pcd-sec b,html body .pcd-sec strong{font-size:24px!important;color:#f3d27a!important;font-weight:900!important}',
+'@media(max-width:1000px){html body .pcd-sec,html body .security-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}',
+'@media(max-width:640px){html body .pcd-sec,html body .security-grid{grid-template-columns:1fr!important}}'
+].join(' ');document.head.appendChild(st);}
+[0,500,1500,3500].forEach(function(ms){setTimeout(run,ms);});if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();})();
