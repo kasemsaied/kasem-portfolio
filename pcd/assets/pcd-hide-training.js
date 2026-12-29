@@ -372,3 +372,15 @@ document.querySelectorAll('p,span,div,h2,h3').forEach(function(el){
 [60,500,1400,3000].forEach(function(ms){setTimeout(run,ms);});
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){[60,500,1400].forEach(function(ms){setTimeout(run,ms);});});
 })();
+
+/* PCD polish 5: KS beige/gold diamond pattern identity EN+AR all pages; boxes stay brown-black gold */
+(function(){
+function run(){
+if(document.getElementById('pcd-polish5'))return;var st=document.createElement('style');st.id='pcd-polish5';st.textContent=[
+'body,section:not(.hero):not(.page-hero),.subhero{background-color:#efe3c8!important;background-image:linear-gradient(45deg,rgba(176,141,62,.14) 25%,transparent 25%,transparent 75%,rgba(176,141,62,.14) 75%),linear-gradient(-45deg,rgba(176,141,62,.14) 25%,transparent 25%,transparent 75%,rgba(176,141,62,.14) 75%),linear-gradient(45deg,rgba(255,252,240,.5) 25%,transparent 25%,transparent 75%,rgba(255,252,240,.5) 75%)!important;background-size:34px 34px,34px 34px,34px 34px!important;background-position:0 0,17px 17px,17px 0!important}',
+'.pcd-trust div,.stat,.pcd-time div,.pl-step,.pl-pack,.pcd-pack,.pl-faq,.faq-item,.faq details,.pcd-faq details{background:linear-gradient(150deg,#241407,#120a04 60%,#1d1005)!important;color:#e9c766!important;border:1px solid #c9a227!important}'
+].join('\n');document.head.appendChild(st);
+}
+[60,600,1600].forEach(function(ms){setTimeout(run,ms);});
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(run,60);});
+})();
