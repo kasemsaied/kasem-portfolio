@@ -134,3 +134,14 @@ document.querySelectorAll('[data-count]').forEach(function(el){cio.observe(el);}
 }
 if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',run);}else{run();}
 })();
+
+/* Kasem: ALL boxes brown-black golden sitewide + load global fixes on home, cache-busted. */
+(function(){try{var cs=document.currentScript;var src=cs&&cs.src?cs.src.replace(/pcd-rich\.js.*$/,'pcd-hide-training.js?v=kasem47e2'):'assets/pcd-hide-training.js?v=kasem47e2';if(!document.querySelector('script[src*="pcd-hide-training"]')){var sc=document.createElement('script');sc.src=src;sc.defer=true;document.head.appendChild(sc);}}catch(e){}
+function run(){if(document.getElementById('pcd-kasem-allboxes'))return;var st=document.createElement('style');st.id='pcd-kasem-allboxes';var box='body article,body .card,body .tile,body .box,body .panel,body .boxwrap,body .pl-card,body .pl-proj,body .pl-pack,body .pl-step,body .pl-count>div,body .pl-faq details,body details,body .pcd-card,body .pcd-pack,body .pcd-time>div,body .pcd-trust>div,body .stat,body .homecards a,body main a:has(>h3),body .pcd-life a.pl-step,body .pcd-life a.pl-pack';st.textContent=[
+box+'{background:linear-gradient(155deg,#2b1807,#120a04 65%,#1d1005)!important;color:#fff3cf!important;border:1px solid #c49a35!important;opacity:1!important;filter:none!important;backdrop-filter:none!important}',
+'body article *,body .card *,body .tile *,body .box *,body .panel *,body .pl-card *,body .pl-proj *,body .pl-pack *,body .pl-step *,body .pl-count>div *,body details *,body .pcd-card *,body .pcd-pack *,body .pcd-time>div *,body .stat *{color:#fff3cf!important;opacity:1!important;filter:none!important;text-shadow:none!important}',
+'body article h2,body article h3,body .card h3,body .tile h3,body .pl-card h3,body .pl-proj h3,body .pl-pack h3,body .pl-step h3,body .pl-count b,body details summary,body .pcd-card h3,body .pcd-pack h3,body .stat b{color:#f3d27a!important}',
+'body .pl-card .cap,body .pl-proj .cap{background:linear-gradient(155deg,#2b1807,#120a04)!important}',
+'body .pl-pack .top{flex:0 0 66%!important;height:440px!important;min-height:440px!important;background-size:cover!important;background-position:center!important}'
+].join(' ');document.head.appendChild(st);}
+[0,500,1500,3500].forEach(function(ms){setTimeout(run,ms);});if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();})();
