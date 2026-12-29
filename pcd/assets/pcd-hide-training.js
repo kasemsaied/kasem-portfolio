@@ -551,3 +551,16 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 /* Kasem: correct clear Shutter Gate employer logo (not site screenshot). */
 (function(){function run(){document.querySelectorAll('img[alt="Shutter Gate logo"]').forEach(function(img){var want='https://kasemsaied.github.io/kasem-portfolio/assets/logos/shutter-gate.svg?v=kasem70g';if(img.src!==want)img.src=want;img.style.setProperty('object-fit','contain','important');img.style.setProperty('background','#ffffff','important');img.style.setProperty('padding','10px','important');img.style.setProperty('width','100%','important');img.style.setProperty('height','92px','important');img.style.setProperty('opacity','1','important');img.style.setProperty('filter','none','important');});}
 [0,500,1500,3500,6000].forEach(function(ms){setTimeout(run,ms);});if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();})();
+
+/* Kasem: Services/Sectors boxes 3 up 3 down, equal, larger clear cream writing. */
+(function(){function run(){if(document.getElementById('pcd-kasem-services'))return;var st=document.createElement('style');st.id='pcd-kasem-services';st.textContent=[
+'html body .pcd-life .pl-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:26px!important;align-items:stretch!important}',
+'html body .pcd-life .pl-card{min-height:460px!important;height:100%!important;display:flex!important;flex-direction:column!important;background:linear-gradient(155deg,#2b1807,#120a04)!important}',
+'html body .pcd-life .pl-card img{height:260px!important;width:100%!important;object-fit:cover!important}',
+'html body .pcd-life .pl-card .cap{flex:1 1 auto!important;padding:24px!important;background:transparent!important}',
+'html body .pcd-life .pl-card .cap h3{font-size:27px!important;line-height:1.35!important;color:#f3d27a!important;font-weight:900!important}',
+'html body .pcd-life .pl-card .cap p{font-size:20px!important;line-height:1.65!important;color:#fff8e6!important;font-weight:700!important;opacity:1!important}',
+'@media(max-width:1000px){html body .pcd-life .pl-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}',
+'@media(max-width:640px){html body .pcd-life .pl-grid{grid-template-columns:1fr!important}}'
+].join(' ');document.head.appendChild(st);}
+[0,500,1500,3500].forEach(function(ms){setTimeout(run,ms);});if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();})();
