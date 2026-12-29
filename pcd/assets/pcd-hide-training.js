@@ -412,3 +412,28 @@ document.querySelectorAll('a.card,.boxwrap a,a.boxwrap').forEach(function(a){
 }
 [60,600,1600,3000].forEach(function(ms){setTimeout(run,ms);});
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){[60,600,1600].forEach(function(ms){setTimeout(run,ms);});});})();
+
+/* PCD polish 8: A1-A3, stat 3/6/EN+AR/5, executed project boxes brown-black gold clickable EN+AR */
+(function(){function run(){
+if(!document.getElementById('pcd-polish8')){var st=document.createElement('style');st.id='pcd-polish8';st.textContent=[
+'.pcd-darkbox{background:linear-gradient(150deg,#241407,#120a04 60%,#1d1005)!important;border:1px solid #c9a227!important;border-radius:16px!important;color:#f7e7b8!important;box-shadow:0 10px 24px rgba(20,12,2,.45)!important;cursor:pointer}',
+'.pcd-darkbox *{color:#f7e7b8!important}',
+'.pcd-darkbox h3,.pcd-darkbox b,.pcd-darkbox strong{color:#f3d27a!important}',
+'.pcd-darkbox:hover{box-shadow:0 16px 30px rgba(20,12,2,.55),0 0 0 2px #e9c766!important}'
+].join('\n');document.head.appendChild(st);}
+var ar=/\/ar\//.test(location.pathname);
+var waEl=document.querySelector('a[href*="wa.me"]');var wa=waEl?waEl.href:'contact.html';
+function mark(el,dest){if(!el)return;el.classList.add('pcd-darkbox');if(dest&&!el.dataset.pcdDark){el.dataset.pcdDark='1';el.addEventListener('click',function(e){if(e.target.closest('a')&&el.tagName!=='A')return;if(el.tagName!=='A')location.href=dest;});}}
+document.querySelectorAll('a,article,.pcd-card,.stat,.pcd-trust div').forEach(function(el){
+ var t=el.textContent.trim();
+ if(/^(A1|A2|A3)\b/.test(t)||/Clear response times|Backup, security|Monthly report|أوقات استجابة|النسخ الاحتياطي|التقرير الشهري/.test(t))mark(el,el.tagName==='A'?null:'process.html');
+ if(/^(3 Live|6 Signature|EN\+AR|5 Price|3 مشاريع|6 عروض|5 باقات|5 مستويات)/.test(t))mark(el,null);
+});
+var proj=[[/Kasem Saied|قاسم سعيد/,'https://kasemsaied.github.io/kasem-portfolio/'],[/Shutter Gate|بوابة الشتر/,'https://kasemsaied.github.io/shutter-gate/'],[/Exquisite|إكسكويزيت|اكسكويزيت/,'https://kasemsaied.github.io/exquisite-system/'],[/Signature demo|Signature Demos|عروض التوقيع|العروض الخاصة/,'__WA__']];
+document.querySelectorAll('article,.pcd-card').forEach(function(card){
+ var h=card.querySelector('h3');if(!h)return;var t=h.textContent;
+ proj.forEach(function(p){if(p[0].test(t)){var d=p[1]==='__WA__'?wa:p[1];mark(card,d);card.querySelectorAll('a').forEach(function(a){if(/Visit|Request|Open|زيارة|طلب|فتح/.test(a.textContent))a.href=d;});}});
+});
+}
+[60,600,1600,3000].forEach(function(ms){setTimeout(run,ms);});
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){[60,600,1600].forEach(function(ms){setTimeout(run,ms);});});})();
