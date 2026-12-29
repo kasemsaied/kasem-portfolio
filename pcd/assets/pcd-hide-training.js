@@ -149,3 +149,5 @@
 })();
 
 (function(){var nav=document.querySelector('header nav');if(!nav||nav.querySelector('a[href="design.html"]'))return;var ar=document.documentElement.dir==='rtl';var a=document.createElement('a');a.href='design.html';a.textContent=ar?'التصميم':'Design';if(/design\.html$/.test(location.pathname))a.className='active';var s=nav.querySelector('a[href="services.html"]');if(s&&s.nextSibling)nav.insertBefore(a,s.nextSibling);else nav.appendChild(a);})();
+
+(function(){document.querySelectorAll('img[alt^="Exquisite"]').forEach(function(i){i.src='/kasem-portfolio/pcd/assets/exquisite-shutter.jpg';});})();
