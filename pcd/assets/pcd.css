@@ -307,3 +307,5 @@ table th{background-image:none!important}
 .boxwrap .mockwrap,.boxwrap .mock{margin:0!important;padding:0!important}
 .boxwrap .mock img.view{width:100%!important;height:240px!important;object-fit:cover!important;object-position:top center!important;display:block;margin:0!important;border-radius:0!important}
 .boxwrap .mock img.view+img{display:none!important}
+.amanah-quran{width:min(260px,82vw);height:370px}
+#after-service .grid{clear:both}
