@@ -171,3 +171,12 @@ box+'{background:linear-gradient(155deg,#2b1807,#120a04 65%,#1d1005)!important;c
 ].join(' ');document.head.appendChild(st);}
 document.querySelectorAll('article,.cta,.assessment,.free-assessment').forEach(function(el){if(el.dataset.pcdClick)return;var a=el.querySelector('a[href]');if(!a)return;el.dataset.pcdClick='1';el.style.cursor='pointer';el.addEventListener('click',function(e){if(e.target.closest('a,button,summary'))return;location.href=a.href;});});}
 [0,500,1500,3500].forEach(function(ms){setTimeout(run,ms);});if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();})();
+
+/* Kasem FINAL: cream/white body, golden headings/links in ALL brown-black boxes. */
+(function(){function run(){if(document.getElementById('pcd-kasem-bodycream'))return;var st=document.createElement('style');st.id='pcd-kasem-bodycream';st.textContent=[
+'html body .pcd-life .pl-card .cap p,html body .pcd-life .pl-proj .cap p,html body .pcd-life .pl-pack .bd p,html body .pcd-life .pl-step p,html body .pcd-life .pl-faq details p,html body .pcd-life .pl-auth p,html body main article p,html body main article li,html body main article span,html body .card p,html body .tile p,html body .box p,html body .panel p,html body .cta p,html body details p{color:#fff8e6!important;opacity:1!important;filter:none!important;text-shadow:none!important}',
+'html body .pcd-life .pl-card .cap h3,html body .pcd-life .pl-proj .cap h3,html body .pcd-life .pl-pack .bd h3,html body .pcd-life .pl-step h3,html body .pcd-life .pl-faq summary,html body main article h2,html body main article h3,html body .card h3,html body .tile h3,html body .cta h2{color:#f3d27a!important;opacity:1!important;text-shadow:none!important}',
+'html body .pcd-life .pl-card a,html body .pcd-life .pl-proj a,html body .pcd-life .pl-pack a,html body main article a,html body .card a,html body .tile a,html body .cta a{color:#f3d27a!important;opacity:1!important}',
+'html body .pcd-life .pl-count span,html body .pcd-life .pl-chips span{color:#fff3cf!important;opacity:1!important}'
+].join(' ');document.head.appendChild(st);}
+[0,500,1500,3500].forEach(function(ms){setTimeout(run,ms);});if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();})();
