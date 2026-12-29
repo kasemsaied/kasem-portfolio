@@ -437,3 +437,13 @@ document.querySelectorAll('article,.pcd-card').forEach(function(card){
 }
 [60,600,1600,3000].forEach(function(ms){setTimeout(run,ms);});
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){[60,600,1600].forEach(function(ms){setTimeout(run,ms);});});})();
+
+/* PCD polish 9: all remaining white boxes same brown-black gold identity EN+AR */
+(function(){function run(){if(document.getElementById('pcd-polish9'))return;var st=document.createElement('style');st.id='pcd-polish9';st.textContent=[
+'main article,main a:has(>h2),main a:has(>h3),.box,.panel,.pcd-quote,.cta-box,.assessment-box{background:linear-gradient(150deg,#241407,#120a04 60%,#1d1005)!important;border:1px solid #c9a227!important;border-radius:16px!important;color:#f7e7b8!important;box-shadow:0 10px 24px rgba(20,12,2,.45)!important}',
+'main article *,main a:has(>h2) *,main a:has(>h3) *,.box *,.panel *,.pcd-quote *{color:#f7e7b8!important}',
+'main article h2,main article h3,main a h2,main a h3,.pcd-quote h2{color:#f3d27a!important}',
+'main article:hover,main a:has(>h3):hover{box-shadow:0 16px 30px rgba(20,12,2,.55),0 0 0 2px #e9c766!important}'
+].join('\n');document.head.appendChild(st);}
+[60,600,1600].forEach(function(ms){setTimeout(run,ms);});
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(run,60);});})();
