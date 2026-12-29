@@ -303,3 +303,7 @@ table th{background-image:none!important}
 .amanah-quran{float:right;width:min(300px,82vw);height:460px;object-fit:cover;object-position:center;border:2px solid #d9b45c;border-radius:16px;margin:6px 0 22px 30px;box-shadow:0 16px 36px rgba(58,42,8,.22)}
 [dir="rtl"] .amanah-quran{float:left;margin:6px 30px 22px 0}
 @media(max-width:640px){.founder-card:not(.founder-teaser){grid-template-columns:1fr;justify-items:center;text-align:center}.founder-card>img:not(.card-photo){grid-column:1;grid-row:auto;width:min(210px,72vw);height:240px}.founder-card:not(.founder-teaser)>*:not(img){grid-column:1}.amanah-quran{float:none;display:block;margin:18px auto;height:440px}}
+.boxwrap .shot-cap{display:none!important}
+.boxwrap .mockwrap,.boxwrap .mock{margin:0!important;padding:0!important}
+.boxwrap .mock img.view{width:100%!important;height:240px!important;object-fit:cover!important;object-position:top center!important;display:block;margin:0!important;border-radius:0!important}
+.boxwrap .mock img.view+img{display:none!important}
