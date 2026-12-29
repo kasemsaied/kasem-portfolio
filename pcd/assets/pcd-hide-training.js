@@ -4,7 +4,7 @@
    Executed Projects (3 live) and Signature Demos (6, WhatsApp request).
    Training-demo cards/links (EN+AR) removed; no 349 claim; orphan rows balanced. */
 (function () {
-  'use strict';(function(){try{if(document.querySelector('script[src*="pcd-rich"]'))return;var cs=document.currentScript;var src=cs&&cs.src?cs.src.replace(/pcd-hide-training\.js.*$/,'pcd-rich.js?v=rich2'):'assets/pcd-rich.js?v=rich2';var sc=document.createElement('script');sc.src=src;sc.defer=true;document.head.appendChild(sc);}catch(e){}})();
+  'use strict';(function(){try{if(document.querySelector('script[src*="pcd-rich"]'))return;var cs=document.currentScript;var src=cs&&cs.src?cs.src.replace(/pcd-hide-training\.js.*$/,'pcd-rich.js?v=rich3'):'assets/pcd-rich.js?v=rich3';var sc=document.createElement('script');sc.src=src;sc.defer=true;document.head.appendChild(sc);}catch(e){}})();
   if (document.documentElement.dataset.pcdBalanced) return;
   document.documentElement.dataset.pcdBalanced = '1';
   var ar = (document.documentElement.lang || '').indexOf('ar') === 0 ||
@@ -87,7 +87,8 @@
     if (PORTFOLIO_HEAD.test(a.textContent)) a.textContent = T.signature[0];
   });
   document.querySelectorAll('h2,h3').forEach(function (h) {
-    if (/live case studies|case studies|portfolio|دراسات حالة|دراسة حالة|أعمالنا|معرض الأعمال/i.test(h.textContent) &&
+
+(function(){try{var ns=document.createElement('style');ns.textContent='html,body{background:#fff7e8!important;color:#14213d!important}body::before{background:none!important}main{background:#fff7e8!important}section:not(.hero){background-color:#fff7e8!important;color:#14213d!important}.dark,.pl-dark,.pl-cream,.pl-gold{background:#fff7e8!important;color:#14213d!important}section:not(.hero) h1,section:not(.hero) h2,section:not(.hero) h3,section:not(.hero) h4,body .pl-dark h2,body .pl-cream h2,body .pl-gold h2{color:#0b1f3a!important}section:not(.hero) p,section:not(.hero) li{color:#2b3446!important}.card,.boxwrap,.stat,.pl-pack,.pl-step{background:#ffffff!important;color:#14213d!important;border:1px solid #d8c9a3!important}.card h2,.card h3,.boxwrap h3,.stat b,.pl-pack h3,.pl-step h3{color:#0b1f3a!important}.card p,.boxwrap p,.stat span,.pl-pack p,.pl-step p{color:#2b3446!important}.kicker,.eyebrow,.pl-k{color:#7a5a00!important;opacity:1!important}a{color:#0b3a6e}.btn{background:#0b1f3a!important;color:#f0d47a!important;border:1.5px solid #c9a227!important}.btn.gold,.btn-primary{background:#c9a227!important;color:#0b1f3a!important}input,textarea,select{background:#ffffff!important;color:#14213d!important;border:1px solid #cbbd97!important}footer{background:#0b1f3a!important;color:#fff7e8!important}footer p,footer li,footer span{color:#fff7e8!important}footer a{color:#f0d47a!important}body .pl-faq details{background:#ffffff!important;color:#14213d!important;border:1px solid #d8c9a3!important}body .pl-faq summary{color:#0b1f3a!important}body .pl-faq details p{color:#2b3446!important}body .pl-card .cap,body .pl-card .cap p{color:#ffffff!important}body .pl-card .cap h3{color:#f0d47a!important}header{padding:14px 4%!important;gap:20px!important}.logo-img{width:min(470px,82vw)!important;max-width:82vw!important;height:auto!important}header nav{display:flex!important;flex-wrap:wrap!important;gap:10px!important;justify-content:flex-end!important}header nav a{background:#000000!important;color:#f0d47a!important;border:1.5px solid #c9a227!important;border-radius:999px!important;padding:13px 22px!important;font-size:19px!important;font-weight:800!important;letter-spacing:.3px!important;text-shadow:none!important;box-shadow:0 6px 18px rgba(0,0,0,.35)!important}header nav a:hover,header nav a.active{background:#000000!important;color:#ffe9a8!important;border-color:#ffe9a8!important;box-shadow:0 0 0 2px rgba(255,233,168,.35),0 8px 22px rgba(0,0,0,.4)!important}@media(max-width:760px){.logo-img{width:min(360px,86vw)!important}header nav{justify-content:center!important}header nav a{font-size:17px!important;padding:11px 18px!important}}';document.head.appendChild(ns);}catch(e){}})();    if (/live case studies|case studies|portfolio|دراسات حالة|دراسة حالة|أعمالنا|معرض الأعمال/i.test(h.textContent) &&
         !h.closest('.pcd-replacement')) {
       var sec = h.closest('section');
       h.textContent = T.executed[0];
@@ -164,19 +165,19 @@ var css=document.createElement('style');css.textContent=[
 '.grid,.stats,.homecards,.cards,.row,.inner,.case,.founder{max-width:min(1680px,96vw)!important;margin-left:auto!important;margin-right:auto!important}.grid{align-items:stretch!important}.grid>*{height:100%}.card,.box,.tile{height:100%}',
 'img{max-width:100%}',
 '.pcd-rich{max-width:min(1680px,96vw);margin:0 auto;padding:clamp(28px,4vw,64px) clamp(16px,2.5vw,44px);color:#f3ead2;font-family:inherit}',
-'.pcd-rich h2{color:#e6c35a;font-size:clamp(26px,3.4vw,44px);margin:34px 0 8px;text-align:center}',
+'.pcd-rich h2{color:#7a5a00;font-size:clamp(26px,3.4vw,44px);margin:34px 0 8px;text-align:center}',
 '.pcd-rich .sub{text-align:center;opacity:.88;max-width:900px;margin:0 auto 22px;line-height:1.8}',
 '.pcd-trust{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:6px 0 10px;align-items:stretch}',
-'.pcd-trust div,.pcd-card,.pcd-pack,.pcd-faq details{background:linear-gradient(160deg,rgba(212,175,55,.14),rgba(255,255,255,.03));border:1px solid rgba(212,175,55,.45);border-radius:18px;padding:20px;height:100%;box-sizing:border-box}',
-'.pcd-trust b{display:block;color:#e6c35a;font-size:22px;text-align:center}.pcd-trust span{display:block;text-align:center;line-height:1.6}',
+'.pcd-trust div,.pcd-card,.pcd-pack,.pcd-faq details{background:linear-gradient(160deg,rgba(212,175,55,.14),#ffffff);border:1px solid rgba(212,175,55,.45);border-radius:18px;padding:20px;height:100%;box-sizing:border-box}',
+'.pcd-trust b{display:block;color:#7a5a00;font-size:22px;text-align:center}.pcd-trust span{display:block;text-align:center;line-height:1.6}',
 '.pcd-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}',
-'.pcd-card{text-align:center}.pcd-card .ic{font-size:42px;line-height:1.2}.pcd-card h3,.pcd-pack h3{color:#e6c35a;margin:8px 0}.pcd-card p,.pcd-pack p{line-height:1.75;opacity:.92}',
+'.pcd-card{text-align:center}.pcd-card .ic{font-size:42px;line-height:1.2}.pcd-card h3,.pcd-pack h3{color:#7a5a00;margin:8px 0}.pcd-card p,.pcd-pack p{line-height:1.75;opacity:.92}',
 '.pcd-card img{width:100%;height:210px;object-fit:cover;object-position:top;border-radius:12px;border:1px solid rgba(212,175,55,.4);display:block;background:#111}',
 '.pcd-time{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;align-items:stretch}',
-'.pcd-time div{text-align:center;padding:26px 14px 18px;background:rgba(255,255,255,.03);border:1px solid rgba(212,175,55,.4);border-radius:16px;height:100%;box-sizing:border-box;line-height:1.7}',
+'.pcd-time div{text-align:center;padding:26px 14px 18px;background:#ffffff;border:1px solid rgba(212,175,55,.4);border-radius:16px;height:100%;box-sizing:border-box;line-height:1.7}',
 '.pcd-time b{display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin:0 auto 10px;border-radius:50%;background:linear-gradient(145deg,#f0d47a,#b8912f);color:#171106;font-size:20px}',
 '.pcd-packs{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;align-items:stretch}.pcd-pack{text-align:center}.pcd-pack .pr{color:#fff;font-size:20px;font-weight:700}',
-'.pcd-faq{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}.pcd-faq summary{cursor:pointer;color:#e6c35a;font-weight:700;line-height:1.7}.pcd-faq p{line-height:1.8}',
+'.pcd-faq{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}.pcd-faq summary{cursor:pointer;color:#7a5a00;font-weight:700;line-height:1.7}.pcd-faq p{line-height:1.8}',
 '.pcd-quote{text-align:center;font-size:clamp(18px,2.2vw,26px);line-height:1.9;background:linear-gradient(160deg,rgba(212,175,55,.16),transparent);border:1px dashed rgba(212,175,55,.6);border-radius:20px;padding:30px}',
 '.pcd-cta{display:inline-block;background:linear-gradient(145deg,#f0d47a,#c49a35);color:#171106!important;font-weight:800;padding:13px 26px;border-radius:999px;text-decoration:none;margin:6px}',
 '@media(max-width:1100px){.pcd-trust,.pcd-time,.pcd-packs{grid-template-columns:repeat(2,1fr)}.pcd-grid{grid-template-columns:repeat(2,1fr)}}',
