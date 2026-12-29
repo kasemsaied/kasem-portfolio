@@ -265,3 +265,16 @@ body{line-height:1.7;overflow-x:hidden}section h2{letter-spacing:-.01em}.lead,.p
 .homecards .card,#security-protection .card,section>.card.boxlink,.founder-card,.card.founder,section.cta,.cta,.boxwrap.cta,.stat,.pcd-stat,th{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cpath d='M22 1 43 22 22 43 1 22Z' fill='rgba(217,180,92,0.05)' stroke='rgba(217,180,92,0.20)' stroke-width='1'/%3E%3Cpath d='M22 14 30 22 22 30 14 22Z' fill='rgba(217,180,92,0.08)'/%3E%3Ccircle cx='22' cy='22' r='1.2' fill='rgba(232,199,102,0.35)'/%3E%3C/svg%3E"),linear-gradient(160deg,#1d160a,#0d0a06)!important;background-size:44px 44px,cover!important}
 
 .homecards .card,#security-protection .card,section>.card.boxlink,.founder-card,.card.founder,section.cta,.cta,.boxwrap.cta,.stat,.pcd-stat,th{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cpath d='M22 1 43 22 22 43 1 22Z' fill='rgba(217,180,92,0.09)' stroke='rgba(217,180,92,0.38)' stroke-width='1'/%3E%3Cpath d='M22 14 30 22 22 30 14 22Z' fill='rgba(217,180,92,0.14)'/%3E%3Ccircle cx='22' cy='22' r='1.2' fill='rgba(232,199,102,0.45)'/%3E%3C/svg%3E"),linear-gradient(160deg,#1d160a,#0d0a06)!important;background-size:44px 44px,cover!important}
+
+/* Why PCD comparison table: black box, gold/cream writing, diamond pattern */
+table{width:100%;border-collapse:separate;border-spacing:0;overflow:hidden;border:1px solid rgba(217,180,92,.65);border-radius:18px;box-shadow:0 18px 40px rgba(58,42,8,.22);background-color:#0d0a06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cpath d='M22 1 43 22 22 43 1 22Z' fill='rgba(217,180,92,0.09)' stroke='rgba(217,180,92,0.38)'/%3E%3Cpath d='M22 14 30 22 22 30 14 22Z' fill='rgba(217,180,92,0.14)'/%3E%3Ccircle cx='22' cy='22' r='1.2' fill='rgba(232,199,102,0.45)'/%3E%3C/svg%3E"),linear-gradient(160deg,#1d160a,#0d0a06);background-size:44px 44px,cover;color:#fff6dc}
+table th,table td{padding:16px 18px;text-align:start;vertical-align:top;font-size:16.5px;line-height:1.7;border-bottom:1px solid rgba(217,180,92,.28);background:transparent}
+table th{color:#e8c766;font-weight:800;background:rgba(217,180,92,.14);border-bottom:2px solid rgba(217,180,92,.65)}
+table td{color:#fff6dc}
+table td:first-child,table th:first-child{color:#e8c766;font-weight:750}
+table tbody tr:nth-child(even) td{background:rgba(217,180,92,.06)}
+table tbody tr:hover td{background:rgba(217,180,92,.11)}
+table tr:last-child td{border-bottom:0}
+table strong,table b{color:#f2d98c}table a{color:#e8c766}
+[dir="rtl"] table th,[dir="rtl"] table td{line-height:1.9}
+@media(max-width:640px){table th,table td{padding:12px 10px;font-size:14.5px;line-height:1.65}[dir="rtl"] table th,[dir="rtl"] table td{line-height:1.8}}
