@@ -233,3 +233,14 @@ document.querySelectorAll('.pl-grid').forEach(function(g){if(/Contracting|الم
 'html body .cta a,html body .assessment a,html body .free-assessment a,html body .pl-cta a{background:linear-gradient(145deg,#f3d27a,#c49a35)!important;color:#170d02!important;font-weight:900!important;font-size:19px!important;opacity:1!important;text-shadow:none!important}'
 ].join(' ');document.head.appendChild(st);}
 [0,500,1500].forEach(function(ms){setTimeout(run,ms);});if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();})();
+
+/* Kasem: Services 01-06 3 up 3 under equal larger; section titles dark on beige. */
+(function(){function run(){if(document.getElementById('pcd-kasem-services-title'))return;var st=document.createElement('style');st.id='pcd-kasem-services-title';st.textContent=[
+'html body .pcd-life h2,html body .pl-band h2,html body section h2{color:#14213d!important;opacity:1!important;text-shadow:none!important}',
+'html body .pl-kick,html body .pcd-life .pl-kick{color:#8a6414!important;opacity:1!important}',
+'html body .pcd-life .pl-sub{color:#241a08!important;opacity:1!important;font-size:20px!important;font-weight:700!important}',
+'html body .pcd-life .pl-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:28px!important;align-items:stretch!important}',
+'html body .pcd-life .pl-card{min-height:560px!important;height:100%!important}html body .pcd-life .pl-card img{height:320px!important}',
+'@media(max-width:1000px){html body .pcd-life .pl-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}@media(max-width:640px){html body .pcd-life .pl-grid{grid-template-columns:1fr!important}}'
+].join(' ');document.head.appendChild(st);}
+[0,500,1500].forEach(function(ms){setTimeout(run,ms);});if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();})();
