@@ -4,7 +4,7 @@
    Executed Projects (3 live) and Signature Demos (6, WhatsApp request).
    Training-demo cards/links (EN+AR) removed; no 349 claim; orphan rows balanced. */
 (function () {
-  'use strict';(function(){try{if(document.querySelector('script[src*="pcd-rich"]'))return;var cs=document.currentScript;var src=cs&&cs.src?cs.src.replace(/pcd-hide-training\.js.*$/,'pcd-rich.js?v=rich4'):'assets/pcd-rich.js?v=rich4';var sc=document.createElement('script');sc.src=src;sc.defer=true;document.head.appendChild(sc);}catch(e){}})();
+  'use strict';(function(){try{if(document.querySelector('script[src*="pcd-rich"]'))return;var cs=document.currentScript;var src=cs&&cs.src?cs.src.replace(/pcd-hide-training\.js.*$/,'pcd-rich.js?v=kasem69f'):'assets/pcd-rich.js?v=kasem69f';var sc=document.createElement('script');sc.src=src;sc.defer=true;document.head.appendChild(sc);}catch(e){}})();
   if (document.documentElement.dataset.pcdBalanced) return;
   document.documentElement.dataset.pcdBalanced = '1';
   var ar = (document.documentElement.lang || '').indexOf('ar') === 0 ||
@@ -547,3 +547,7 @@ if(!document.getElementById('pcd-kasem-pack-faq')){var st=document.createElement
 ].join(' ');document.head.appendChild(st);}}
 [0,400,1200,3000].forEach(function(ms){setTimeout(run,ms);});
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();})();
+
+/* Kasem: correct clear Shutter Gate employer logo (not site screenshot). */
+(function(){function run(){document.querySelectorAll('img[alt="Shutter Gate logo"]').forEach(function(img){var want='https://kasemsaied.github.io/kasem-portfolio/assets/logos/shutter-gate.svg?v=kasem70g';if(img.src!==want)img.src=want;img.style.setProperty('object-fit','contain','important');img.style.setProperty('background','#ffffff','important');img.style.setProperty('padding','10px','important');img.style.setProperty('width','100%','important');img.style.setProperty('height','92px','important');img.style.setProperty('opacity','1','important');img.style.setProperty('filter','none','important');});}
+[0,500,1500,3500,6000].forEach(function(ms){setTimeout(run,ms);});if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();})();
