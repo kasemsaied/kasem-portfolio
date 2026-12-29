@@ -278,3 +278,13 @@ table tr:last-child td{border-bottom:0}
 table strong,table b{color:#f2d98c}table a{color:#e8c766}
 [dir="rtl"] table th,[dir="rtl"] table td{line-height:1.9}
 @media(max-width:640px){table th,table td{padding:12px 10px;font-size:14.5px;line-height:1.65}[dir="rtl"] table th,[dir="rtl"] table td{line-height:1.8}}
+/* Founder merged wide + gold frame all boxes */
+.founder-card{width:100%;max-width:none}
+.founder-teaser{display:grid;grid-template-columns:220px 1fr;gap:30px;align-items:center;text-align:start;padding:30px}
+.founder-teaser .founder-photo{width:220px;height:260px;max-height:260px;object-fit:cover;object-position:top center;border:2px solid #d9b45c;border-radius:16px}
+.founder-teaser-name{color:#e8c766;font-size:26px;font-weight:800;line-height:1.45;margin:0 0 10px}
+.founder-card .logos{grid-column:1/-1;margin-top:18px}
+.card,.stat,.pcd-stat,.cta,section.cta,table{border:1.5px solid rgba(201,162,39,.92)!important;box-shadow:0 10px 28px rgba(58,42,8,.15),inset 0 0 0 1px rgba(255,246,220,.35)}
+.logos a{border:1.5px solid rgba(201,162,39,.92)}
+table th{background-image:none!important}
+@media(max-width:640px){.founder-teaser{grid-template-columns:1fr;justify-items:center;text-align:center;padding:24px}.founder-teaser .founder-photo{width:min(190px,70vw);height:225px}}
