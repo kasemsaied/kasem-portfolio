@@ -303,3 +303,42 @@ document.querySelectorAll('.pcd-trust div,.stat').forEach(function(el){
 [60,500,1400,3000].forEach(function(ms){setTimeout(run,ms);});
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){[60,500,1400].forEach(function(ms){setTimeout(run,ms);});});
 })();
+
+/* PCD polish 3: exact live thumbnails; How We Work / Packages / FAQ boxes brown-black gold clickable EN+AR */
+(function(){
+var BOX='.pcd-time div,.pl-step,.step-card,.process-step,.pl-pack,.pcd-pack,.package-card,.pl-faq,.faq-item,.faq details,.pcd-faq details,details.faq';
+function run(){
+if(!document.getElementById('pcd-polish3')){var st=document.createElement('style');st.id='pcd-polish3';st.textContent=[
+BOX+'{background:linear-gradient(150deg,#241407,#120a04 60%,#1d1005)!important;border:1px solid #c9a227!important;border-radius:16px!important;color:#e9c766!important;box-shadow:0 10px 24px rgba(20,12,2,.45)!important;cursor:pointer;transition:transform .25s ease,box-shadow .25s ease}',
+'.pcd-time div *,.pl-step *,.step-card *,.process-step *,.pl-pack *,.pcd-pack *,.package-card *,.pl-faq *,.faq-item *,.faq details *,.pcd-faq details *,details.faq *{color:#e9c766!important}',
+'.pl-pack h3,.pcd-pack h3,.pl-faq summary,.faq-item h3,.faq summary{color:#f3d27a!important}',
+BOX.split(',').map(function(s){return s+':hover';}).join(',')+'{transform:translateY(-3px);box-shadow:0 16px 30px rgba(20,12,2,.55),0 0 0 2px #e9c766!important}',
+'.pl-proj img,.proj img{object-fit:cover!important;object-position:top center!important}'
+].join('\n');document.head.appendChild(st);}
+/* Exact live-page screenshot thumbnails (fresh mshots, no cached 404 / illustration) */
+var shots=[[/Shutter Gate|بوابة الشتر/i,'https://s0.wp.com/mshots/v1/https%3A%2F%2Fkasemsaied.github.io%2Fshutter-gate%2F%3Fv%3D20261229?w=900','https://kasemsaied.github.io/shutter-gate/'],[/Exquisite|إكسكويزيت|اكسكويزيت/i,'https://s0.wp.com/mshots/v1/https%3A%2F%2Fkasemsaied.github.io%2Fexquisite-system%2F%3Fv%3D20261229?w=900','https://kasemsaied.github.io/exquisite-system/']];
+document.querySelectorAll('img').forEach(function(img){
+ var card=img.closest('.pl-proj,.proj');var label=(img.alt||'')+' '+((card&&card.textContent)||'');
+ shots.forEach(function(s){if(s[0].test(label)&&img.dataset.pcdShot!==s[2]){img.dataset.pcdShot=s[2];img.src=s[1];var a=img.closest('a');if(a)a.href=s[2];}});
+});
+document.querySelectorAll('.pl-proj,.proj').forEach(function(card){
+ shots.forEach(function(s){if(s[0].test(card.textContent)){card.querySelectorAll('a').forEach(function(a){if(/shutter|exquisite|mshots/i.test(a.href))a.href=s[2];});}});
+});
+var waEl=document.querySelector('a[href*="wa.me"]');var wa=waEl?waEl.href:'contact.html';
+var onPackages=/packages\.html/.test(location.pathname);
+function bind(sel,dest,flag){document.querySelectorAll(sel).forEach(function(el){
+ if(el.dataset[flag])return;el.dataset[flag]='1';el.setAttribute('role','link');el.tabIndex=0;
+ el.addEventListener('click',function(e){if(e.target.closest('a,summary,button'))return;location.href=typeof dest==='function'?dest(el):dest;});
+ el.addEventListener('keydown',function(e){if(e.key==='Enter'){location.href=typeof dest==='function'?dest(el):dest;}});
+});}
+bind('.pcd-time div,.pl-step,.step-card,.process-step','process.html','pcdWork');
+bind('.pl-pack,.pcd-pack,.package-card',function(){return onPackages?wa:'packages.html';},'pcdPack');
+/* FAQ: toggle open/close */
+document.querySelectorAll('.pl-faq,.faq-item,.faq details,.pcd-faq details,details.faq').forEach(function(el){
+ if(el.dataset.pcdFaq)return;el.dataset.pcdFaq='1';el.style.cursor='pointer';
+ el.addEventListener('click',function(e){if(e.target.closest('a'))return;if(el.tagName==='DETAILS')return;var d=el.querySelector('details');if(d&&e.target!==d.querySelector('summary'))d.open=!d.open;else el.classList.toggle('open');});
+});
+}
+[60,500,1400,3000].forEach(function(ms){setTimeout(run,ms);});
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){[60,500,1400].forEach(function(ms){setTimeout(run,ms);});});
+})();
