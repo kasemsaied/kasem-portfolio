@@ -4,9 +4,9 @@
 (function () {
   'use strict';
   var page = (location.pathname.split('/').pop() || '').toLowerCase();
-  if (!/^(services|industries|packages|blog)(-ar)?\.html$/.test(page)) return;
+  if (!/^blog(-ar)?\.html$/.test(page)) return; /* Services/Industries/Packages use pcd-card-photos.js unique lists; do not overwrite with heading fallback. */
   var U = 'https://images.unsplash.com/photo-';
-  var Q = '?auto=format&fit=crop&w=900&q=80';
+  var Q = '?auto=format&fit=crop&w=640&q=68';
   var RULES = [
     [/corporate website|مواقع الشركات|موقع.*شرك/, '1486406146926-c627a92ad1ab'],
     [/executive|linkedin|التنفيذي|لينكد/, '1560250097-0b93528c311a'],
@@ -23,13 +23,13 @@
     [/logistic|supply|لوجست|إمداد/, '1494412574643-ff11b0a5c1c3'],
     [/education|school|تعليم|مدارس/, '1523050854058-8df90110c9f1'],
     [/hospitality|hotel|ضيافة|فنادق/, '1566073771259-6a8506099945'],
-    [/launch|starter|انطلاق|أساسي/, '1497366216548-37526070297c'],
+    [/launch|starter|انطلاق|أساسي/, '1517502884422-41eaead166d4'],
     [/authority|growth|هيبة|نمو/, '1486406146926-c627a92ad1ab'],
     [/premium|بريميوم|متميز/, '1497366811353-6870744d04b2'],
     [/meeting|اجتماع/, '1552664730-d307ca884978'],
     [/cost|price|تكلفة|سعر/, '1554224155-6726b3ff858f']
   ];
-  var FALLBACK = '1497366216548-37526070297c';
+  var FALLBACK = '1517502884422-41eaead166d4';
   function photoFor(heading) {
     var h = (heading || '').toLowerCase();
     for (var i = 0; i < RULES.length; i++) {
@@ -41,7 +41,7 @@
     if (document.getElementById('pcd-photos-style')) return;
     var s = document.createElement('style');
     s.id = 'pcd-photos-style';
-    s.textContent = '.pcd-main-photo{display:block;width:100%;height:190px;object-fit:cover;' +
+    s.textContent = '.pcd-main-photo{display:block;width:100%;height:132px;object-fit:cover;' +
       'border-radius:14px;margin:0 0 18px;background:#101820}';
     document.head.appendChild(s);
   }
