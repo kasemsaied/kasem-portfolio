@@ -490,3 +490,24 @@ set(nav,'order','2');set(nav,'margin-left','auto');set(nav,'margin-right','0');s
 }
 [0,300,1000,2500].forEach(function(ms){setTimeout(run,ms);});
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();})();
+
+/* Kasem contrast: Behind PCD pills bright cream/gold, no blur/opacity/shadow, larger; all boxes checked. */
+(function(){function run(){
+if(!document.getElementById('pcd-kasem-contrast')){var st=document.createElement('style');st.id='pcd-kasem-contrast';st.textContent=[
+'body .pl-chips span,body .pl-chips a{background:#241407!important;color:#fff3cf!important;border:2px solid #e9c766!important;font-size:19px!important;font-weight:800!important;line-height:1.5!important;padding:12px 22px!important;opacity:1!important;filter:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;text-shadow:none!important;box-shadow:none!important}',
+'body .pl-auth p{color:#241a08!important;opacity:1!important;filter:none!important;text-shadow:none!important;font-size:20px!important}',
+'body .pl-sub{color:#2a1c07!important;opacity:1!important;filter:none!important;text-shadow:none!important;font-size:19px!important;font-weight:600!important}',
+'body .pl-card .cap h3{color:#ffe9a8!important;opacity:1!important;text-shadow:none!important}',
+'body .pl-card .cap p{color:#fff8e6!important;opacity:1!important;filter:none!important;text-shadow:none!important;font-size:17px!important}',
+'body .pl-count div{background:#241407!important;color:#fff3cf!important;opacity:1!important;filter:none!important;backdrop-filter:none!important}',
+'body .pl-count b{color:#f3d27a!important}body .pl-count span{color:#fff3cf!important;opacity:1!important;font-size:17px!important;font-weight:700!important}',
+'body .pl-pack{background:#241407!important;opacity:1!important}body .pl-pack .bd,body .pl-pack .bd *{color:#fff3cf!important;opacity:1!important;filter:none!important;text-shadow:none!important}body .pl-pack h3{color:#f3d27a!important;font-size:24px!important}',
+'body .pl-faq details{background:#fffdf5!important;color:#14213d!important;opacity:1!important;filter:none!important}body .pl-faq summary{color:#14213d!important;opacity:1!important}body .pl-faq p{color:#241a08!important;opacity:1!important;font-size:18px!important}',
+'body .pl-step h3{color:#14213d!important;opacity:1!important}body .pl-step p{color:#241a08!important;opacity:1!important;filter:none!important;text-shadow:none!important;font-size:17px!important}',
+'body .tile,body .stat,body .box,body .panel,body .card,body main article{opacity:1!important;filter:none!important;backdrop-filter:none!important}',
+'body .tile *,body .stat *,body main article *{opacity:1!important;filter:none!important;text-shadow:none!important}'
+].join(' ');document.head.appendChild(st);}
+document.querySelectorAll('.pl-chips span,.pl-chips a').forEach(function(el){[['background','#241407'],['color','#fff3cf'],['font-size','19px'],['font-weight','800'],['opacity','1'],['filter','none'],['backdrop-filter','none'],['text-shadow','none'],['box-shadow','none'],['padding','12px 22px']].forEach(function(p){el.style.setProperty(p[0],p[1],'important');});});
+}
+[0,400,1200,3000].forEach(function(ms){setTimeout(run,ms);});
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();})();
