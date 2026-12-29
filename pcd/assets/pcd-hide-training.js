@@ -384,3 +384,13 @@ if(document.getElementById('pcd-polish5'))return;var st=document.createElement('
 [60,600,1600].forEach(function(ms){setTimeout(run,ms);});
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(run,60);});
 })();
+
+/* PCD polish 6: FAQ Before you ask brown-black, gold question, cream answer EN+AR */
+(function(){function run(){if(document.getElementById('pcd-polish6'))return;var st=document.createElement('style');st.id='pcd-polish6';st.textContent=[
+'details{background:linear-gradient(150deg,#241407,#120a04 60%,#1d1005)!important;border:1px solid #c9a227!important;border-radius:16px!important;color:#f7e7b8!important;box-shadow:0 10px 24px rgba(20,12,2,.45)!important}',
+'details summary{color:#f3d27a!important;font-weight:700;cursor:pointer}',
+'details p,details div,details li,details span{color:#f7e7b8!important}',
+'details:hover{box-shadow:0 16px 30px rgba(20,12,2,.55),0 0 0 2px #e9c766!important}'
+].join('\n');document.head.appendChild(st);}
+[60,600,1600].forEach(function(ms){setTimeout(run,ms);});
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(run,60);});})();
