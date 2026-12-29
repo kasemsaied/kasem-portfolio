@@ -212,3 +212,7 @@ document.querySelectorAll('.pl-grid').forEach(function(g){if(/Contracting|الم
 'html body .pl-band,html body .pl-dark,html body .pl-gold,html body .pl-cream,html body .pl-in,html body .pl-band>div,html body .pcd-life,html body .pcd-life>section,html body main{background:transparent!important;background-image:none!important;box-shadow:none!important}'
 ].join(' ');document.head.appendChild(st);}
 [0,500,1500].forEach(function(ms){setTimeout(run,ms);});if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();})();
+
+/* Kasem: Executive package = luxury executive office KSA prestige, not construction. */
+(function(){function run(){document.querySelectorAll('.pl-pack,.pcd-pack,.package-card').forEach(function(card){if(/Executive|التنفيذية/.test(card.textContent)){var top=card.querySelector('.top,.ph,img');if(top){top.style.setProperty('background-image','url(https://images.unsplash.com/photo-1497366811353-6870744d04b2?q=80&w=1400&auto=format&fit=crop)','important');top.style.setProperty('background-size','cover','important');top.style.setProperty('background-position','center','important');if(top.tagName==='IMG')top.src='https://images.unsplash.com/photo-1497366811353-6870744d04b2?q=80&w=1400&auto=format&fit=crop';}}});}
+[0,500,1500,3500].forEach(function(ms){setTimeout(run,ms);});if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();})();
