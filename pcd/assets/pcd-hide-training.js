@@ -342,3 +342,33 @@ document.querySelectorAll('.pl-faq,.faq-item,.faq details,.pcd-faq details,detai
 [60,500,1400,3000].forEach(function(ms){setTimeout(run,ms);});
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){[60,500,1400].forEach(function(ms){setTimeout(run,ms);});});
 })();
+
+/* PCD polish 4: Behind PCD smaller box/photo, larger label, gold-cream pills EN+AR */
+(function(){
+function run(){
+if(!document.getElementById('pcd-polish4')){var st=document.createElement('style');st.id='pcd-polish4';st.textContent=[
+'.pcd-behind{max-width:1160px!important;margin-left:auto!important;margin-right:auto!important;padding:26px 34px!important}',
+'.pcd-behind img{width:270px!important;max-width:270px!important;height:330px!important;object-fit:cover!important;object-position:top center!important}',
+'.pcd-behind-label{font-size:23px!important;letter-spacing:.34em!important;font-weight:800!important;color:#f3d27a!important}',
+'.pcd-behind h2{font-size:clamp(34px,4vw,52px)!important;margin:8px 0!important}',
+'.pcd-behind .pill,.pcd-behind .chip,.pcd-behind .tag,.pcd-behind li,.pcd-behind .pcd-pill{color:#f7e7b8!important;background:rgba(201,162,39,.18)!important;border:1px solid #c9a227!important}',
+'@media(max-width:760px){.pcd-behind img{width:210px!important;max-width:210px!important;height:260px!important}.pcd-behind-label{font-size:18px!important}}'
+].join('\n');document.head.appendChild(st);}
+document.querySelectorAll('p,span,div,h2,h3').forEach(function(el){
+ if(el.children.length)return;var t=el.textContent.trim();
+ if(/^(BEHIND PCD|خلف PCD|من خلف PCD|وراء PCD)$/i.test(t)){
+  el.classList.add('pcd-behind-label');
+  var box=el.closest('section,article,div');
+  while(box&&!box.querySelector('img'))box=box.parentElement;
+  if(box)box.classList.add('pcd-behind');
+  var scope=box||document;
+  scope.querySelectorAll('span,li').forEach(function(p){
+   if(p.children.length||p===el)return;var pt=p.textContent.trim();
+   if(pt.length>3&&pt.length<60&&/Riyadh|Arabic|English|accountable|Support|Chairman|Confidentiality|Amanah|الرياض|العربية|الإنجليزية|الدعم|الأمانة|السرية/.test(pt))p.classList.add('pcd-pill');
+  });
+ }
+});
+}
+[60,500,1400,3000].forEach(function(ms){setTimeout(run,ms);});
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){[60,500,1400].forEach(function(ms){setTimeout(run,ms);});});
+})();
