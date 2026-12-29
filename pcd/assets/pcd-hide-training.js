@@ -447,3 +447,16 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 ].join('\n');document.head.appendChild(st);}
 [60,600,1600].forEach(function(ms){setTimeout(run,ms);});
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(run,60);});})();
+
+/* PCD polish 10: hero contrast, tiles/trust dark, balanced grid force */
+(function(){function run(){if(document.getElementById('pcd-polish10'))return;var st=document.createElement('style');st.id='pcd-polish10';st.textContent=[
+'body .subhero,body .page-hero{background:linear-gradient(150deg,#241407,#120a04 60%,#1d1005)!important;background-image:linear-gradient(150deg,#241407,#120a04 60%,#1d1005)!important;color:#f7e7b8!important}',
+'body .subhero h1,body .page-hero h1,body .subhero h2{color:#f3d27a!important}',
+'body .subhero p,body .page-hero p{color:#f7e7b8!important}',
+'body .tile,body .pcd-trust div,body .pcd-trust a,body .stat{background:linear-gradient(150deg,#241407,#120a04 60%,#1d1005)!important;border:1px solid #c9a227!important;color:#f7e7b8!important}',
+'body .tile *,body .pcd-trust div *,body .pcd-trust a *,body .stat *{color:#f7e7b8!important}',
+'body .tile h3,body .pcd-trust b{color:#f3d27a!important}',
+'@media(min-width:1001px){body .grid:has(>.tile),body .pcd-ind-grid{grid-template-columns:repeat(4,1fr)!important}}'
+].join('\n');document.head.appendChild(st);}
+[60,600,1600].forEach(function(ms){setTimeout(run,ms);});
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(run,60);});})();
