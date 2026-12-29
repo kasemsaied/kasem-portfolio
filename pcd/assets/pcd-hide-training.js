@@ -460,3 +460,33 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 ].join('\n');document.head.appendChild(st);}
 [60,600,1600].forEach(function(ms){setTimeout(run,ms);});
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(run,60);});})();
+
+/* Kasem global EN/AR: beige diamond-pattern background, logo left + nav right, gentle diamond/name motion, name shadow, larger cream hero subtitle. */
+(function(){function run(){
+if(!document.getElementById('pcd-kasem-global')){var st=document.createElement('style');st.id='pcd-kasem-global';var pat='background-color:#f2e3c0!important;background-image:repeating-linear-gradient(45deg,transparent 0 35px,rgba(169,130,55,.32) 35px 37px),repeating-linear-gradient(-45deg,transparent 0 35px,rgba(169,130,55,.32) 35px 37px),radial-gradient(circle at 50% 50%,rgba(255,250,230,.6) 0 17px,rgba(222,196,143,.35) 18px,transparent 20px)!important;background-size:74px 74px,74px 74px,74px 74px!important;';st.textContent=[
+'html body{'+pat+'}',
+'body main,body .pl-band,body .pl-dark,body .pl-gold,body .pl-cream,body .pcd-life{'+pat+'}',
+'body header{direction:ltr!important;display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;justify-content:space-between!important}',
+'body header>a:first-child{order:1!important;margin-left:0!important;margin-right:auto!important}',
+'body header nav{order:2!important;margin-left:auto!important;margin-right:0!important;justify-content:flex-end!important}',
+'body .logo-img .gem{animation:pcdHomeGem 9s ease-in-out infinite!important;transform-box:fill-box;transform-origin:center}',
+'body .logo-img .gem-shine{animation:pcdHomeGemShine 9s ease-in-out infinite!important}',
+'body .logo-img .sparkle{animation:pcdHomeSparkle 9s ease-in-out infinite!important;transform-box:fill-box;transform-origin:center}',
+'body .logo-img .logo-letter{animation:pcdHomeLetter 9s ease-in-out infinite!important;transform-box:fill-box;transform-origin:center;filter:drop-shadow(0 5px 4px rgba(0,0,0,.72)) drop-shadow(0 0 7px rgba(255,214,120,.28))}',
+'body .logo-img .word-shine{animation:pcdHomeWordShine 9s ease-in-out infinite!important}',
+'@keyframes pcdHomeGem{0%,14%,74%,100%{transform:translate(0,0) rotate(0deg) scale(1)}20%{transform:translate(-12px,0) rotate(-3deg) scale(.98)}34%{transform:translate(48px,0) rotate(4deg) scale(1.05);filter:drop-shadow(0 0 14px rgba(255,214,120,.95))}43%{transform:translate(27px,-4px) rotate(-2deg) scale(1.02)}55%{transform:translate(8px,0) rotate(1deg) scale(1.01)}}',
+'@keyframes pcdHomeLetter{0%,30%,64%,100%{transform:translateY(0) scale(1);filter:brightness(1) drop-shadow(0 5px 4px rgba(0,0,0,.72)) drop-shadow(0 0 7px rgba(255,214,120,.28))}39%{transform:translateY(-8px) scale(1.06);filter:brightness(1.4) drop-shadow(0 8px 6px rgba(0,0,0,.78)) drop-shadow(0 0 12px rgba(255,214,120,.55))}48%{transform:translateY(3px) scale(.99);filter:brightness(1.12) drop-shadow(0 4px 3px rgba(0,0,0,.7))}}',
+'@keyframes pcdHomeGemShine{0%,25%,58%,100%{opacity:0;transform:translateX(-150px) skewX(-18deg)}36%{opacity:.9;transform:translateX(10px) skewX(-18deg)}47%{opacity:0;transform:translateX(150px) skewX(-18deg)}}',
+'@keyframes pcdHomeSparkle{0%,29%,56%,100%{opacity:0;transform:scale(.4) rotate(0deg)}38%{opacity:1;transform:scale(1.3) rotate(22deg)}47%{opacity:.35;transform:scale(.8) rotate(38deg)}}',
+'@keyframes pcdHomeWordShine{0%,33%,68%,100%{opacity:0;transform:translateX(-430px) skewX(-18deg)}42%{opacity:.8;transform:translateX(-80px) skewX(-18deg)}58%{opacity:0;transform:translateX(640px) skewX(-18deg)}}',
+'body .pcd-hero .sub,html[dir=rtl] body .pcd-hero .sub{font-size:clamp(25px,2vw,31px)!important;line-height:1.65!important;color:#fff8e6!important;font-weight:600!important;max-width:780px!important;text-shadow:0 2px 14px rgba(0,0,0,.88),0 0 3px rgba(0,0,0,.95)!important}',
+'@media(prefers-reduced-motion:reduce){body .logo-img .gem,body .logo-img .gem-shine,body .logo-img .sparkle,body .logo-img .logo-letter,body .logo-img .word-shine{animation:none!important}}'
+].join(' ');document.head.appendChild(st);}
+var h=document.querySelector('header');if(!h)return;function set(el,p,v){if(el)el.style.setProperty(p,v,'important');}
+set(h,'direction','ltr');set(h,'display','flex');set(h,'flex-direction','row');set(h,'flex-wrap','wrap');set(h,'align-items','center');set(h,'justify-content','space-between');
+var logo=h.querySelector(':scope>a')||h.querySelector('a.logo');var nav=h.querySelector(':scope>nav');
+set(logo,'order','1');set(logo,'margin-left','0');set(logo,'margin-right','auto');set(logo,'flex','0 0 auto');
+set(nav,'order','2');set(nav,'margin-left','auto');set(nav,'margin-right','0');set(nav,'justify-content','flex-end');set(nav,'display','flex');set(nav,'flex-wrap','wrap');
+}
+[0,300,1000,2500].forEach(function(ms){setTimeout(run,ms);});
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();})();
