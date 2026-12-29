@@ -322,3 +322,11 @@ table th{background-image:none!important}
 .boxwrap .bar{display:none!important}
 .boxwrap .mock+.mock,.boxwrap .mockwrap+.mockwrap{display:none!important}
 .boxwrap img.view.shot{width:100%!important;height:240px!important;object-fit:cover!important;object-position:top center!important;display:block;margin:0!important}
+
+/* Amanah restored before blue Quran */
+.amanah-quran{display:none!important}
+#after-service{display:block}
+#after-service>.grid{margin-top:0}
+[dir="rtl"] #after-service{direction:rtl}
+/* Who stands: full page width edge to edge EN AR */
+.founder-card{width:100vw;max-width:100vw;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);border-radius:0;padding-inline:max(24px,calc((100vw - 1180px)/2))}
