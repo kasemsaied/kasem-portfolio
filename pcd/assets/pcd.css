@@ -338,3 +338,18 @@ table th{background-image:none!important}
 
 .homecards a.card[href*="portfolio"],.homecards a.card[href*="packages"]{grid-column:1/-1}
 .homecards a.card[href*="portfolio"] .card-photo,.homecards a.card[href*="packages"] .card-photo{height:240px}
+.boxwrap{padding:0!important;overflow:hidden;background:#111}
+.box-overlay{padding:0!important}
+.shot-link{display:block;margin:0}
+.shot-link img,.boxwrap img.view{width:100%!important;height:260px!important;object-fit:cover!important;object-position:top center!important;display:block;margin:0!important;border-radius:0!important}
+.shot-cap,.boxwrap .bar{display:none!important}
+.box-overlay h3{padding:20px 22px 0}
+.box-overlay p{padding:0 22px 22px}
+body::before{content:"";position:fixed;inset:0;z-index:999;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,240,190,.38) 50%,transparent 65%);transform:translateX(-130%);animation:pcdSweep 60s linear infinite}
+@keyframes pcdSweep{0%{transform:translateX(-130%)}4%{transform:translateX(130%)}100%{transform:translateX(130%)}}
+header .brand img,header img[alt*="PCD"]{animation:pcdShine 3s ease-in-out infinite}
+@keyframes pcdShine{0%,100%{filter:drop-shadow(0 0 2px rgba(232,199,102,.5)) brightness(1)}50%{filter:drop-shadow(0 0 14px rgba(232,199,102,.95)) brightness(1.25)}}
+header .brand,header a[href="index.html"]{animation:pcdCollide 6s ease-in-out infinite}
+@keyframes pcdCollide{0%,72%,100%{transform:translateX(0)}76%{transform:translateX(-7px) rotate(-1deg)}80%{transform:translateX(5px)}84%{transform:translateX(-3px)}88%{transform:translateX(0)}}
+header nav a{font-family:Georgia,"Times New Roman",serif;font-size:17.5px;font-weight:800;padding:10px 16px;letter-spacing:.02em}
+[dir="rtl"] header nav a{font-family:Tahoma,Arial,sans-serif;font-size:17px;font-weight:800}
