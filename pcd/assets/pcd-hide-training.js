@@ -318,10 +318,10 @@ BOX.split(',').map(function(s){return s+':hover';}).join(',')+'{transform:transl
 /* Exact live-page screenshot thumbnails (fresh mshots, no cached 404 / illustration) */
 var shots=[[/Shutter Gate|بوابة الشتر/i,'https://s0.wp.com/mshots/v1/https%3A%2F%2Fkasemsaied.github.io%2Fshutter-gate%2F%3Fv%3D20261229?w=900','https://kasemsaied.github.io/shutter-gate/'],[/Exquisite|إكسكويزيت|اكسكويزيت/i,'https://s0.wp.com/mshots/v1/https%3A%2F%2Fkasemsaied.github.io%2Fexquisite-system%2F%3Fv%3D20261229?w=900','https://kasemsaied.github.io/exquisite-system/']];
 document.querySelectorAll('img').forEach(function(img){
- var card=img.closest('.pl-proj,.proj');var label=(img.alt||'')+' '+((card&&card.textContent)||'');
+ var card=img.closest('.pl-proj,.proj,.pcd-card');var label=(img.alt||'')+' '+((card&&card.textContent)||'');
  shots.forEach(function(s){if(s[0].test(label)&&img.dataset.pcdShot!==s[2]){img.dataset.pcdShot=s[2];img.src=s[1];var a=img.closest('a');if(a)a.href=s[2];}});
 });
-document.querySelectorAll('.pl-proj,.proj').forEach(function(card){
+document.querySelectorAll('.pl-proj,.proj,.pcd-card').forEach(function(card){
  shots.forEach(function(s){if(s[0].test(card.textContent)){card.querySelectorAll('a').forEach(function(a){if(/shutter|exquisite|mshots/i.test(a.href))a.href=s[2];});}});
 });
 var waEl=document.querySelector('a[href*="wa.me"]');var wa=waEl?waEl.href:'contact.html';
