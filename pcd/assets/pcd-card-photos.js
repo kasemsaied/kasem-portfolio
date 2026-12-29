@@ -60,6 +60,27 @@
     ]
   };
   var FALLBACK = ['1497366754035-f200968a6e72', '1560179707-f14e90ef3623', '1519389950473-47ba0277781c', '1521791136064-7986c2920216'];
+
+/* Industries main boxes are .tile: same relevant sector photos, top of each tile. */
+(function () {
+  if (!/industries\.html$/.test(location.pathname)) return;
+  var ids = ['1541888946425-d81bb19240f5','1504328345606-18bbc8c9d7d1','1578575437130-527eed3abbec','1507003211169-0a1dd7228f2d','1611974789855-9c2a0a7236a3','1512917774080-9991f1c4c750','1552664730-d307ca884978','1589829545856-d10d557cf95f','1586528116311-ad8dd3c8310d','1521791136064-7986c2920216','1576091160399-112ba8d25d1d','1467232004584-a241de8bcf5d'];
+  function run() {
+    document.querySelectorAll('.tile').forEach(function (c, i) {
+      if (c.querySelector('img.pcd-card-photo')) return;
+      var img = document.createElement('img');
+      img.className = 'pcd-card-photo';
+      img.loading = i < 3 ? 'eager' : 'lazy';
+      var h = c.querySelector('h3');
+      img.alt = h ? h.textContent.trim() : '';
+      img.onerror = function () { img.onerror = null; img.src = 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80'; };
+      img.src = 'https://images.unsplash.com/photo-' + ids[i % ids.length] + '?auto=format&fit=crop&w=900&q=80';
+      c.insertBefore(img, c.firstChild);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+  [600, 1600, 3200].forEach(function (t) { setTimeout(run, t); });
+})();
   var list = PHOTOS[page] || [];
   function style() {
     if (document.getElementById('pcd-card-photo-style')) return;
