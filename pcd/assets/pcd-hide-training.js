@@ -151,3 +151,5 @@
 (function(){var nav=document.querySelector('header nav');if(!nav||nav.querySelector('a[href="design.html"]'))return;var ar=document.documentElement.dir==='rtl';var a=document.createElement('a');a.href='design.html';a.textContent=ar?'التصميم':'Design';if(/design\.html$/.test(location.pathname))a.className='active';var s=nav.querySelector('a[href="services.html"]');if(s&&s.nextSibling)nav.insertBefore(a,s.nextSibling);else nav.appendChild(a);})();
 
 (function(){document.querySelectorAll('img[alt^="Exquisite"]').forEach(function(i){i.src='/kasem-portfolio/pcd/assets/exquisite-shutter.jpg';});})();
+
+(function(){var g=document.querySelector('.homecards');if(!g||g.querySelector('a[href="design.html"]'))return;var ar=document.documentElement.dir==='rtl';var a=document.createElement('a');a.className='card';a.href='design.html';a.innerHTML=ar?'<h3>التصميم</h3><p>عروض وشعار وبروفايل وتأهيل ومناقصات وسنوي وسوشيال وحقيبة السلطة.</p><span>افتح الصفحة ←</span>':'<h3>Design</h3><p>Presentation, logo, profile, prequal, tender, annual, social and Authority Kit.</p><span>Open page →</span>';g.appendChild(a);})();
