@@ -4,7 +4,7 @@
    Executed Projects (3 live) and Signature Demos (6, WhatsApp request).
    Training-demo cards/links (EN+AR) removed; no 349 claim; orphan rows balanced. */
 (function () {
-  'use strict';(function(){try{if(document.querySelector('script[src*="pcd-rich"]'))return;var cs=document.currentScript;var src=cs&&cs.src?cs.src.replace(/pcd-hide-training\.js.*$/,'pcd-rich.js?v=rich20261229'):'assets/pcd-rich.js?v=rich20261229';var sc=document.createElement('script');sc.src=src;sc.defer=true;document.head.appendChild(sc);}catch(e){}})();
+  'use strict';(function(){try{if(document.querySelector('script[src*="pcd-rich"]'))return;var cs=document.currentScript;var src=cs&&cs.src?cs.src.replace(/pcd-hide-training\.js.*$/,'pcd-rich.js?v=rich2'):'assets/pcd-rich.js?v=rich2';var sc=document.createElement('script');sc.src=src;sc.defer=true;document.head.appendChild(sc);}catch(e){}})();
   if (document.documentElement.dataset.pcdBalanced) return;
   document.documentElement.dataset.pcdBalanced = '1';
   var ar = (document.documentElement.lang || '').indexOf('ar') === 0 ||
@@ -153,7 +153,7 @@
 function ready(f){document.readyState==='loading'?document.addEventListener('DOMContentLoaded',f):f();}
 ready(function(){
 if(document.querySelector('.pcd-rich'))return;
-if(/portfolio|case-studies/.test(location.pathname))return;
+if(/\/(portfolio|case-studies)\.html$/.test(location.pathname))return;
 var ar=/\/ar\//.test(location.pathname)||document.documentElement.lang==='ar';
 var base=ar?'../assets/':'assets/', wa=(document.querySelector('a[href*="wa.me"]')||{}).href||'contact.html';
 var css=document.createElement('style');css.textContent=[
