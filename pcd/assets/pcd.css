@@ -102,7 +102,7 @@ footer a{color:var(--goldlight)}
 /* Unique professional photo per box, mirroring its title. EN + AR share order. */
 body:has(header nav a.active[href="index.html"]){
 .homecards .card:nth-child(1){--ph:url("https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=640&q=60")}
-.homecards .card:nth-child(2){--ph:url("https://images.unsplash.com/photo-1565043666747-69f6646db940?auto=format&fit=crop&w=640&q=60")}
+.homecards .card:nth-child(2){--ph:url("https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=640&q=60")}
 .homecards .card:nth-child(3){--ph:url("https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=640&q=60")}
 .homecards .card:nth-child(4){--ph:url("https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&w=640&q=60")}
 .homecards .card:nth-child(5){--ph:url("https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=640&q=60")}
@@ -120,7 +120,7 @@ section:nth-of-type(5) .card:nth-child(3){--ph:url("https://images.unsplash.com/
 body:has(header nav a.active[href="services.html"]){
 section:nth-of-type(1) .card:nth-child(1){--ph:url("https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&w=640&q=60")}
 section:nth-of-type(1) .card:nth-child(2){--ph:url("https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=640&q=60")}
-section:nth-of-type(1) .card:nth-child(3){--ph:url("https://images.unsplash.com/photo-1466442929976-97f336a657be?auto=format&fit=crop&w=640&q=60")}
+section:nth-of-type(1) .card:nth-child(3){--ph:url("https://images.unsplash.com/photo-1512632578888-169bbbc64f33?auto=format&fit=crop&w=640&q=60")}
 section:nth-of-type(1) .card:nth-child(4){--ph:url("https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=640&q=60")}
 section:nth-of-type(1) .card:nth-child(5){--ph:url("https://images.unsplash.com/photo-1432888622747-4eb9a8efeb07?auto=format&fit=crop&w=640&q=60")}
 section:nth-of-type(1) .card:nth-child(6){--ph:url("https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=640&q=60")}
@@ -132,7 +132,7 @@ section:nth-of-type(1) .card:nth-child(6){--ph:url("https://images.unsplash.com/
 #security-protection .card:nth-child(6){--ph:url("https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=640&q=60")}}
 body:has(header nav a.active[href="industries.html"]) section:nth-of-type(1){
 .card:nth-child(1){--ph:url("https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=640&q=60")}
-.card:nth-child(2){--ph:url("https://images.unsplash.com/photo-1565043666747-69f6646db940?auto=format&fit=crop&w=640&q=60")}
+.card:nth-child(2){--ph:url("https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=640&q=60")}
 .card:nth-child(3){--ph:url("https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=640&q=60")}
 .card:nth-child(4){--ph:url("https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=640&q=60")}
 .card:nth-child(5){--ph:url("https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=640&q=60")}
@@ -204,3 +204,7 @@ body:has(link[rel="canonical"][href*="blog-before-meeting"]) .pagehero{backgroun
 [dir="rtl"] .pagehero{background-image:linear-gradient(240deg,rgba(10,7,3,.94),rgba(58,42,8,.82)),url("https://commons.wikimedia.org/wiki/Special:FilePath/Riyadh%20Skyline.jpg?width=1600")}
 .card.founder{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center}.card.founder .card-photo{flex:0 0 100%}.card.founder .avatar{margin:24px 0 24px 24px}[dir="rtl"] .card.founder .avatar{margin:24px 24px 24px 0}.founder-card .btn{margin-bottom:24px}
 h1,h2,h3{font-family:Georgia,"Times New Roman",serif}.hero,.pcd-hero{background-position:center 38%}
+.pcd-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;max-width:1280px;margin:44px auto 0}.pcd-stat{background:rgba(16,12,6,.72);border:1px solid rgba(232,199,102,.45);border-radius:var(--radius);padding:20px;color:var(--cream)}.pcd-stat b{display:block;color:var(--goldlight);font-size:32px;line-height:1.1}.pcd-stat span{font-size:14px}.pcd-lead{color:var(--muted);font-size:18px;max-width:860px}
+.card .more{color:var(--gold2);font-weight:800;margin-top:auto}.homecards .more,#security-protection .more{color:var(--goldlight)}
+.wa{width:auto;height:auto;padding:14px 24px;border-radius:999px;font-size:16px;font-weight:800}
+.homecards .box-overlay{display:flex;flex-direction:column;overflow:hidden;background:linear-gradient(160deg,#1d160a,#0d0a06);color:var(--cream);border:1px solid rgba(232,199,102,.5);border-radius:var(--radius);box-shadow:var(--shadow);text-decoration:none;padding:0}.homecards .box-overlay::before{content:"";height:168px;background-size:cover;background-position:center}.homecards .grid>*:nth-child(3)::before{background-image:url("https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=640&q=60")}.homecards .grid>*:nth-child(4)::before{background-image:url("https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&w=640&q=60")}.homecards .box-overlay h3{color:var(--goldlight);margin:20px 24px 8px}.homecards .box-overlay p{margin:0 24px}.homecards .box-overlay .more{margin:auto 24px 24px;color:var(--goldlight)}
