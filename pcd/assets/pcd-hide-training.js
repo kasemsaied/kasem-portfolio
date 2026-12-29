@@ -221,3 +221,54 @@ var foot=document.querySelector('footer');
 if(foot&&foot.parentNode)foot.parentNode.insertBefore(s,foot);else document.body.appendChild(s);
 });
 })();
+
+/* PCD polish 2026-12-29: softer brightness, balanced industries grid, sector icons, clickable home stats/sectors (EN+AR) */
+(function(){if(window.__pcdPolish)return;window.__pcdPolish=1;
+function run(){
+var ar=/\/ar\//.test(location.pathname),page=(location.pathname.split('/').pop()||'index.html');
+var st=document.createElement('style');st.textContent=[
+'body{background:#e7dbc0!important}',
+'section:not(.hero):not(.page-hero),.subhero{background:#e7dbc0!important}',
+'.tile,.card,.boxwrap,.pl-card,.pl-proj,.pl-pack,.pcd-card,.pcd-pack,.pcd-trust div,.pcd-time div{background:#f2e9d3!important;box-shadow:0 8px 22px rgba(90,70,30,.13)!important}',
+'.hero,.page-hero{filter:brightness(.94)}',
+'header .logo-img,header img{filter:brightness(.95)}',
+'.tile h3{display:flex;align-items:center;gap:11px;text-align:start}',
+'.pcd-sec-ic{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:14px;font-size:24px;line-height:1;background:linear-gradient(145deg,#122a4d,#0b1f3a);border:1px solid #c9a227;box-shadow:0 6px 14px rgba(11,31,58,.28)}',
+'.tile:hover .pcd-sec-ic{transform:translateY(-2px) scale(1.06)}',
+'.pcd-sec-ic{transition:transform .3s ease}',
+'.stat,.pcd-trust div{cursor:pointer}',
+'.stat:hover,.pcd-trust div:hover{outline:2px solid #c9a227;outline-offset:2px}',
+'@media(min-width:1001px){.pcd-ind-grid{grid-template-columns:repeat(4,1fr)!important}}',
+'@media(min-width:641px) and (max-width:1000px){.pcd-ind-grid{grid-template-columns:repeat(3,1fr)!important}}',
+'@media(max-width:640px){.pcd-ind-grid{grid-template-columns:repeat(2,1fr)!important}.pcd-sec-ic{width:38px;height:38px;font-size:20px}}'
+].join('\n');document.head.appendChild(st);
+var icons=[[/Engineering|الهندسة/,'🏗️'],[/Industrial|Industry|الصناعة/,'🏭'],[/Trading|التجارية|التجارة/,'🤝'],[/Executive|التنفيذية|التنفيذيون/,'👔'],[/Family|المكاتب الاستثمارية|المكاتب الخاصة/,'🏛️'],[/Real Estate|العقاري/,'🏢'],[/Consulting|الاستشارات/,'📊'],[/Law|Legal|المحاماة|القانون/,'⚖️'],[/Logistics|اللوجستيات/,'🚚'],[/Professional|المهنية/,'📋'],[/Healthcare|Clinics|الرعاية الصحية/,'🩺'],[/Education|التعليم/,'🎓'],[/Executed|المشاريع المنفذة|مشاريع منفذة/,'🏆']];
+function iconFor(t){for(var i=0;i<icons.length;i++)if(icons[i][0].test(t))return icons[i][1];return '◆';}
+/* Industries: balanced 4x3 grid (Healthcare/Executed fill the last row, no gap), icon aligned with each sector name */
+document.querySelectorAll('.tile').forEach(function(tile){
+ var h=tile.querySelector('h3');if(!h)return;
+ if(tile.parentElement)tile.parentElement.classList.add('pcd-ind-grid');
+ if(!h.querySelector('.pcd-sec-ic')){var s=document.createElement('span');s.className='pcd-sec-ic';s.setAttribute('aria-hidden','true');s.textContent=iconFor(h.textContent);h.insertBefore(s,h.firstChild);}
+ if(/Executed|المشاريع المنفذة/.test(h.textContent))tile.setAttribute('href','index.html#executed-projects');
+});
+/* Anchor for Executed Projects on home */
+document.querySelectorAll('h2').forEach(function(h){if(/^(Executed Projects|مشاريع منفذة)$/.test(h.textContent.trim())){h.id='executed-projects';h.style.scrollMarginTop='110px';}});
+if(location.hash==='#executed-projects'){var tg=document.getElementById('executed-projects');if(tg)setTimeout(function(){tg.scrollIntoView({behavior:'smooth',block:'start'});},350);}
+/* Home stat boxes -> right place */
+var waEl=document.querySelector('a[href*="wa.me"]');var wa=waEl?waEl.href:'contact.html';
+function statDest(t){
+ if(/Live bilingual|مواقع حية/.test(t))return 'index.html#executed-projects';
+ if(/EN \+ AR|Arabic and English|العربية والإنجليزية/.test(t))return ar?'../index.html':'ar/index.html';
+ if(/Riyadh|الرياض/.test(t))return 'contact.html';
+ if(/WhatsApp|واتساب/.test(t))return wa;
+ if(/After|ما بعد الإطلاق|الدعم/.test(t))return 'process.html';
+ return null;}
+document.querySelectorAll('.stat,.pcd-trust div').forEach(function(el){
+ if(el.closest('a')||el.dataset.pcdStat)return;var d=statDest(el.textContent);if(!d)return;
+ el.dataset.pcdStat='1';el.setAttribute('role','link');el.tabIndex=0;
+ el.addEventListener('click',function(){location.href=d;});
+ el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();location.href=d;}});
+});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(run,60);});else setTimeout(run,60);
+})();
