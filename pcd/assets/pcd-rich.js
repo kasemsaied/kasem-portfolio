@@ -161,3 +161,13 @@ box+'{background:linear-gradient(155deg,#2b1807,#120a04 65%,#1d1005)!important;c
 'body .pl-proj a,body .proj a{color:#f3d27a!important;font-size:20px!important;font-weight:900!important;opacity:1!important}'
 ].join(' ');document.head.appendChild(st);}
 [0,500,1500,3500].forEach(function(ms){setTimeout(run,ms);});if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();})();
+
+/* Kasem: Who stands / Blog / Free assessment brown-black, golden writing inside, clickable. */
+(function(){function run(){if(!document.getElementById('pcd-kasem-who-blog-cta')){var st=document.createElement('style');st.id='pcd-kasem-who-blog-cta';st.textContent=[
+'body .cta,body .pcd-cta-box,body .assessment,body .free-assessment,body section:has(>a>h2),body .blog-card,body article{background:linear-gradient(155deg,#2b1807,#120a04 65%,#1d1005)!important;color:#fff3cf!important;border:1px solid #c49a35!important;opacity:1!important;cursor:pointer!important}',
+'body .cta *,body .assessment *,body .free-assessment *,body section:has(>a>h2) *,body .blog-card *,body article *{color:#fff3cf!important;opacity:1!important;filter:none!important;text-shadow:none!important}',
+'body .cta h2,body .assessment h2,body .free-assessment h2,body section:has(>a>h2) h2,body .blog-card h3,body article h2,body article h3{color:#f3d27a!important}',
+'body .cta a,body .assessment a,body .free-assessment a{background:linear-gradient(145deg,#f3d27a,#c49a35)!important;color:#170d02!important;font-weight:900!important}'
+].join(' ');document.head.appendChild(st);}
+document.querySelectorAll('article,.cta,.assessment,.free-assessment').forEach(function(el){if(el.dataset.pcdClick)return;var a=el.querySelector('a[href]');if(!a)return;el.dataset.pcdClick='1';el.style.cursor='pointer';el.addEventListener('click',function(e){if(e.target.closest('a,button,summary'))return;location.href=a.href;});});}
+[0,500,1500,3500].forEach(function(ms){setTimeout(run,ms);});if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();})();
