@@ -5,7 +5,7 @@
   var m = location.pathname.match(/(services|industries|packages|blog)\.html$/);
   if (!m) return;
   var page = m[1];
-  var U = function (id) { return 'https://images.unsplash.com/photo-' + id + '?auto=format&fit=crop&w=900&q=80'; };
+  var U = function (id) { return 'https://images.unsplash.com/photo-' + id + '?auto=format&fit=crop&w=640&q=68'; };
   var PHOTOS = {
     services: [
       '1486406146926-c627a92ad1ab', /* Corporate Websites: office towers */
@@ -38,7 +38,7 @@
     packages: [
       '1499951360447-b19be8fe80f5', /* Starter */
       '1519085360753-af0119f7cbe7', /* Executive */
-      '1497366216548-37526070297c', /* Corporate */
+      '1517502884422-41eaead166d4', /* Corporate */
       '1497366811353-6870744d04b2', /* Premium */
       '1480714378408-67cf0d13bc1b', /* Enterprise: towers */
       '1522071820081-009f0129c71c', /* Care Plan: team */
@@ -59,7 +59,7 @@
       '1554224155-6726b3ff858f'  /* Website Cost: calculator */
     ]
   };
-  var FALLBACK = ['1497366754035-f200968a6e72', '1560179707-f14e90ef3623', '1519389950473-47ba0277781c', '1521791136064-7986c2920216'];
+  var FALLBACK = ['1486406146926-c627a92ad1ab', '1560179707-f14e90ef3623', '1519389950473-47ba0277781c', '1521791136064-7986c2920216'];
 
 /* Industries main boxes are .tile: same relevant sector photos, top of each tile. */
 (function () {
@@ -70,11 +70,11 @@
       if (c.querySelector('img.pcd-card-photo')) return;
       var img = document.createElement('img');
       img.className = 'pcd-card-photo';
-      img.loading = i < 3 ? 'eager' : 'lazy';
+      img.loading = 'lazy'; img.fetchPriority = 'low'; img.decoding = 'async'; img.width = 640; img.height = 360;
       var h = c.querySelector('h3');
       img.alt = h ? h.textContent.trim() : '';
-      img.onerror = function () { img.onerror = null; img.src = 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80'; };
-      img.src = 'https://images.unsplash.com/photo-' + ids[i % ids.length] + '?auto=format&fit=crop&w=900&q=80';
+      img.onerror = function () { img.onerror = null; img.src = 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=640&q=68'; };
+      img.src = 'https://images.unsplash.com/photo-' + ids[i % ids.length] + '?auto=format&fit=crop&w=640&q=68';
       c.insertBefore(img, c.firstChild);
     });
   }
@@ -86,7 +86,7 @@
     if (document.getElementById('pcd-card-photo-style')) return;
     var s = document.createElement('style');
     s.id = 'pcd-card-photo-style';
-    s.textContent = '.pcd-card-photo{display:block;width:100%;height:180px;object-fit:cover;object-position:center;border-radius:14px;margin:0 0 18px;border:1px solid rgba(201,162,39,.55);box-shadow:0 10px 28px rgba(0,0,0,.35)}';
+    s.textContent = '.pcd-card-photo{display:block;width:100%;height:132px;object-fit:cover;object-position:center;border-radius:14px;margin:0 0 18px;border:1px solid rgba(201,162,39,.55);box-shadow:0 10px 28px rgba(0,0,0,.35)}';
     document.head.appendChild(s);
   }
   function run() {
@@ -101,7 +101,7 @@
       var id = list[i] || FALLBACK[i % FALLBACK.length];
       var img = document.createElement('img');
       img.className = 'pcd-card-photo';
-      img.loading = i < 3 ? 'eager' : 'lazy';
+      img.loading = 'lazy'; img.fetchPriority = 'low'; img.decoding = 'async'; img.width = 640; img.height = 360;
       img.alt = (card.querySelector('h3').textContent || '').trim();
       img.onerror = function () { img.onerror = null; img.src = U('1486406146926-c627a92ad1ab'); };
       img.src = U(id);
