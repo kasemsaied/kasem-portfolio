@@ -4,7 +4,7 @@
    Executed Projects (3 live) and Signature Demos (6, WhatsApp request).
    Training-demo cards/links (EN+AR) removed; no 349 claim; orphan rows balanced. */
 (function () {
-  'use strict';(function(){try{if(document.querySelector('script[src*="pcd-rich"]'))return;var cs=document.currentScript;var src=cs&&cs.src?cs.src.replace(/pcd-hide-training\.js.*$/,'pcd-rich.js?v=kasem69f'):'assets/pcd-rich.js?v=kasem69f';var sc=document.createElement('script');sc.src=src;sc.defer=true;document.head.appendChild(sc);}catch(e){}})();
+  'use strict';(function(){try{if(document.querySelector('script[src*="pcd-rich"]'))return;var cs=document.currentScript;var src=cs&&cs.src?cs.src.replace(/pcd-hide-training\.js.*$/,'pcd-rich.js?v=kasem74k'):'assets/pcd-rich.js?v=kasem74k';var sc=document.createElement('script');sc.src=src;sc.defer=true;document.head.appendChild(sc);}catch(e){}})();
   if (document.documentElement.dataset.pcdBalanced) return;
   document.documentElement.dataset.pcdBalanced = '1';
   var ar = (document.documentElement.lang || '').indexOf('ar') === 0 ||
