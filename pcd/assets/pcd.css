@@ -335,3 +335,6 @@ table th{background-image:none!important}
 .founder-teaser{display:none!important}
 .homecards .card:has(a[href*="portfolio"]),.homecards .card:has(a[href*="packages"]){grid-column:1/-1}
 .homecards .card:has(a[href*="portfolio"]) .card-photo,.homecards .card:has(a[href*="packages"]) .card-photo{height:240px}
+
+.homecards a.card[href*="portfolio"],.homecards a.card[href*="packages"]{grid-column:1/-1}
+.homecards a.card[href*="portfolio"] .card-photo,.homecards a.card[href*="packages"] .card-photo{height:240px}
