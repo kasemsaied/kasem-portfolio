@@ -524,3 +524,22 @@ footer h2,footer h3,footer h4{color:#E3C98F!important}
 footer p,footer li{color:#F4F1E9!important}
 footer a{color:#E3C98F!important}
 @media(max-width:760px){body>header .logo{max-width:calc(100% - 96px)!important}body>header .logo img,body>header .logo svg{max-width:100%!important;height:auto!important}body>header img.pcd-diamond-test,body>header img[src*="pcd-diamond-shining-star"]{width:66px!important;height:54px!important}body:not(:has(>header img[src*="pcd-diamond-shining-star"]))>header .logo::after{width:66px;height:54px}}
+
+.pagehero{color:#F4F1E9!important;border-bottom:2px solid #B89656!important;box-shadow:inset 0 0 0 999px rgba(16,28,46,.38)!important}
+.pagehero h1{color:#F4F1E9!important}.pagehero p,.hero p,.sub{color:#F4F1E9!important}.pagehero .kicker{color:#E3C98F!important}
+.btn2{color:#101C2E!important;border:1px solid #101C2E!important;background:transparent!important}
+.hero .btn2,.pagehero .btn2,[class*="-card"] .btn2,.cta .btn2{color:#E3C98F!important;border-color:#B89656!important}
+.lead,.meta{color:#263C55!important}.num,.more{color:#B89656!important}[class*="-card"] .num,[class*="-card"] .more,.grid>* .num,.grid>* .more{color:#E3C98F!important}
+.pcd-stat,.design-box,.boxwrap,[class*="-box"],[class*="box-"]{background-color:#101C2E!important;background-image:linear-gradient(160deg,#263C55,#101C2E 58%)!important;color:#F4F1E9!important;border:1px solid #B89656!important}
+.pcd-stat b,.stat b{color:#E3C98F!important}.pcd-stat span,.stat span{color:#F4F1E9!important}
+.boxwrap .box-overlay{background:linear-gradient(180deg,rgba(16,28,46,0),rgba(16,28,46,.92))!important;color:#F4F1E9!important}
+.boxwrap h3,.box-overlay h3,[class*="-box"] h2,[class*="-box"] h3{color:#E3C98F!important}.boxwrap p,[class*="-box"] p{color:#F4F1E9!important}
+section.cta,.cta{background:linear-gradient(135deg,#263C55,#101C2E)!important;color:#F4F1E9!important;border:1px solid #B89656!important}
+.cta h2{color:#E3C98F!important}.cta p{color:#F4F1E9!important}
+.article{background:#F4F1E9!important;color:#101C2E!important;border:1px solid #B89656!important}
+.article h1,.article h2,.article h3{color:#101C2E!important}.article p,.article li{color:#101C2E!important}
+.filter button{background:#F4F1E9!important;color:#101C2E!important;border:1px solid #B89656!important}
+.filter button.active,.filter button:hover{background:#B89656!important;color:#101C2E!important}
+table{background:#101C2E!important}td:first-child{color:#101C2E!important}
+.logos a{background:#F4F1E9!important;border:1px solid #B89656!important}
+.founder-card span{color:#E3C98F!important}
