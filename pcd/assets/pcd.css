@@ -571,3 +571,7 @@ body main .design-intro h2,body main [class*="-intro"] h2,body main .boxwrap.cta
 body main .design-intro p,body main [class*="-intro"] p,body main .boxwrap.cta p,body main [class*="assessment"] p{color:#F4F1E9!important}
 [class*="-box"] strong,.student-box strong{color:#E3C98F!important}
 .pagehero{box-shadow:inset 0 0 0 999px rgba(16,28,46,.5)!important}
+
+body:has(>header nav a.active[href]) main .card,body:has(>header nav a.active[href]) main [class*="-card"],body main .box-overlay,body main .ind-grid>*{background:linear-gradient(160deg,#263C55,#101C2E 58%)!important;background-color:#101C2E!important;color:#F4F1E9!important;border:1px solid #B89656!important}
+body main .box-overlay h3,body main .title-link{color:#E3C98F!important}
+body main .box-overlay p{color:#F4F1E9!important}
