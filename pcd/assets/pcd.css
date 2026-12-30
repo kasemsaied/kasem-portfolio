@@ -457,3 +457,13 @@ body:has(header nav a.active[href$="packages.html"])>main>#after-service>.grid>*
 .founder-card:has(.logos) a.btn{grid-column:2!important;grid-row:4!important}
 .founder-card:has(.logos) .logos{grid-column:1/-1!important;grid-row:5!important}
 @media(max-width:640px){.founder-card:has(.logos){grid-template-columns:1fr!important}.founder-card:has(.logos) h2{grid-column:1!important;grid-row:1!important}.founder-card:has(.logos) img[src*="kasem"]{grid-column:1!important;grid-row:2!important}.founder-card:has(.logos) p:not(:has(.tag)){grid-column:1!important;grid-row:3!important}.founder-card:has(.logos) p:has(.tag){grid-column:1!important;grid-row:4!important}.founder-card:has(.logos) a.btn{grid-column:1!important;grid-row:5!important}.founder-card:has(.logos) .logos{grid-column:1!important;grid-row:6!important}}
+
+/* Why PCD founder box two columns at narrow widths too (2026-12-30) */
+.founder-card:has(.logos){grid-template-columns:280px 1fr!important;column-gap:28px!important;padding:28px 30px 32px!important}
+.founder-card:has(.logos) img[src*="kasem"]{grid-column:1!important;grid-row:2!important;height:300px!important}
+.founder-card:has(.logos) h2{grid-column:1/-1!important;grid-row:1!important}
+.founder-card:has(.logos) p:not(:has(.tag)){grid-column:1!important;grid-row:3/5!important}
+.founder-card:has(.logos) p:has(.tag){grid-column:2!important;grid-row:2/4!important}
+.founder-card:has(.logos) a.btn{grid-column:2!important;grid-row:4!important}
+.founder-card:has(.logos) .logos{grid-column:1/-1!important;grid-row:5!important}
+@media(max-width:480px){.founder-card:has(.logos){grid-template-columns:1fr!important}.founder-card:has(.logos) h2{grid-column:1!important;grid-row:1!important}.founder-card:has(.logos) img[src*="kasem"]{grid-column:1!important;grid-row:2!important}.founder-card:has(.logos) p:not(:has(.tag)){grid-column:1!important;grid-row:3!important}.founder-card:has(.logos) p:has(.tag){grid-column:1!important;grid-row:4!important}.founder-card:has(.logos) a.btn{grid-column:1!important;grid-row:5!important}.founder-card:has(.logos) .logos{grid-column:1!important;grid-row:6!important;grid-template-columns:repeat(2,1fr)!important}}
