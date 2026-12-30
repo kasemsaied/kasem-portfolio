@@ -562,3 +562,6 @@ body>header .logo>*{margin-inline-end:0!important}
 .stats{background:transparent!important;border:0!important;box-shadow:none!important}
 [class*="banner"],[class*="quote"]{background:linear-gradient(135deg,#263C55,#101C2E)!important;color:#F4F1E9!important;border:1px solid #B89656!important}
 [class*="banner"] h2,[class*="quote"] h2{color:#E3C98F!important}[class*="banner"] p,[class*="quote"] p{color:#F4F1E9!important}
+
+a.boxwrap,.boxwrap.cta,section .boxwrap,.quote-banner,.homecards .card,.founder-card,section.cta,.design-box{background-color:#101C2E!important;background-image:linear-gradient(160deg,#263C55,#101C2E 58%)!important;color:#F4F1E9!important;border:1px solid #B89656!important}
+.pagehero{box-shadow:inset 0 0 0 999px rgba(16,28,46,.6)!important}
