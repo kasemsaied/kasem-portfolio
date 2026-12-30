@@ -447,3 +447,13 @@ body:has(header nav a.active[href$="packages.html"])>main>#after-service>.grid>*
 .founder-card:has(.logos)>div.logos{display:grid!important}
 .founder-card:has(.logos) img[alt="Kasem Saied"]{grid-area:photo!important;position:static!important;display:block!important;width:100%!important;height:330px!important;max-height:330px!important;object-fit:cover!important;object-position:top center!important;margin:0!important;transform:none!important;border:2px solid #c9a227!important;border-radius:18px!important}
 .founder-card:has(.logos) img[src*="kasem"]{grid-area:photo!important;position:static!important;display:block!important;width:100%!important;height:330px!important;max-height:330px!important;object-fit:cover!important;object-position:top center!important;margin:0!important;transform:none!important;border:2px solid #c9a227!important;border-radius:18px!important}
+
+/* Why PCD founder box explicit placement (2026-12-30) */
+.founder-card:has(.logos){display:grid!important;grid-template-columns:340px 1fr!important;grid-template-rows:auto auto auto auto auto!important}
+.founder-card:has(.logos) h2{grid-column:1/-1!important;grid-row:1!important}
+.founder-card:has(.logos) img[src*="kasem"]{grid-column:1!important;grid-row:2!important}
+.founder-card:has(.logos) p:not(:has(.tag)){grid-column:1!important;grid-row:3/5!important;max-width:none!important;width:auto!important}
+.founder-card:has(.logos) p:has(.tag){grid-column:2!important;grid-row:2/4!important;max-width:none!important;width:100%!important;margin-inline:0!important}
+.founder-card:has(.logos) a.btn{grid-column:2!important;grid-row:4!important}
+.founder-card:has(.logos) .logos{grid-column:1/-1!important;grid-row:5!important}
+@media(max-width:640px){.founder-card:has(.logos){grid-template-columns:1fr!important}.founder-card:has(.logos) h2{grid-column:1!important;grid-row:1!important}.founder-card:has(.logos) img[src*="kasem"]{grid-column:1!important;grid-row:2!important}.founder-card:has(.logos) p:not(:has(.tag)){grid-column:1!important;grid-row:3!important}.founder-card:has(.logos) p:has(.tag){grid-column:1!important;grid-row:4!important}.founder-card:has(.logos) a.btn{grid-column:1!important;grid-row:5!important}.founder-card:has(.logos) .logos{grid-column:1!important;grid-row:6!important}}
