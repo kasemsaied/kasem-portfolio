@@ -575,3 +575,7 @@ body main .design-intro p,body main [class*="-intro"] p,body main .boxwrap.cta p
 body:has(>header nav a.active[href]) main .card,body:has(>header nav a.active[href]) main [class*="-card"],body main .box-overlay,body main .ind-grid>*{background:linear-gradient(160deg,#263C55,#101C2E 58%)!important;background-color:#101C2E!important;color:#F4F1E9!important;border:1px solid #B89656!important}
 body main .box-overlay h3,body main .title-link{color:#E3C98F!important}
 body main .box-overlay p{color:#F4F1E9!important}
+
+body:has(>header nav a.active[href]) main .grid .card,body:has(>header nav a.active[href]) main .grid [class*="-card"],body:has(>header nav a.active[href]) main .box-overlay,body:has(>header nav a.active[href]) main .grid .box-overlay,body:has(>header nav a.active[href]) main .ind-grid .box-overlay{background:linear-gradient(160deg,#263C55,#101C2E 58%)!important;background-color:#101C2E!important;color:#F4F1E9!important;border:1px solid #B89656!important}
+body:has(>header nav a.active[href]) main .box-overlay h3{color:#E3C98F!important}
+body:has(>header nav a.active[href]) main .box-overlay p{color:#F4F1E9!important}
