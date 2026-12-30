@@ -168,3 +168,23 @@ document.querySelectorAll(".homecards a[href*=design]").forEach(c=>{if(!c.queryS
 
 /* Tidy batch: keep new sections above footer and standardise email */
 (function(){function tidy(){try{var f=document.querySelector('footer');if(f){var n=f.nextElementSibling;while(n){var nx=n.nextElementSibling;if(n.tagName==='SECTION'||n.tagName==='ARTICLE'){f.parentNode.insertBefore(n,f);}n=nx;}}document.querySelectorAll('a[href^="mailto:kasemali82@gmail.com"]').forEach(function(a){a.href=a.href.replace('kasemali82@gmail.com','kasem.saied@gmail.com');});var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);var t;while(t=w.nextNode()){if(t.nodeValue.indexOf('kasemali82@gmail.com')>-1)t.nodeValue=t.nodeValue.replace(/kasemali82@gmail\.com/g,'kasem.saied@gmail.com');}}catch(e){}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',tidy);else tidy();})();
+
+/* Company Vault: nav link sitewide + strong home section (EN/AR). */
+(function(){
+'use strict';
+if(document.documentElement.dataset.pcdVault)return;
+document.documentElement.dataset.pcdVault='1';
+var ar=(document.documentElement.lang||'').indexOf('ar')===0||document.documentElement.dir==='rtl'||/\/ar\//.test(location.pathname);
+var nav=document.querySelector('.vnav')||document.querySelector('header .nav')||document.querySelector('header nav')||document.querySelector('.nav');
+if(nav&&!nav.querySelector('a[href$="vault.html"]')){var a=document.createElement('a');a.href='vault.html';a.textContent=ar?'الخزنة':'Vault';nav.appendChild(a);}
+var home=/\/pcd\/(ar\/)?(index\.html)?$/.test(location.pathname);
+if(!home||document.getElementById('company-vault'))return;
+var wa='https://wa.me/966553075340?text='+encodeURIComponent(ar?'مرحباً PCD، أرغب في تقييم خزنة الشركة لشركتي.':'Hello PCD, I would like a Company Vault assessment for my company.');
+var s=document.createElement('section');s.id='company-vault';
+s.setAttribute('style','background:linear-gradient(135deg,#0a1a33,#162f57);color:#f7f1e3;border-top:3px solid #c9a35c;border-bottom:3px solid #c9a35c;padding:56px 22px;font-family:Georgia,serif');
+s.innerHTML=ar?
+'<div style="max-width:1080px;margin:0 auto"><div style="color:#e8c987;letter-spacing:2px">أنظمة التحكم من PCD</div><h2 style="font-size:clamp(28px,4vw,44px);margin:10px 0;color:#f7f1e3">خزنة الشركة — نظام التحكم</h2><p style="font-size:18px;line-height:1.8;max-width:820px;color:#efe6d2">الموظفون وتنبيهات الإقامة والجواز والعقد قبل 90 / 60 / 30 يوماً، الفروع والإيجارات، الموردون والعملاء والشركاء الدوليون ومستندات الشركة — في نظام واحد مع لوحة تنبيهات وصلاحيات وقفل ونسخ احتياطية. مصمم من خبرة 25 عاماً في المكاتب التنفيذية. العرض التوضيحي يستخدم بيانات تجريبية.</p><p><a href="vault.html" style="display:inline-block;background:linear-gradient(135deg,#c9a35c,#e8c987);color:#081426;font-weight:bold;padding:13px 24px;border-radius:999px;text-decoration:none;margin:6px 0 0 10px">اكتشف خزنة الشركة</a><a href="'+wa+'" style="display:inline-block;border:1px solid #c9a35c;color:#e8c987;padding:13px 24px;border-radius:999px;text-decoration:none">اطلب تقييماً عبر واتساب</a></p></div>':
+'<div style="max-width:1080px;margin:0 auto"><div style="color:#e8c987;letter-spacing:3px;text-transform:uppercase;font-size:13px">PCD Control Systems</div><h2 style="font-size:clamp(28px,4vw,44px);margin:10px 0;color:#f7f1e3">Company Vault — Control System</h2><p style="font-size:18px;line-height:1.7;max-width:820px;color:#efe6d2">Employees with Iqama, passport and contract alerts at 90 / 60 / 30 days, branches and rents, suppliers, clients, international partners and company documents — one controlled system with an alerts dashboard, roles, lock and backups. Designed from 25 years of executive-office experience. Demonstration uses sample data.</p><p><a href="vault.html" style="display:inline-block;background:linear-gradient(135deg,#c9a35c,#e8c987);color:#081426;font-weight:bold;padding:13px 24px;border-radius:999px;text-decoration:none;margin:6px 10px 0 0">Discover Company Vault</a><a href="'+wa+'" style="display:inline-block;border:1px solid #c9a35c;color:#e8c987;padding:13px 24px;border-radius:999px;text-decoration:none">Request an assessment on WhatsApp</a></p></div>';
+var f=document.querySelector('footer');
+if(f&&f.parentNode)f.parentNode.insertBefore(s,f);else document.body.appendChild(s);
+})();
