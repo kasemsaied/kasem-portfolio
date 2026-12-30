@@ -395,3 +395,27 @@ body:has(header nav a.active[href$="process.html"]) main>section:nth-of-type(1) 
 .design-grid>.card:nth-child(9) :is(.card-photo,.design-photo,img){content:url('https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?auto=format&fit=crop&w=800&q=60')!important}
 .homecards a.card[href*="portfolio"]{--ph:url('https://images.unsplash.com/photo-1588091209794-8aa1768e2937?auto=format&fit=crop&w=800&q=60')!important}
 .homecards a.card[href*="packages"]{--ph:url('https://images.unsplash.com/photo-1709880945165-d2208c6ad2ec?auto=format&fit=crop&w=800&q=60')!important}
+
+/* selector corrections */
+.design-grid>*:nth-child(1) img{content:url('https://images.unsplash.com/photo-1758691736483-5f600b509962?auto=format&fit=crop&w=800&q=60')!important}
+.design-grid>*:nth-child(4) img{content:url('https://images.unsplash.com/photo-1583521214690-73421a1829a9?auto=format&fit=crop&w=800&q=60')!important}
+.design-grid>*:nth-child(6) img{content:url('https://images.unsplash.com/photo-1762427354251-f008b64dbc32?auto=format&fit=crop&w=800&q=60')!important}
+.design-grid>*:nth-child(9) img{content:url('https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?auto=format&fit=crop&w=800&q=60')!important}
+.ind-grid>*:nth-child(12){--ph:url('https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=800&q=60')!important}
+.ind-grid>*:nth-child(12)::before{background-image:url('https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=800&q=60')!important}
+.ind-grid>*:nth-child(5){--ph:url('https://images.unsplash.com/photo-1779700210487-a01758a3c55a?auto=format&fit=crop&w=800&q=60')!important}
+.homecards .grid>*:nth-child(3)::before{background-image:url('https://images.unsplash.com/photo-1588091209794-8aa1768e2937?auto=format&fit=crop&w=800&q=60')!important}
+#executive{--ph:url('https://images.unsplash.com/photo-1759310610372-c547611af808?auto=format&fit=crop&w=800&q=60')!important}
+body:has(header nav a.active[href$="process.html"]) .grid>*:nth-child(3){--ph:url('https://images.unsplash.com/photo-1598520106830-8c45c2035460?auto=format&fit=crop&w=800&q=60')!important}
+body:has(header nav a.active[href$="process.html"]) .grid>*:nth-child(7){--ph:url('https://images.unsplash.com/photo-1768055105012-4c53791b2877?auto=format&fit=crop&w=800&q=60')!important}
+body:has(header nav a.active[href$="process.html"]) .grid>*:nth-child(12){--ph:url('https://images.unsplash.com/photo-1516383274235-5f42d6c6426d?auto=format&fit=crop&w=800&q=60')!important}
+
+.design-grid>*:nth-child(1)>img{content:url('https://images.unsplash.com/photo-1758691736483-5f600b509962?auto=format&fit=crop&w=800&q=60')!important}
+.design-grid>*:nth-child(4)>img{content:url('https://images.unsplash.com/photo-1583521214690-73421a1829a9?auto=format&fit=crop&w=800&q=60')!important}
+.design-grid>*:nth-child(6)>img{content:url('https://images.unsplash.com/photo-1762427354251-f008b64dbc32?auto=format&fit=crop&w=800&q=60')!important}
+.design-grid>*:nth-child(9)>img{content:url('https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?auto=format&fit=crop&w=800&q=60')!important}
+body:has(header nav a.active[href$="process.html"])>main>section>.grid>*:nth-child(3){--ph:url('https://images.unsplash.com/photo-1598520106830-8c45c2035460?auto=format&fit=crop&w=800&q=60')!important}
+body:has(header nav a.active[href$="process.html"])>main>section>.grid>*:nth-child(7){--ph:url('https://images.unsplash.com/photo-1768055105012-4c53791b2877?auto=format&fit=crop&w=800&q=60')!important}
+body:has(header nav a.active[href$="process.html"])>main>section>.grid>*:nth-child(12){--ph:url('https://images.unsplash.com/photo-1516383274235-5f42d6c6426d?auto=format&fit=crop&w=800&q=60')!important}
+body:has(header nav a.active[href$="packages.html"])>main>#after-service>.grid>*:nth-child(1){--ph:url('https://images.unsplash.com/photo-1607799279861-4dd421887fb3?auto=format&fit=crop&w=800&q=60')!important}
+#security-protection>.grid>*:nth-child(1){--ph:url('https://images.unsplash.com/photo-1614064548237-096f735f344f?auto=format&fit=crop&w=800&q=60')!important}
