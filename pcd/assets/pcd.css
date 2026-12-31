@@ -746,3 +746,18 @@ section.homecards .grid>.card:nth-child(9){--ph:url('PCD-Home-Design.svg')!impor
 section.homecards .grid>.card:nth-child(9)::before{background-image:url('PCD-Home-Design.svg')!important}
 section.homecards .grid>.card:nth-child(3) a.box-overlay::before{background-image:url('PCD-Home-Executed.svg')!important}
 section.homecards .grid>.card:nth-child(4) a.box-overlay::before{background-image:url('PCD-Home-Signature.svg')!important}
+
+/* Vault boxes enlarged, with gold icon badges, clickable to detail explanations */
+.vsec .vgrid{grid-template-columns:repeat(auto-fit,minmax(272px,1fr))!important;gap:24px!important}
+.vsec .vcard{padding:30px!important}
+a.vcard.vlink{display:block;text-decoration:none;transition:transform .25s ease,box-shadow .25s ease}
+a.vcard.vlink:hover{transform:translateY(-4px);box-shadow:0 22px 44px rgba(13,33,66,.42)}
+.vicon{display:flex;align-items:center;justify-content:center;width:66px;height:66px;border-radius:50%;background:radial-gradient(circle at 50% 32%,#1d3a68,#0a1a33);border:2px solid #c9a35c;margin:0 0 14px}
+.vicon svg{width:34px;height:34px}
+.vmore{display:inline-block;margin-top:14px;color:#e8c987;font-weight:bold;font-size:15px}
+.vault-details{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:20px;margin-top:26px}
+.vdetail{background:linear-gradient(160deg,#10294e,#081a36);border:1px solid #c9a35c;border-radius:18px;padding:26px;scroll-margin-top:110px}
+.vdetail h3{margin:0 0 10px;color:#e8c987;font-size:21px}
+.vdetail p{color:#efe6d2;line-height:1.7;margin:0}
+.vask{display:inline-block;margin-top:14px;color:#e8c987;font-weight:bold;text-decoration:none;border:1px solid rgba(201,163,92,.6);padding:9px 16px;border-radius:999px}
+.vask:hover{background:rgba(201,163,92,.15)}
