@@ -620,3 +620,5 @@ header a.logo::after{right:42px;top:0;animation:miraStarB 60s linear infinite}
 
 /* Home cards: every photo exactly the same height, so all cards sit on one level */
 .homecards .card img{height:190px!important;object-fit:cover!important}
+/* Signature Demos card: Kasem's design-studio photo */
+.homecards a.card[href*="case-studies"]{--ph:url('PCD-Card-Signature-Demos.svg')!important}
