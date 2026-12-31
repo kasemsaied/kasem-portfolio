@@ -613,3 +613,7 @@ header a.logo::after{right:42px;top:0;animation:miraStarB 60s linear infinite}
 .founder-card:has(.logos) .logos>span{grid-column:1/-1!important;text-align:center!important;width:100%!important}
 .founder-card:has(.logos) .logos a{height:112px!important;min-height:112px!important;box-shadow:0 6px 18px rgba(120,90,20,.20)!important}
 .founder-card:has(.logos) .logos img{max-height:78px!important;max-width:88%!important}
+/* Process stages: three up, three down */
+.process-wide .grid{grid-template-columns:repeat(3,1fr)!important}
+@media(max-width:1000px){.process-wide .grid{grid-template-columns:repeat(2,1fr)!important}}
+@media(max-width:640px){.process-wide .grid{grid-template-columns:1fr!important}}
