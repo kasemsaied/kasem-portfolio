@@ -30,13 +30,13 @@
   };
   var style = document.createElement('style');
   style.textContent =
-    '.pcd-divisions{max-width:1280px;margin-inline:auto;padding:56px 5% 8px;background:transparent!important}' +
+    '.pcd-divisions{max-width:none;margin-inline:auto;padding:56px 2% 8px;background:transparent!important}' +
     '.pcd-div-panel{background:#F4F1E9;border:1px solid #B89656;box-shadow:inset 0 0 0 6px #F4F1E9,inset 0 0 0 7px rgba(184,150,86,.55),0 18px 40px rgba(16,28,46,.14);padding:38px 34px 34px}' +
     '.pcd-div-panel h2{color:#B89656;margin:0 0 10px}' +
     '.pcd-div-small{color:#263C55;max-width:860px;margin:0 0 28px}' +
     '.pcd-div-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:22px}' +
     '.pcd-div-card{display:flex;flex-direction:column;height:100%;background:#101C2E;border:1px solid #B89656;box-shadow:inset 0 0 0 1px rgba(184,150,86,.35),0 16px 34px rgba(16,28,46,.28);color:#F4F1E9;overflow:hidden}' +
-    '.pcd-div-card img{display:block;width:100%;height:210px;object-fit:cover;object-position:center;border-bottom:3px solid #263C55;background:#263C55}' +
+    '.pcd-div-card img{display:block;width:100%;height:340px;object-fit:cover;object-position:center;border-bottom:3px solid #263C55;background:#263C55}' +
     '.pcd-div-card:nth-child(2) img{object-position:center 28%}' +
     '.pcd-div-body{display:flex;flex-direction:column;flex:1;padding:24px 24px 26px}' +
     '.pcd-div-body h3{color:#B89656!important;font-size:23px;line-height:1.3;margin:0 0 10px}' +
@@ -49,7 +49,7 @@
     '.pcd-lightbox img{max-width:min(1400px,96vw);max-height:92vh;width:auto;height:auto;border:2px solid #B89656;box-shadow:0 30px 80px rgba(0,0,0,.65);background:#101C2E}' +
     '.pcd-lightbox .pcd-lb-close{position:absolute;top:14px;inset-inline-end:22px;color:#F2D98C;font-size:36px;line-height:1;background:none;border:0;cursor:pointer;font-family:inherit}' +
     '.pcd-lightbox .pcd-lb-hint{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#F4F1E9;opacity:.75;font-size:14px}' +
-    '@media(max-width:900px){.pcd-div-grid{grid-template-columns:1fr;grid-auto-rows:auto}.pcd-div-panel{padding:30px 20px 24px}}';
+    '@media(max-width:900px){.pcd-div-grid{grid-template-columns:1fr;grid-auto-rows:auto}.pcd-div-panel{padding:30px 20px 24px}.pcd-div-card img{height:260px}}';
   document.head.appendChild(style);
   var section = document.createElement('section');
   section.className = 'pcd-divisions';
