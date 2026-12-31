@@ -674,5 +674,5 @@ header a.logo::after{right:42px;top:0;animation:miraStarB 60s linear infinite}
 .homecards a.card[href*="packages.html"]{--ph:url('PCD-Home-Packages.svg')!important}
 .homecards a.card[href*="blog.html"]{--ph:url('PCD-Home-Blog.svg')!important}
 
-/* Ring text in dark bronze-gold — readable on the cream pattern */
-#vault-diamond-strip svg.ring .ring-text{fill:#7a5a10!important}
+/* Ring text in deep navy — readable on the cream pattern */
+#vault-diamond-strip svg.ring .ring-text{fill:#0d2149!important}
