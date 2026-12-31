@@ -595,3 +595,16 @@ div.boxwrap.cta{max-width:none!important;width:100%!important;margin:0!important
 section:has(> .founder-card){max-width:none!important;width:100%!important;margin-left:0!important;margin-right:0!important;padding-left:0!important;padding-right:0!important}
 .founder-card{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M24 1 47 24 24 47 1 24Z' fill='rgba(201,163,92,0.05)' stroke='rgba(201,163,92,0.30)' stroke-width='1.2'/%3E%3Cpath d='M24 15 33 24 24 33 15 24Z' fill='rgba(201,163,92,0.10)'/%3E%3Ccircle cx='24' cy='24' r='1.6' fill='rgba(201,163,92,0.35)'/%3E%3C/svg%3E"),linear-gradient(135deg,#0a1a33,#162f57)!important;background-size:48px 48px,auto!important;border-left:0!important;border-right:0!important;border-radius:0!important}
 .founder-card:has(.logos) .tag{background:linear-gradient(135deg,#d9ae3f,#a97c10)!important;color:#171208!important;border-color:#d9ae3f!important}
+/* Header diamonds: shake off; the two diamonds take turns spinning 360 within each minute, a shining star sweeping across each as it turns */
+header .brand,header a[href="index.html"]{animation:none!important}
+@keyframes miraSpinA{0%{transform:rotate(0deg)}20%{transform:rotate(360deg)}20.01%,100%{transform:rotate(360deg)}}
+@keyframes miraSpinB{0%,50%{transform:rotate(0deg)}70%,100%{transform:rotate(360deg)}}
+@keyframes miraStarA{0%{transform:translate(0,0) scale(.4) rotate(0deg);opacity:0}4%{opacity:1}10%{transform:translate(16px,-6px) scale(1.2) rotate(90deg);opacity:1}18%{transform:translate(30px,0) scale(.5) rotate(180deg);opacity:0}100%{transform:translate(30px,0) scale(.5);opacity:0}}
+@keyframes miraStarB{0%,50%{transform:translate(0,0) scale(.4) rotate(0deg);opacity:0}54%{opacity:1}60%{transform:translate(16px,-6px) scale(1.2) rotate(90deg);opacity:1}68%{transform:translate(30px,0) scale(.5) rotate(180deg);opacity:0}100%{transform:translate(30px,0) scale(.5);opacity:0}}
+.logo-img .gem{animation:miraSpinA 60s ease-in-out infinite!important;transform-box:fill-box;transform-origin:center}
+img.pcd-diamond-test{animation:miraSpinB 60s ease-in-out infinite!important;transform-origin:center}
+header a.logo{position:relative!important}
+header a.logo::before,header a.logo::after{content:'';position:absolute;width:20px;height:20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0 L14.5 9.5 L24 12 L14.5 14.5 L12 24 L9.5 14.5 L0 12 L9.5 9.5 Z' fill='%23fff3c4' stroke='%23c9a35c' stroke-width='1'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 0 6px rgba(255,240,189,.95));pointer-events:none;z-index:5;opacity:0}
+header a.logo::before{left:24px;top:2px;animation:miraStarA 60s linear infinite}
+header a.logo::after{right:42px;top:0;animation:miraStarB 60s linear infinite}
+@media (prefers-reduced-motion:reduce){.logo-img .gem,img.pcd-diamond-test,header a.logo::before,header a.logo::after{animation:none!important}}
