@@ -687,3 +687,9 @@ header a.logo::after{right:42px;top:0;animation:miraStarB 60s linear infinite}
 #vault-diamond-strip #pcdGoldGrad stop:nth-of-type(3){stop-color:#e0aa1e}
 #vault-diamond-strip #pcdGoldGrad stop:nth-of-type(4){stop-color:#ffec9e}
 #vault-diamond-strip svg.ring text{filter:drop-shadow(0 0 11px rgba(255,210,80,.9)) drop-shadow(0 2px 3px rgba(0,0,0,.65))}
+
+/* Uniform home-card photos — one height for every card */
+.homecards .card-photo{height:200px!important}
+.homecards .card img{height:200px!important;object-fit:cover!important}
+.homecards .grid>*::before{height:200px!important;flex:0 0 200px!important}
+.homecards .box-overlay::before{height:200px!important}
