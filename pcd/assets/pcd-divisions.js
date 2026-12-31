@@ -43,6 +43,12 @@
     '.pcd-div-body p{color:#F4F1E9;opacity:.92;margin:0 0 20px}' +
     '.pcd-div-price{color:#B89656;font-weight:800;font-size:19px;line-height:1.4;border-top:1px solid #263C55;padding-top:16px;margin:0 0 20px}' +
     '.pcd-div-wa{margin-top:auto!important;margin-inline:0!important;text-align:center}' +
+    '.pcd-div-card img{cursor:zoom-in}' +
+    '.pcd-lightbox{position:fixed;inset:0;z-index:9999;background:rgba(5,10,20,.93);display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}' +
+    '.pcd-lightbox.open{display:flex}' +
+    '.pcd-lightbox img{max-width:min(1400px,96vw);max-height:92vh;width:auto;height:auto;border:2px solid #B89656;box-shadow:0 30px 80px rgba(0,0,0,.65);background:#101C2E}' +
+    '.pcd-lightbox .pcd-lb-close{position:absolute;top:14px;inset-inline-end:22px;color:#F2D98C;font-size:36px;line-height:1;background:none;border:0;cursor:pointer;font-family:inherit}' +
+    '.pcd-lightbox .pcd-lb-hint{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#F4F1E9;opacity:.75;font-size:14px}' +
     '@media(max-width:900px){.pcd-div-grid{grid-template-columns:1fr;grid-auto-rows:auto}.pcd-div-panel{padding:30px 20px 24px}}';
   document.head.appendChild(style);
   var section = document.createElement('section');
@@ -61,4 +67,19 @@
     '<p class="pcd-div-small">' + data.small + '</p>' +
     '<div class="pcd-div-grid">' + cards + '</div></div>';
   target.parentNode.insertBefore(section, target);
+  var lb = document.createElement('div');
+  lb.className = 'pcd-lightbox';
+  lb.setAttribute('role', 'dialog');
+  lb.setAttribute('aria-label', ar ? 'صورة مكبرة' : 'Enlarged photo');
+  lb.innerHTML = '<button class="pcd-lb-close" aria-label="Close">&times;</button><img alt=""><div class="pcd-lb-hint">' + (ar ? 'انقر في أي مكان للإغلاق' : 'Click anywhere to close') + '</div>';
+  document.body.appendChild(lb);
+  var lbImg = lb.querySelector('img');
+  function openLb(src, alt) { lbImg.src = src; lbImg.alt = alt || ''; lb.classList.add('open'); document.body.style.overflow = 'hidden'; }
+  function closeLb() { lb.classList.remove('open'); document.body.style.overflow = ''; }
+  lb.addEventListener('click', closeLb);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLb(); });
+  section.querySelectorAll('.pcd-div-card img').forEach(function (im) {
+    im.title = ar ? 'انقر للتكبير' : 'Click to enlarge';
+    im.addEventListener('click', function () { openLb(im.getAttribute('src'), im.getAttribute('alt')); });
+  });
 })();
