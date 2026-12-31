@@ -5,9 +5,9 @@
   if (!target || !target.parentNode) return;
   var ar = (document.documentElement.lang || '').toLowerCase().indexOf('ar') === 0;
   var photos = [
-    'https://images.unsplash.com/photo-1517502884422-41eaead166d4?auto=format&fit=crop&w=900&q=80',
-    'https://commons.wikimedia.org/wiki/Special:FilePath/KAFD_3.jpg?width=900',
-    'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=80'
+    (ar ? '../assets/' : 'assets/') + 'PCD-Division-Executive-Branding.svg',
+    (ar ? '../assets/' : 'assets/') + 'PCD-Division-Corporate-Digital.svg',
+    (ar ? '../assets/' : 'assets/') + 'PCD-Division-Digital-Care.svg'
   ];
   var data = ar ? {
     heading: 'ثلاثة أقسام. معيار واحد للهيبة.',
