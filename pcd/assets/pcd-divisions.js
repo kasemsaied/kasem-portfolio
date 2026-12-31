@@ -38,6 +38,7 @@
     '.pcd-div-card{display:flex;flex-direction:column;height:100%;background:#101C2E;border:1px solid #B89656;box-shadow:inset 0 0 0 1px rgba(184,150,86,.35),0 16px 34px rgba(16,28,46,.28);color:#F4F1E9;overflow:hidden}' +
     '.pcd-div-card img{display:block;width:100%;height:340px;object-fit:cover;object-position:center;border-bottom:3px solid #263C55;background:#263C55}' +
     '.pcd-div-card:nth-child(2) img{object-position:center 28%}' +
+    '.pcd-div-card:nth-child(1) img{object-position:center 10%}' +
     '.pcd-div-body{display:flex;flex-direction:column;flex:1;padding:24px 24px 26px}' +
     '.pcd-div-body h3{color:#B89656!important;font-size:23px;line-height:1.3;margin:0 0 10px}' +
     '.pcd-div-body p{color:#F4F1E9;opacity:.92;margin:0 0 20px}' +
