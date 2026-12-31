@@ -36,7 +36,7 @@
   };
   function boxHTML(kind) {
     var b = T[kind];
-    var photo = kind === 'signature' ? '<img class="pcd-box-photo" src="' + (ar ? '../assets/' : 'assets/') + 'PCD-Signature-Demos-Photo.svg" alt="">' : '';
+    var photo = kind === 'signature' ? '<img class="pcd-box-photo" src="' + (ar ? '../assets/' : 'assets/') + 'PCD-Signature-Demos-Studio.svg" alt="">' : '';
     return '<a class="box-overlay" href="' + b[3] + '" aria-label="' + b[0] + '"></a>' + photo +
       '<h3>' + b[0] + '</h3><p>' + b[1] + '</p><span class="more">' + b[2] + '</span>';
   }
