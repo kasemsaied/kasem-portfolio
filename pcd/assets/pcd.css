@@ -659,3 +659,7 @@ header a.logo::after{right:42px;top:0;animation:miraStarB 60s linear infinite}
 #vault-diamond-strip svg.ring text{font-family:Georgia,"Times New Roman",serif;font-size:21px;font-weight:700;letter-spacing:3px;filter:drop-shadow(0 2px 2px rgba(60,40,0,.5))}
 #vault-diamond-strip svg.gem{position:absolute;top:50%;left:50%;margin:-38px 0 0 -38px}
 @keyframes miraRingSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+
+/* Founder logos: always fit whole inside their pills (fix zoom/crop) */
+.founder-card .logos a{overflow:hidden!important}
+.founder-card .logos img{width:auto!important;height:auto!important;max-width:84%!important;max-height:62px!important;object-fit:contain!important;display:block!important}
