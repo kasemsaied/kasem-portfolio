@@ -608,3 +608,8 @@ header a.logo::before,header a.logo::after{content:'';position:absolute;width:20
 header a.logo::before{left:24px;top:2px;animation:miraStarA 60s linear infinite}
 header a.logo::after{right:42px;top:0;animation:miraStarB 60s linear infinite}
 @media (prefers-reduced-motion:reduce){.logo-img .gem,img.pcd-diamond-test,header a.logo::before,header a.logo::after{animation:none!important}}
+/* Founder logos row: creamy diamond floor, larger logos, label centred above the pills */
+.founder-card:has(.logos) .logos{background-color:#f7f0dc!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M24 1 47 24 24 47 1 24Z' fill='rgba(201,163,92,0.10)' stroke='rgba(201,163,92,0.38)' stroke-width='1.2'/%3E%3Cpath d='M24 15 33 24 24 33 15 24Z' fill='rgba(201,163,92,0.14)'/%3E%3Ccircle cx='24' cy='24' r='1.6' fill='rgba(169,124,16,0.4)'/%3E%3C/svg%3E")!important;background-size:48px 48px!important;padding:20px 18px 22px!important;border:1.5px solid rgba(201,162,39,.75)!important;border-radius:18px!important}
+.founder-card:has(.logos) .logos>span{grid-column:1/-1!important;text-align:center!important;width:100%!important}
+.founder-card:has(.logos) .logos a{height:112px!important;min-height:112px!important;box-shadow:0 6px 18px rgba(120,90,20,.20)!important}
+.founder-card:has(.logos) .logos img{max-height:78px!important;max-width:88%!important}
