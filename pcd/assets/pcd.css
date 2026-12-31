@@ -663,3 +663,13 @@ header a.logo::after{right:42px;top:0;animation:miraStarB 60s linear infinite}
 /* Founder logos: always fit whole inside their pills (fix zoom/crop) */
 .founder-card .logos a{overflow:hidden!important}
 .founder-card .logos img{width:auto!important;height:auto!important;max-width:84%!important;max-height:62px!important;object-fit:contain!important;display:block!important}
+
+/* Home cards: Kasem's board photos (approved mix, 2026-12-31) */
+.homecards a.card[href*="services.html"]{--ph:url('PCD-Home-Services.svg')!important}
+.homecards a.card[href*="industries.html"]{--ph:url('PCD-Home-Industries.svg')!important}
+.homecards a.card[href*="portfolio.html"]{--ph:url('PCD-Home-Executed.svg')!important}
+.homecards a.card[href*="case-studies.html"]{--ph:url('PCD-Home-Signature.svg')!important}
+.homecards a.card[href*="why-pcd.html"]{--ph:url('PCD-Home-WhyPCD.svg')!important}
+.homecards a.card[href*="process.html"]{--ph:url('PCD-Home-Process.svg')!important}
+.homecards a.card[href*="packages.html"]{--ph:url('PCD-Home-Packages.svg')!important}
+.homecards a.card[href*="blog.html"]{--ph:url('PCD-Home-Blog.svg')!important}
