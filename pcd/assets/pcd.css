@@ -724,3 +724,25 @@ section.homecards{max-width:none!important;width:100%!important;padding-left:2%!
 #security-protection h2{color:#e9c766!important}
 #security-protection .lead,#security-protection>p{color:#f0e4bb!important}
 #security-protection .card{border:1px solid rgba(217,174,63,.55)!important}
+
+/* FINAL photo assignment for the nine home cards — highest specificity, direct layer + variable */
+section.homecards .grid>.card:nth-child(1){--ph:url('PCD-Home-Services.svg')!important}
+section.homecards .grid>.card:nth-child(1)::before{background-image:url('PCD-Home-Services.svg')!important}
+section.homecards .grid>.card:nth-child(2){--ph:url('PCD-Home-Industries.svg')!important}
+section.homecards .grid>.card:nth-child(2)::before{background-image:url('PCD-Home-Industries.svg')!important}
+section.homecards .grid>.card:nth-child(3){--ph:url('PCD-Home-Executed.svg')!important}
+section.homecards .grid>.card:nth-child(3)::before{background-image:url('PCD-Home-Executed.svg')!important}
+section.homecards .grid>.card:nth-child(4){--ph:url('PCD-Home-Signature.svg')!important}
+section.homecards .grid>.card:nth-child(4)::before{background-image:url('PCD-Home-Signature.svg')!important}
+section.homecards .grid>.card:nth-child(5){--ph:url('PCD-Home-WhyPCD.svg')!important}
+section.homecards .grid>.card:nth-child(5)::before{background-image:url('PCD-Home-WhyPCD.svg')!important}
+section.homecards .grid>.card:nth-child(6){--ph:url('PCD-Home-Process.svg')!important}
+section.homecards .grid>.card:nth-child(6)::before{background-image:url('PCD-Home-Process.svg')!important}
+section.homecards .grid>.card:nth-child(7){--ph:url('PCD-Home-Packages.svg')!important}
+section.homecards .grid>.card:nth-child(7)::before{background-image:url('PCD-Home-Packages.svg')!important}
+section.homecards .grid>.card:nth-child(8){--ph:url('PCD-Home-Blog.svg')!important}
+section.homecards .grid>.card:nth-child(8)::before{background-image:url('PCD-Home-Blog.svg')!important}
+section.homecards .grid>.card:nth-child(9){--ph:url('PCD-Home-Design.svg')!important}
+section.homecards .grid>.card:nth-child(9)::before{background-image:url('PCD-Home-Design.svg')!important}
+section.homecards .grid>.card:nth-child(3) a.box-overlay::before{background-image:url('PCD-Home-Executed.svg')!important}
+section.homecards .grid>.card:nth-child(4) a.box-overlay::before{background-image:url('PCD-Home-Signature.svg')!important}
