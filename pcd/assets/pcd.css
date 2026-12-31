@@ -629,3 +629,13 @@ header a.logo::after{right:42px;top:0;animation:miraStarB 60s linear infinite}
 /* Home project boxes: every screenshot the same height, every box on one level */
 .grid>.boxwrap.card .shot-link>img{width:100%;height:230px;object-fit:cover;display:block}
 .grid>.boxwrap.card .pcd-box-photo{width:100%;height:230px;object-fit:cover;display:block}
+
+/* Bottom diamond (under the Vault band): horizontal 360 spin, comet ring of light, shining star */
+#vault-diamond-strip{position:relative;perspective:600px}
+#vault-diamond-strip svg{animation:miraDiamondFlip 5s linear infinite;filter:drop-shadow(0 0 14px rgba(90,150,255,.55))}
+@keyframes miraDiamondFlip{from{transform:rotateY(0deg)}to{transform:rotateY(360deg)}}
+#vault-diamond-strip::before{content:"";position:absolute;left:50%;top:50%;width:118px;height:118px;margin:-59px 0 0 -59px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0deg,transparent 250deg,rgba(125,180,255,.55) 315deg,#ffffff 360deg);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));animation:miraComet 3.2s linear infinite;filter:drop-shadow(0 0 6px rgba(140,190,255,.9));pointer-events:none}
+@keyframes miraComet{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+#vault-diamond-strip::after{content:"";position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-56px 0 0 30px;background:radial-gradient(circle,#ffffff 0%,#ffe9a8 45%,rgba(255,217,102,0) 75%);clip-path:polygon(50% 0%,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0% 50%,38% 38%);animation:miraStarTwinkle 2.2s ease-in-out infinite;filter:drop-shadow(0 0 8px rgba(255,225,140,.95));pointer-events:none}
+@keyframes miraStarTwinkle{0%,100%{transform:scale(.55) rotate(0deg);opacity:.55}50%{transform:scale(1.2) rotate(25deg);opacity:1}}
+@media (prefers-reduced-motion: reduce){#vault-diamond-strip svg,#vault-diamond-strip::before,#vault-diamond-strip::after{animation:none!important}}
