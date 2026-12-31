@@ -584,3 +584,7 @@ body:has(>header nav a.active[href]) main .box-overlay p{color:#F4F1E9!important
 body:has(>header nav a.active[href]) .grid .card,body:has(>header nav a.active[href]) .card,body:has(>header nav a.active[href]) .box-overlay,body:has(>header nav a.active[href]) .grid .box-overlay{background:linear-gradient(160deg,#263C55,#101C2E 58%)!important;background-color:#101C2E!important;color:#F4F1E9!important;border:1px solid #B89656!important}
 body:has(>header nav a.active[href]) .box-overlay h3{color:#E3C98F!important}
 body:has(>header nav a.active[href]) .box-overlay p{color:#F4F1E9!important}
+
+/* PCD readability fix 2026-12-31: restore the navy bands the global section rule strips */
+#company-vault{background:linear-gradient(135deg,#0a1a33,#162f57)!important}
+#vault-dynamo-full{background:linear-gradient(160deg,#10294e,#081a36)!important}
