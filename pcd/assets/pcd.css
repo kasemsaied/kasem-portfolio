@@ -718,3 +718,9 @@ section.homecards{max-width:none!important;width:100%!important;padding-left:2%!
 .homecards .grid>*:nth-child(3)::before{background-image:url('PCD-Home-Executed.svg')!important;background-size:cover!important;background-position:center!important}
 .homecards .grid>*:nth-child(4)::before{background-image:url('PCD-Home-Signature.svg')!important;background-size:cover!important;background-position:center!important}
 @media(max-width:900px){.homecards .grid>*::before{flex:0 0 260px!important}}
+
+/* Security & Protection as a navy diamond box with golden writing — same as After-service */
+#security-protection{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M24 1 47 24 24 47 1 24Z' fill='rgba(201,163,92,0.05)' stroke='rgba(201,163,92,0.30)' stroke-width='1.2'/%3E%3Cpath d='M24 15 33 24 24 33 15 24Z' fill='rgba(201,163,92,0.10)'/%3E%3Ccircle cx='24' cy='24' r='1.6' fill='rgba(201,163,92,0.35)'/%3E%3C/svg%3E"),linear-gradient(135deg,#0a1a33,#162f57)!important;background-size:48px 48px,auto!important;border:1px solid rgba(217,174,63,.55)!important;border-radius:22px!important;box-shadow:0 18px 42px rgba(8,20,40,.35)}
+#security-protection h2{color:#e9c766!important}
+#security-protection .lead,#security-protection>p{color:#f0e4bb!important}
+#security-protection .card{border:1px solid rgba(217,174,63,.55)!important}
