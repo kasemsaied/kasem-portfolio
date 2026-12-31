@@ -588,3 +588,4 @@ body:has(>header nav a.active[href]) .box-overlay p{color:#F4F1E9!important}
 /* PCD readability fix 2026-12-31: restore the navy bands the global section rule strips */
 #company-vault{background:linear-gradient(135deg,#0a1a33,#162f57)!important}
 #vault-dynamo-full{background:linear-gradient(160deg,#10294e,#081a36)!important}
+#company-vault{max-width:none!important;width:100%!important;margin-left:0!important;margin-right:0!important;box-sizing:border-box}
