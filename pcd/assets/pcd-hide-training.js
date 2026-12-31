@@ -246,3 +246,6 @@ if(!document.getElementById('vault-diamond-strip')){var d=document.createElement
 
 /* Blog executive desk leather journal gold pen EN+AR, blog page only. */
 (function(){'use strict';if(!/blog\.html$/.test(location.pathname))return;var ar=/\/ar\//.test(location.pathname);var base=ar?'../assets/':'assets/';var g=document.getElementById('blog-gallery');if(!g||document.getElementById('blog-journal'))return;g.id='blog-journal';var im=document.createElement('img');im.src=base+'13-Executive-Desk-Leather-Journal.png';im.alt=ar?'أجواء مكتب تنفيذي ودفتر جلدي وقلم ذهبي':'Executive desk with leather journal and gold pen atmosphere';im.loading='lazy';im.decoding='async';im.width=1200;im.height=800;im.setAttribute('style','width:100%;height:230px;object-fit:cover;display:block;background:#122338;border:3px solid #C2A05F;border-radius:16px;box-shadow:0 16px 36px rgba(18,35,56,.35)');g.appendChild(im);})();
+
+/* Design homecard photo guarantee: the card is built by script, so make sure it carries a card-photo image for the stylesheet photo to show on. */
+(function(){document.querySelectorAll('.homecards a[href*="design.html"]').forEach(function(c){if(!c.querySelector('img.card-photo')){var i=document.createElement('img');i.className='card-photo';i.loading='lazy';i.alt='';c.prepend(i);}});})();

@@ -622,3 +622,6 @@ header a.logo::after{right:42px;top:0;animation:miraStarB 60s linear infinite}
 .homecards .card img{height:190px!important;object-fit:cover!important}
 /* Signature Demos card: Kasem's design-studio photo */
 .homecards a.card[href*="case-studies"]{--ph:url('PCD-Card-Signature-Demos.svg')!important}
+
+/* Design card: Kasem's business-cards photo */
+.homecards a.card[href*="design.html"]{--ph:url('PCD-Card-Design.svg')!important}
