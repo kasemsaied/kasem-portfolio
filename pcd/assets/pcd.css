@@ -700,3 +700,7 @@ header a.logo::after{right:42px;top:0;animation:miraStarB 60s linear infinite}
 #vault-diamond-strip #pcdGoldGrad stop:nth-of-type(3){stop-color:#c07f10}
 #vault-diamond-strip #pcdGoldGrad stop:nth-of-type(4){stop-color:#fff0a8}
 #vault-diamond-strip svg.ring text{font-size:23px;font-weight:900;letter-spacing:2px;stroke:#7a5200;stroke-width:.5px;paint-order:stroke fill;filter:drop-shadow(0 0 10px rgba(255,210,80,.85)) drop-shadow(1px 1px 0 #8a5f00) drop-shadow(2px 3px 2px rgba(0,0,0,.55))}
+
+/* The ring is a Latin-text emblem — force LTR layout so the letters render on Arabic pages */
+#vault-diamond-strip{direction:ltr}
+#vault-diamond-strip svg.ring text{direction:ltr;unicode-bidi:isolate}
