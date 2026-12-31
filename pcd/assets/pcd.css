@@ -625,3 +625,7 @@ header a.logo::after{right:42px;top:0;animation:miraStarB 60s linear infinite}
 
 /* Design card: Kasem's business-cards photo */
 .homecards a.card[href*="design.html"]{--ph:url('PCD-Card-Design.svg')!important}
+
+/* Home project boxes: every screenshot the same height, every box on one level */
+.grid>.boxwrap.card .shot-link>img{width:100%;height:230px;object-fit:cover;display:block}
+.grid>.boxwrap.card .pcd-box-photo{width:100%;height:230px;object-fit:cover;display:block}
